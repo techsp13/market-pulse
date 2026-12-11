@@ -55,7 +55,7 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { min-height: 100%; }
+  html, body { min-height: 100%; overflow-x: hidden; }
   body {
     font-family: var(--font-sans);
     font-size: 16px;
@@ -67,7 +67,7 @@
   }
 
   /* Shell Layout */
-  .tf-shell { min-height: 100vh; display: flex; flex-direction: column; }
+  .tf-shell { min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
   @media (min-width: 1501px) {
     .tf-body-wrap { display: grid; grid-template-columns: 228px minmax(0, 1fr); flex: 1; }
     .tf-shell-aside { display: flex !important; position: sticky; top: 3.55rem; height: calc(100vh - 3.55rem); }
@@ -361,6 +361,64 @@
   .ss-breadth-down-lead { background: var(--up); }
   .ss-breadth-fill { height: 100%; border-radius: 999px; }
   .ss-breadth-labels { display: flex; justify-content: space-between; gap: .5rem; font-size: .72rem; font-weight: 650; }
+
+  /* Mobile Responsive Overrides (<=640px preserves 100% desktop >640px) */
+  @media (max-width: 640px) {
+    .tf-hide-mobile { display: none !important; }
+    .tf-kicker { display: none; }
+    .tf-h1 { font-size: .96rem; }
+    .tf-top-left { gap: .45rem; }
+    .tf-brand { gap: .45rem; }
+    .tf-brand svg { width: 26px; height: 26px; flex-shrink: 0; }
+    .tf-top-right { gap: .32rem; flex-shrink: 0; }
+    .tf-icon-btn { width: 1.9rem; height: 1.9rem; border-radius: .52rem; }
+    .tf-status-pill { padding: .22rem .48rem; font-size: .64rem; gap: .28rem; }
+    .tf-dot-live { width: 6px; height: 6px; }
+    .mp-page { padding: .48rem .42rem .9rem; }
+    .mp-grid-prod-2 { gap: .55rem; }
+    .mp-panel { border-radius: .85rem; }
+    .mp-panel-head { padding: .68rem .72rem .48rem; gap: .52rem; }
+    .mp-head-left { gap: .55rem; min-width: 0; flex: 1 1 100%; }
+    .mp-thumb { width: 44px; height: 44px; }
+    .mp-title-col { gap: .32rem; }
+    .mp-panel-title { font-size: 1.02rem; }
+    .mp-tooltip { width: min(260px, 80vw); left: -24px; }
+    .mp-filters-row { gap: .35rem; }
+    .tf-icon-select { min-height: 1.8rem; padding: .15rem .5rem; font-size: .7rem; max-width: 48%; }
+    .mp-head-right {
+      width: 100%; flex-direction: row; align-items: center;
+      justify-content: space-between; gap: .48rem;
+    }
+    .tf-search { flex: 1; min-width: 0; }
+    .tf-search svg { left: .65rem; width: 13px; height: 13px; }
+    .tf-search input { width: 100%; height: 33px; font-size: .76rem; padding: .35rem .65rem .35rem 1.9rem; }
+    .mp-view-btn { padding: .26rem .48rem; }
+    .mp-tbl-wrap { padding: 0 .25rem .45rem; max-height: 390px; }
+    table.mp-table { font-size: .74rem; }
+    table.mp-table thead th { font-size: .67rem; padding: .45rem .32rem; letter-spacing: .02em; }
+    table.mp-table tbody tr { height: 44px; }
+    table.mp-table tbody td { padding: .36rem .32rem; }
+    .mp-sym-cell { min-width: 0; gap: .28rem; }
+    .mp-sym-left { gap: .38rem; }
+    .mp-logo { width: 22px; height: 22px; font-size: .58rem; border-radius: .42rem; }
+    .mp-sym-name { font-size: .75rem; gap: .2rem; }
+    .mp-sym-sub { font-size: .61rem; max-width: 96px; }
+    .mp-row-actions { gap: .22rem; }
+    .mp-pct-chip { min-width: 3.3rem; padding: .22rem .42rem; font-size: .71rem; }
+    .mp-time { font-size: .7rem; }
+    .mp-hm-grid { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: .35rem; padding: 0 .55rem .65rem; }
+    .mp-hm-tile { padding: .45rem .5rem; min-height: 56px; }
+    .ss-treemap-canvas-wrap { height: 260px; }
+    .tm-sec-lbl { font-size: .58rem; padding: 1px 2px; }
+    .ss-chart-card { padding: .6rem; }
+    .ss-chart-heading { font-size: .84rem; padding: .25rem .2rem .5rem; }
+    .ss-breadth { padding: 0 .72rem .55rem; }
+    .ss-breadth-labels { font-size: .66rem; }
+  }
+  @media (max-width: 520px) {
+    .mp-tv-btn { display: none !important; }
+    #updatedPill { display: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -391,7 +449,7 @@
       <button class="tf-icon-btn" onclick="setPage('watchlist')" title="Watchlist">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="#3b82f6" stroke="#60a5fa" stroke-width="1.8"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
       </button>
-      <div class="tf-status-pill">AngelOne SmartAPI</div>
+      <div class="tf-status-pill tf-hide-mobile">AngelOne SmartAPI</div>
     </div>
   </header>
 
@@ -516,7 +574,7 @@ function symCellHtml(r) {
       </div>
     </div>
     <div class="mp-row-actions">
-      <a class="mp-act-btn" href="${tvUrl(r.sym)}" target="_blank" title="Open TradingView Chart">${CHART_SVG}</a>
+      <a class="mp-act-btn mp-tv-btn" href="${tvUrl(r.sym)}" target="_blank" title="Open TradingView Chart">${CHART_SVG}</a>
       <button class="mp-act-btn ${added}" onclick="toggleWatchlist('${r.sym}', this)" title="Add to Watchlist">${BOOKMARK_SVG}</button>
     </div>
   </div></td>`;
@@ -718,7 +776,8 @@ function drawSectorChart(secs) {
   if (!canvas || !secs.length) return;
   const dpr = window.devicePixelRatio || 1;
   const w = canvas.parentElement.clientWidth || 1000;
-  const h = 380;
+  const isMob = w < 520;
+  const h = isMob ? 270 : 380;
   canvas.width = w * dpr; canvas.height = h * dpr;
   canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
   const ctx = canvas.getContext('2d');
@@ -726,22 +785,22 @@ function drawSectorChart(secs) {
 
   const sorted = [...secs].sort((a, b) => b.score - a.score);
   const maxVal = Math.max(2, ...sorted.map(s => Math.abs(s.score))) * 1.18;
-  const padL = 44, padR = 16, padT = 24, padB = 82;
+  const padL = isMob ? 30 : 44, padR = isMob ? 8 : 16, padT = isMob ? 18 : 24, padB = isMob ? 68 : 82;
   const cw = w - padL - padR, ch = h - padT - padB;
   const zeroY = padT + ch / 2;
 
   ctx.strokeStyle = 'rgba(158, 180, 204, 0.16)';
   ctx.fillStyle = '#9eb4cc';
-  ctx.font = '600 11px Inter, sans-serif';
+  ctx.font = isMob ? '600 9.5px Inter, sans-serif' : '600 11px Inter, sans-serif';
   ctx.textAlign = 'right';
   for (const frac of [-1, -0.5, 0, 0.5, 1]) {
     const yy = zeroY - frac * (ch / 2);
     ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(w - padR, yy); ctx.stroke();
-    ctx.fillText((frac * maxVal).toFixed(1), padL - 6, yy + 4);
+    ctx.fillText((frac * maxVal).toFixed(1), padL - 5, yy + 4);
   }
 
   const slot = cw / sorted.length;
-  const barW = Math.min(48, slot * 0.62);
+  const barW = Math.min(isMob ? 24 : 48, slot * 0.62);
   sorted.forEach((s, i) => {
     const bx = padL + i * slot + (slot - barW) / 2;
     const bh = (Math.abs(s.score) / maxVal) * (ch / 2);
@@ -760,16 +819,16 @@ function drawSectorChart(secs) {
     ctx.fill();
 
     ctx.fillStyle = '#e8eef7';
-    ctx.font = '700 11px Inter, sans-serif';
+    ctx.font = isMob ? '700 9px Inter, sans-serif' : '700 11px Inter, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(s.score.toFixed(2), bx + barW / 2, pos ? by - 6 : by + bh + 13);
+    ctx.fillText(s.score.toFixed(isMob ? 1 : 2), bx + barW / 2, pos ? by - 4 : by + bh + 11);
 
     // Rotated sector label
     ctx.save();
-    ctx.translate(bx + barW / 2, h - 8);
+    ctx.translate(bx + barW / 2, h - 6);
     ctx.rotate(-Math.PI / 3);
     ctx.fillStyle = '#9eb4cc';
-    ctx.font = '600 10.5px Inter, sans-serif';
+    ctx.font = isMob ? '600 9px Inter, sans-serif' : '600 10.5px Inter, sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText(s.sector, 0, 0);
     ctx.restore();
