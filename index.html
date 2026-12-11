@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Market Pulse — Live F&O Scanner</title>
+<style>
+  :root {
+    --bg: #0b101b; --card: #121929; --card2: #182235; --border: #243047;
+    --text: #e6edf7; --muted: #8b9bb4; --green: #22c55e; --red: #ef4444; --blue: #3b82f6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding: 14px; max-width: 960px; margin: 0 auto; }
+  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+  .title { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .badge { font-size: 11px; padding: 3px 8px; border-radius: 999px; background: #1e293b; color: #38bdf8; border: 1px solid #334155; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tab { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--muted); cursor: pointer; font-weight: 600; font-size: 13px; }
+  .tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .filters { display: flex; gap: 8px; margin-bottom: 12px; align-items: center; flex-wrap: wrap; }
+  .flt { padding: 5px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card2); color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 600; }
+  .flt.active { color: #fff; border-color: #60a5fa; background: #1e3a5f; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 11px 14px; background: #0f1624; border-bottom: 1px solid var(--border); }
+  td { padding: 12px 14px; border-bottom: 1px solid #1a2438; font-size: 14px; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover { background: #162033; }
+  .sym { font-weight: 700; font-size: 15px; color: #f8fafc; }
+  .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .rfac { font-weight: 700; color: #e2e8f0; }
+  .pos { color: var(--green); font-weight: 700; }
+  .neg { color: var(--red); font-weight: 700; }
+  .pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .pill.bull { background: rgba(34,197,94,0.14); color: var(--green); }
+  .pill.bear { background: rgba(239,68,68,0.14); color: var(--red); }
+  .right { text-align: right; }
+  .center { text-align: center; }
+  .empty { padding: 28px; text-align: center; color: var(--muted); }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">⚡ Market Pulse <span class="badge" id="modeBadge">Loading...</span></div>
+    <div class="sub" id="updatedAt">Updated: --</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="setTab('boost', this)">🚀 INTRADAY BOOST</button>
+    <button class="tab" onclick="setTab('beacon', this)">🔥 BREAKOUT BEACON</button>
+  </div>
+
+  <div class="filters">
+    <button class="flt active" onclick="setDir('ALL', this)">All</button>
+    <button class="flt" onclick="setDir('BULL', this)">🟢 Bull Only</button>
+    <button class="flt" onclick="setDir('BEAR', this)">🔴 Bear Only</button>
+  </div>
+
+  <div class="panel">
+    <table id="tbl"></table>
+  </div>
+
+<script>
+let currentTab = 'boost';
+let currentDir = 'ALL';
+let latestData = null;
+
+function setTab(t, el) {
+  currentTab = t;
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  render();
+}
+function setDir(d, el) {
+  currentDir = d;
+  document.querySelectorAll('.flt').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  render();
+}
+
+function render() {
+  if (!latestData) return;
+  document.getElementById('modeBadge').textContent = latestData.mode || 'LIVE';
+  document.getElementById('updatedAt').textContent = 'Updated: ' + (latestData.updated_at || '--');
+  const tbl = document.getElementById('tbl');
+
+  if (currentTab === 'boost') {
+    let rows = (latestData.intraday_boost || []).filter(r => currentDir === 'ALL' || r.sgn === currentDir);
+    let html = `<thead><tr><th>Symbol</th><th class="right">R.Fac</th><th class="right">%</th><th class="center">SGN</th></tr></thead><tbody>`;
+    if (!rows.length) html += `<tr><td colspan="4" class="empty">No Intraday Boost signals yet.</td></tr>`;
+    for (const r of rows) {
+      const cls = r.pct >= 0 ? 'pos' : 'neg';
+      const arrow = r.pct >= 0 ? '▲' : '▼';
+      const sgnCls = r.sgn === 'BULL' ? 'bull' : 'bear';
+      const icon = r.sgn === 'BULL' ? '🐂 BULL' : '🐻 BEAR';
+      html += `<tr>
+        <td><div class="sym">${r.sym}</div><div class="sub">Day ${r.day_rfac}x | Peak5m ${r.peak5m}x</div></td>
+        <td class="right rfac">${Number(r.rfac).toFixed(2)}</td>
+        <td class="right ${cls}">${arrow} ${Math.abs(r.pct).toFixed(2)}%</td>
+        <td class="center"><span class="pill ${sgnCls}">${icon}</span></td>
+      </tr>`;
+    }
+    html += `</tbody>`;
+    tbl.innerHTML = html;
+  } else {
+    let rows = (latestData.breakout_beacon || []).filter(r => currentDir === 'ALL' || r.sgn === currentDir);
+    let html = `<thead><tr><th>Symbol</th><th class="right">%</th><th class="right">SGN %</th><th class="right">Time</th><th class="center">SGN</th></tr></thead><tbody>`;
+    if (!rows.length) html += `<tr><td colspan="5" class="empty">No Breakout Beacon signals yet.</td></tr>`;
+    for (const r of rows) {
+      const cls = r.pct >= 0 ? 'pos' : 'neg';
+      const scls = r.sgn_pct >= 0 ? 'pos' : 'neg';
+      const sgnCls = r.sgn === 'BULL' ? 'bull' : 'bear';
+      const icon = r.sgn === 'BULL' ? '🐂 BULL' : '🐻 BEAR';
+      html += `<tr>
+        <td><div class="sym">${r.sym}</div><div class="sub">5m Vol ${r.vol5m}x</div></td>
+        <td class="right ${cls}">${r.pct > 0 ? '+' : ''}${Number(r.pct).toFixed(2)}%</td>
+        <td class="right ${scls}">${r.sgn_pct > 0 ? '+' : ''}${Number(r.sgn_pct).toFixed(2)}%</td>
+        <td class="right rfac">${r.time}</td>
+        <td class="center"><span class="pill ${sgnCls}">${icon}</span></td>
+      </tr>`;
+    }
+    html += `</tbody>`;
+    tbl.innerHTML = html;
+  }
+}
+
+async function poll() {
+  try {
+    const res = await fetch('./market_pulse_live.json?t=' + Date.now());
+    latestData = await res.json();
+    render();
+  } catch (e) {}
+}
+poll();
+setInterval(poll, 15000);
+</script>
+</body>
+</html>
