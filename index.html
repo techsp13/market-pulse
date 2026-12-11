@@ -725,7 +725,7 @@ function mobCardBase(r, bodyHtml, showSgn = false) {
   const up = pct >= 0;
   return `<div class="mp-mob-card">
     <div class="mp-mc-top">
-      <div class="mp-mc-avatar" style="background:${logoColor(r.sym)}">${r.sym.slice(0,2)}</div>
+      <div class="mp-mc-avatar" style="background:${symAvatarColor(r.sym)}">${r.sym.slice(0,2)}</div>
       <div class="mp-mc-actions">
         <a class="mp-mc-tv" href="${tvUrl(r.sym)}" target="_blank" title="Open TradingView Chart">${CHART_SVG}</a>
         <button class="mp-mc-bm ${isAdded?'is-added':''}" onclick="toggleWatchlist('${r.sym}', this); this.textContent=this.classList.contains('is-added')?'✓':'+'" title="Add to Watchlist">${isAdded?'✓':'+'}</button>
