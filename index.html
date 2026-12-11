@@ -6,37 +6,41 @@
 <title>Market Pulse — Live F&O Scanner</title>
 <style>
   :root {
-    --bg: #0b101b; --card: #121929; --card2: #182235; --border: #243047;
-    --text: #e6edf7; --muted: #8b9bb4; --green: #22c55e; --red: #ef4444; --blue: #3b82f6;
+    --bg: #090e1a; --card: #111827; --card2: #162033; --border: #223049;
+    --text: #e6edf7; --muted: #8b9bb4; --green: #22c55e; --red: #ef4444; --blue: #3b82f6; --gold: #f59e0b;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background: var(--bg); color: var(--text); padding: 14px; max-width: 960px; margin: 0 auto; }
-  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
-  .title { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-  .badge { font-size: 11px; padding: 3px 8px; border-radius: 999px; background: #1e293b; color: #38bdf8; border: 1px solid #334155; }
-  .tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-  .tab { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--muted); cursor: pointer; font-weight: 600; font-size: 13px; }
-  .tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
-  .filters { display: flex; gap: 8px; margin-bottom: 12px; align-items: center; flex-wrap: wrap; }
-  .flt { padding: 5px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card2); color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 600; }
+  body { background: var(--bg); color: var(--text); padding: 14px; max-width: 1360px; margin: 0 auto; }
+  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
+  .title { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 8px; letter-spacing: -0.02em; }
+  .badge { font-size: 11px; padding: 3px 9px; border-radius: 999px; background: #172554; color: #60a5fa; border: 1px solid #1d4ed8; font-weight: 700; }
+  .controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+  .filters { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .flt { padding: 6px 13px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 700; transition: 0.15s; }
   .flt.active { color: #fff; border-color: #60a5fa; background: #1e3a5f; }
-  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.28); }
+  .panel-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: #0d1424; border-bottom: 1px solid var(--border); }
+  .panel-title { font-size: 14px; font-weight: 800; letter-spacing: 0.03em; display: flex; align-items: center; gap: 7px; }
+  .cnt { font-size: 11px; color: var(--muted); background: #1a2438; padding: 2px 8px; border-radius: 999px; }
   table { width: 100%; border-collapse: collapse; }
-  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 11px 14px; background: #0f1624; border-bottom: 1px solid var(--border); }
-  td { padding: 12px 14px; border-bottom: 1px solid #1a2438; font-size: 14px; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 9px 12px; background: #0f172a; border-bottom: 1px solid var(--border); }
+  td { padding: 10px 12px; border-bottom: 1px solid #1a2438; font-size: 13px; }
   tr:last-child td { border-bottom: none; }
   tr:hover { background: #162033; }
-  .sym { font-weight: 700; font-size: 15px; color: #f8fafc; }
+  .sym { font-weight: 700; font-size: 14px; color: #f8fafc; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .both { font-size: 10px; padding: 1px 6px; border-radius: 5px; background: rgba(245,158,11,0.16); color: var(--gold); border: 1px solid rgba(245,158,11,0.35); font-weight: 800; }
   .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
   .rfac { font-weight: 700; color: #e2e8f0; }
   .pos { color: var(--green); font-weight: 700; }
   .neg { color: var(--red); font-weight: 700; }
-  .pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
   .pill.bull { background: rgba(34,197,94,0.14); color: var(--green); }
   .pill.bear { background: rgba(239,68,68,0.14); color: var(--red); }
   .right { text-align: right; }
   .center { text-align: center; }
-  .empty { padding: 28px; text-align: center; color: var(--muted); }
+  .empty { padding: 24px; text-align: center; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -45,32 +49,37 @@
     <div class="sub" id="updatedAt">Updated: --</div>
   </div>
 
-  <div class="tabs">
-    <button class="tab active" onclick="setTab('boost', this)">🚀 INTRADAY BOOST</button>
-    <button class="tab" onclick="setTab('beacon', this)">🔥 BREAKOUT BEACON</button>
+  <div class="controls">
+    <div class="filters">
+      <button class="flt active" onclick="setDir('ALL', this)">All Signals</button>
+      <button class="flt" onclick="setDir('BULL', this)">🟢 Bull Only</button>
+      <button class="flt" onclick="setDir('BEAR', this)">🔴 Bear Only</button>
+      <button class="flt" onclick="setDir('BOTH', this)">⭐ Both Scanners</button>
+    </div>
   </div>
 
-  <div class="filters">
-    <button class="flt active" onclick="setDir('ALL', this)">All</button>
-    <button class="flt" onclick="setDir('BULL', this)">🟢 Bull Only</button>
-    <button class="flt" onclick="setDir('BEAR', this)">🔴 Bear Only</button>
-  </div>
+  <div class="grid">
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title">🚀 INTRADAY BOOST <span style="font-weight:500;color:var(--muted);font-size:12px;">(R.Fac)</span></div>
+        <span class="cnt" id="boostCnt">0</span>
+      </div>
+      <table id="boostTbl"></table>
+    </div>
 
-  <div class="panel">
-    <table id="tbl"></table>
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title">🔥 BREAKOUT BEACON <span style="font-weight:500;color:var(--muted);font-size:12px;">(5m Triggers)</span></div>
+        <span class="cnt" id="beaconCnt">0</span>
+      </div>
+      <table id="beaconTbl"></table>
+    </div>
   </div>
 
 <script>
-let currentTab = 'boost';
 let currentDir = 'ALL';
 let latestData = null;
 
-function setTab(t, el) {
-  currentTab = t;
-  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-  el.classList.add('active');
-  render();
-}
 function setDir(d, el) {
   currentDir = d;
   document.querySelectorAll('.flt').forEach(b => b.classList.remove('active'));
@@ -78,50 +87,65 @@ function setDir(d, el) {
   render();
 }
 
+function matchFilter(r, bothSet) {
+  if (currentDir === 'ALL') return true;
+  if (currentDir === 'BOTH') return bothSet.has(r.sym);
+  return r.sgn === currentDir;
+}
+
 function render() {
   if (!latestData) return;
   document.getElementById('modeBadge').textContent = latestData.mode || 'LIVE';
   document.getElementById('updatedAt').textContent = 'Updated: ' + (latestData.updated_at || '--');
-  const tbl = document.getElementById('tbl');
 
-  if (currentTab === 'boost') {
-    let rows = (latestData.intraday_boost || []).filter(r => currentDir === 'ALL' || r.sgn === currentDir);
-    let html = `<thead><tr><th>Symbol</th><th class="right">R.Fac</th><th class="right">%</th><th class="center">SGN</th></tr></thead><tbody>`;
-    if (!rows.length) html += `<tr><td colspan="4" class="empty">No Intraday Boost signals yet.</td></tr>`;
-    for (const r of rows) {
-      const cls = r.pct >= 0 ? 'pos' : 'neg';
-      const arrow = r.pct >= 0 ? '▲' : '▼';
-      const sgnCls = r.sgn === 'BULL' ? 'bull' : 'bear';
-      const icon = r.sgn === 'BULL' ? '🐂 BULL' : '🐻 BEAR';
-      html += `<tr>
-        <td><div class="sym">${r.sym}</div><div class="sub">Day ${r.day_rfac}x | Peak5m ${r.peak5m}x</div></td>
-        <td class="right rfac">${Number(r.rfac).toFixed(2)}</td>
-        <td class="right ${cls}">${arrow} ${Math.abs(r.pct).toFixed(2)}%</td>
-        <td class="center"><span class="pill ${sgnCls}">${icon}</span></td>
-      </tr>`;
-    }
-    html += `</tbody>`;
-    tbl.innerHTML = html;
-  } else {
-    let rows = (latestData.breakout_beacon || []).filter(r => currentDir === 'ALL' || r.sgn === currentDir);
-    let html = `<thead><tr><th>Symbol</th><th class="right">%</th><th class="right">SGN %</th><th class="right">Time</th><th class="center">SGN</th></tr></thead><tbody>`;
-    if (!rows.length) html += `<tr><td colspan="5" class="empty">No Breakout Beacon signals yet.</td></tr>`;
-    for (const r of rows) {
-      const cls = r.pct >= 0 ? 'pos' : 'neg';
-      const scls = r.sgn_pct >= 0 ? 'pos' : 'neg';
-      const sgnCls = r.sgn === 'BULL' ? 'bull' : 'bear';
-      const icon = r.sgn === 'BULL' ? '🐂 BULL' : '🐻 BEAR';
-      html += `<tr>
-        <td><div class="sym">${r.sym}</div><div class="sub">5m Vol ${r.vol5m}x</div></td>
-        <td class="right ${cls}">${r.pct > 0 ? '+' : ''}${Number(r.pct).toFixed(2)}%</td>
-        <td class="right ${scls}">${r.sgn_pct > 0 ? '+' : ''}${Number(r.sgn_pct).toFixed(2)}%</td>
-        <td class="right rfac">${r.time}</td>
-        <td class="center"><span class="pill ${sgnCls}">${icon}</span></td>
-      </tr>`;
-    }
-    html += `</tbody>`;
-    tbl.innerHTML = html;
+  const boostAll = latestData.intraday_boost || [];
+  const beaconAll = latestData.breakout_beacon || [];
+  const boostSyms = new Set(boostAll.map(r => r.sym));
+  const beaconSyms = new Set(beaconAll.map(r => r.sym));
+  const bothSet = new Set([...boostSyms].filter(s => beaconSyms.has(s)));
+
+  // Render Intraday Boost
+  const boostRows = boostAll.filter(r => matchFilter(r, bothSet));
+  document.getElementById('boostCnt').textContent = boostRows.length;
+  let bHtml = `<thead><tr><th>Symbol</th><th class="right">R.Fac</th><th class="right">%</th><th class="center">SGN</th></tr></thead><tbody>`;
+  if (!boostRows.length) bHtml += `<tr><td colspan="4" class="empty">No Intraday Boost signals match filter.</td></tr>`;
+  for (const r of boostRows) {
+    const cls = r.pct >= 0 ? 'pos' : 'neg';
+    const arrow = r.pct >= 0 ? '▲' : '▼';
+    const sgnCls = r.sgn === 'BULL' ? 'bull' : 'bear';
+    const icon = r.sgn === 'BULL' ? '🐂 BULL' : '🐻 BEAR';
+    const badge = bothSet.has(r.sym) ? `<span class="both">⭐ BOTH</span>` : '';
+    bHtml += `<tr>
+      <td><div class="sym">${r.sym}${badge}</div><div class="sub">Day ${r.day_rfac}x | Peak5m ${r.peak5m}x</div></td>
+      <td class="right rfac">${Number(r.rfac).toFixed(2)}</td>
+      <td class="right ${cls}">${arrow} ${Math.abs(r.pct).toFixed(2)}%</td>
+      <td class="center"><span class="pill ${sgnCls}">${icon}</span></td>
+    </tr>`;
   }
+  bHtml += `</tbody>`;
+  document.getElementById('boostTbl').innerHTML = bHtml;
+
+  // Render Breakout Beacon
+  const beaconRows = beaconAll.filter(r => matchFilter(r, bothSet));
+  document.getElementById('beaconCnt').textContent = beaconRows.length;
+  let cHtml = `<thead><tr><th>Symbol</th><th class="right">%</th><th class="right">SGN %</th><th class="right">Time</th><th class="center">SGN</th></tr></thead><tbody>`;
+  if (!beaconRows.length) cHtml += `<tr><td colspan="5" class="empty">No Breakout Beacon signals match filter.</td></tr>`;
+  for (const r of beaconRows) {
+    const cls = r.pct >= 0 ? 'pos' : 'neg';
+    const scls = r.sgn_pct >= 0 ? 'pos' : 'neg';
+    const sgnCls = r.sgn === 'BULL' ? 'bull' : 'bear';
+    const icon = r.sgn === 'BULL' ? '🐂 BULL' : '🐻 BEAR';
+    const badge = bothSet.has(r.sym) ? `<span class="both">⭐ BOTH</span>` : '';
+    cHtml += `<tr>
+      <td><div class="sym">${r.sym}${badge}</div><div class="sub">5m Vol ${r.vol5m}x</div></td>
+      <td class="right ${cls}">${r.pct > 0 ? '+' : ''}${Number(r.pct).toFixed(2)}%</td>
+      <td class="right ${scls}">${r.sgn_pct > 0 ? '+' : ''}${Number(r.sgn_pct).toFixed(2)}%</td>
+      <td class="right rfac">${r.time}</td>
+      <td class="center"><span class="pill ${sgnCls}">${icon}</span></td>
+    </tr>`;
+  }
+  cHtml += `</tbody>`;
+  document.getElementById('beaconTbl').innerHTML = cHtml;
 }
 
 async function poll() {
