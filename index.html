@@ -445,14 +445,16 @@
     .mp-mob-strip {
       display: flex; flex-direction: row; gap: .55rem;
       overflow-x: auto; overflow-y: hidden;
-      scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      touch-action: pan-x pan-y;
+      scroll-behavior: auto;
       scrollbar-width: none; padding: .1rem .05rem .25rem;
       width: 100%; max-width: 100%;
     }
     .mp-mob-strip::-webkit-scrollbar { display: none; }
     .mp-mob-card {
       flex: 0 0 134px; min-width: 134px; max-width: 134px;
-      scroll-snap-align: start;
       background: #0d1524; border: 1px solid rgba(148, 163, 184, 0.14);
       border-radius: .78rem; padding: .62rem .6rem;
       display: flex; flex-direction: column; gap: .38rem;
@@ -876,7 +878,7 @@ function renderScannerCard({ id, title, thumb, tip, rows, showSideFilters, thead
 
   const deskPanelClass = `${panelClass} ${hasMob ? 'mp-has-mob' : ''} ${st.expanded ? 'mp-mob-expanded' : ''}`.trim();
 
-  return `${mobHtml}<section class="mp-panel ${deskPanelClass}">
+  return `${mobHtml}<section class="mp-panel ${deskPanelClass}" data-panel-id="${id}">
     <div class="mp-panel-head">
       <div class="mp-head-left">
         ${thumb ? `<div class="mp-thumb">${thumb}</div>` : ''}
@@ -1248,12 +1250,40 @@ function renderWatchlist() {
   });
 }
 
+let _touchActive = false;
+let _lastScrollTs = 0;
+let _pendingPollRender = false;
+document.addEventListener('touchstart', () => { _touchActive = true; }, { passive: true });
+document.addEventListener('touchend', () => {
+  _touchActive = false;
+  if (_pendingPollRender) { _pendingPollRender = false; setTimeout(() => { if (!_touchActive) render(); }, 120); }
+}, { passive: true });
+document.addEventListener('touchcancel', () => { _touchActive = false; }, { passive: true });
+document.addEventListener('scroll', (e) => {
+  if (e.target && e.target.classList && e.target.classList.contains('mp-mob-strip')) {
+    _lastScrollTs = Date.now();
+  }
+}, { passive: true, capture: true });
+
 function render() {
   if (!latestData) return;
   const activeEl = document.activeElement;
   const activeSearchId = activeEl && activeEl.dataset ? activeEl.dataset.searchId : null;
   const selStart = activeSearchId ? activeEl.selectionStart : null;
   const selEnd = activeSearchId ? activeEl.selectionEnd : null;
+
+  const main = document.getElementById('mainPage');
+  const savedWinX = window.scrollX, savedWinY = window.scrollY;
+  const savedMobScroll = {};
+  main.querySelectorAll('.mp-mob-section[data-mob-id] .mp-mob-strip').forEach(el => {
+    const id = el.closest('[data-mob-id]').dataset.mobId;
+    if (id) savedMobScroll[id] = el.scrollLeft;
+  });
+  const savedTblScroll = {};
+  main.querySelectorAll('.mp-panel[data-panel-id] .mp-tbl-wrap').forEach(el => {
+    const id = el.closest('[data-panel-id]').dataset.panelId;
+    if (id) savedTblScroll[id] = el.scrollTop;
+  });
 
   document.getElementById('updatedAt').textContent = (latestData.mode || 'LIVE') + ' · ' + (latestData.updated_at || '--');
   const n = latestData.nifty || {};
@@ -1265,11 +1295,24 @@ function render() {
     np.style.display = 'none';
   }
   renderNav();
-  const main = document.getElementById('mainPage');
   if (currentPage === 'marketPulse') main.innerHTML = renderMarketPulse();
   else if (currentPage === 'sectorScope') main.innerHTML = renderSectorScope();
   else if (currentPage === 'insiderStrategy') main.innerHTML = renderInsiderStrategy();
   else main.innerHTML = renderWatchlist();
+
+  Object.entries(savedMobScroll).forEach(([id, sl]) => {
+    if (!sl) return;
+    const el = main.querySelector(`.mp-mob-section[data-mob-id="${id}"] .mp-mob-strip`);
+    if (el) el.scrollLeft = sl;
+  });
+  Object.entries(savedTblScroll).forEach(([id, st]) => {
+    if (!st) return;
+    const el = main.querySelector(`.mp-panel[data-panel-id="${id}"] .mp-tbl-wrap`);
+    if (el) el.scrollTop = st;
+  });
+  if (window.scrollX !== savedWinX || window.scrollY !== savedWinY) {
+    window.scrollTo(savedWinX, savedWinY);
+  }
 
   if (activeSearchId) {
     const el = main.querySelector(`input[data-search-id="${activeSearchId}"]`);
@@ -1285,6 +1328,10 @@ async function poll() {
   try {
     const res = await fetch(DATA_URL + '?t=' + Date.now());
     latestData = await res.json();
+    if (_touchActive || (Date.now() - _lastScrollTs < 600)) {
+      _pendingPollRender = true;
+      return;
+    }
     render();
   } catch (e) {}
 }
