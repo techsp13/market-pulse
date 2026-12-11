@@ -1,354 +1,934 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Market Pulse — TradeFinder Pro Scanner (AngelOne)</title>
+<title>Market Pulse — Tradefinder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #090e1a; --card: #111827; --card2: #0d1424; --hover: #162033; --border: #223049;
-    --text: #e6edf7; --muted: #8b9bb4; --green: #22c55e; --red: #ef4444; --blue: #3b82f6; --gold: #f59e0b;
+    --radius-sm: .25rem; --radius-md: .375rem; --radius-lg: .5rem;
+    --radius-xl: .75rem; --radius-2xl: 1rem; --radius-3xl: 1.5rem;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    --font-display: "Manrope", "Inter", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background: var(--bg); color: var(--text); padding: 14px; max-width: 1440px; margin: 0 auto; }
-  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
-  .title-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
-  .badge { font-size: 11px; padding: 3px 9px; border-radius: 999px; background: #172554; color: #60a5fa; border: 1px solid #1d4ed8; font-weight: 700; }
-  .nifty-pill { font-size: 12px; padding: 4px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); font-weight: 700; }
-  .tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
-  .tab { padding: 7px 14px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 700; transition: 0.15s; }
-  .tab.active { color: #fff; background: #1d4ed8; border-color: #3b82f6; }
-  .controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
-  .filters { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .flt { padding: 6px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 700; transition: 0.15s; }
-  .flt.active { color: #fff; border-color: #60a5fa; background: #1e3a5f; }
-  select.inp, input.inp { padding: 6px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 12px; font-weight: 600; outline: none; }
-  select.inp:focus, input.inp:focus { border-color: #3b82f6; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
-  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
-  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.28); min-width: 0; }
-  .panel-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--card2); border-bottom: 1px solid var(--border); gap: 8px; }
-  .panel-title { font-size: 13px; font-weight: 800; letter-spacing: 0.02em; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
-  .panel-sub { font-weight: 500; color: var(--muted); font-size: 11px; }
-  .cnt { font-size: 11px; color: var(--muted); background: #1a2438; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
-  .tbl-wrap { overflow-x: auto; max-height: 410px; overflow-y: auto; }
-  table { width: 100%; border-collapse: collapse; }
-  th { position: sticky; top: 0; z-index: 1; text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding: 8px 8px; background: #0f172a; border-bottom: 1px solid var(--border); white-space: nowrap; }
-  td { padding: 7px 8px; border-bottom: 1px solid #1a2438; font-size: 12px; white-space: nowrap; }
-  tr:last-child td { border-bottom: none; }
-  tr:hover { background: var(--hover); }
-  .sym-link { font-weight: 700; font-size: 13px; color: #f8fafc; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
-  .sym-link:hover { color: #60a5fa; text-decoration: underline; }
-  .both { font-size: 9px; padding: 1px 5px; border-radius: 5px; background: rgba(245,158,11,0.16); color: var(--gold); border: 1px solid rgba(245,158,11,0.35); font-weight: 800; }
-  .sec-tag { font-size: 9px; padding: 1px 5px; border-radius: 4px; background: #1e293b; color: #94a3b8; font-weight: 600; }
-  .sub { font-size: 10px; color: var(--muted); margin-top: 2px; }
-  .rfac { font-weight: 700; color: #e2e8f0; }
-  .pos { color: var(--green); font-weight: 700; }
-  .neg { color: var(--red); font-weight: 700; }
-  .pill { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; }
-  .pill.bull { background: rgba(34,197,94,0.14); color: var(--green); }
-  .pill.bear { background: rgba(239,68,68,0.14); color: var(--red); }
-  .right { text-align: right; }
-  .center { text-align: center; }
-  .empty { padding: 22px; text-align: center; color: var(--muted); font-size: 12px; }
-  /* Heatmap tiles */
-  .hm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 6px; padding: 10px; max-height: 410px; overflow-y: auto; }
-  .hm-tile { border-radius: 8px; padding: 8px; text-decoration: none; color: #fff; display: flex; flex-direction: column; justify-content: space-between; min-height: 64px; border: 1px solid rgba(255,255,255,0.08); transition: transform 0.12s; }
-  .hm-tile:hover { transform: scale(1.03); }
-  .hm-sym { font-weight: 800; font-size: 12px; letter-spacing: 0.01em; }
-  .hm-pct { font-weight: 800; font-size: 13px; margin-top: 2px; }
-  .hm-meta { font-size: 10px; opacity: 0.85; margin-top: 3px; }
-  /* Sector Scope */
-  .bar-chart { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-  .bar-row { display: grid; grid-template-columns: 110px 1fr 70px; align-items: center; gap: 10px; font-size: 12px; }
-  .bar-track { height: 18px; background: #0f172a; border-radius: 6px; overflow: hidden; position: relative; border: 1px solid #1e293b; }
-  .bar-fill { height: 100%; border-radius: 6px; transition: width 0.3s; }
-  .breadth-wrap { padding: 6px 12px; background: #0f172a; border-bottom: 1px solid var(--border); font-size: 11px; }
-  .breadth-bar { height: 6px; border-radius: 999px; background: var(--red); overflow: hidden; margin-top: 4px; }
-  .breadth-up { height: 100%; background: var(--green); }
+  [data-theme="dark"] {
+    --ink: #04070e; --ink-soft: #0a1220;
+    --panel: #0a1220; --panel-solid: #0a1220; --surface: #0a1220;
+    --surface-fill: linear-gradient(165deg, #0d1524, #0a1220 52%, #080e18);
+    --surface-hover: #101a2c;
+    --chip: #070d16; --input-bg: #070d16;
+    --surface-border: rgba(120, 150, 185, 0.102);
+    --surface-shadow: inset 0 1px 0 rgba(255,255,255,0.03), 0 12px 28px rgba(0,0,0,0.4);
+    --text: #e8eef7; --muted: #8fa4bc; --background: #04070e;
+    --accent: #4b8ef7; --accent-strong: #2f6fed; --accent-ink: #f4f7fb;
+    --warn: #e8b84a; --info: #60a5fa; --danger: #f07178;
+    --up: #3ecf8e; --up-soft: rgba(62, 207, 142, 0.16);
+    --down: #f07178; --down-soft: rgba(240, 113, 120, 0.16);
+    --glow: rgba(75, 142, 247, 0.14);
+    --glass-highlight: rgba(255,255,255,0.035);
+    --sidebar: linear-gradient(180deg, color-mix(in srgb, var(--accent) 8%, var(--panel-solid)) 0%, var(--panel-solid) 52%, var(--chip) 100%);
+    --chart-axis: #9eb4cc; --chart-grid: rgba(158, 180, 204, 0.16);
+    --page-bg: radial-gradient(ellipse 70% 42% at 8% -8%, rgba(59, 120, 231, 0.06), transparent 55%),
+               radial-gradient(ellipse 50% 36% at 96% 4%, rgba(56, 189, 248, 0.03), transparent 50%),
+               linear-gradient(180deg, #060a12, #04070e 52%, #03060c);
+  }
+  [data-theme="light"] {
+    --ink: #f4f7fb; --ink-soft: #ffffff;
+    --panel: #ffffff; --panel-solid: #ffffff; --surface: #ffffff;
+    --surface-fill: linear-gradient(165deg, #ffffff, #f8fafd 52%, #f1f5fb);
+    --surface-hover: #f1f5f9;
+    --chip: #eef2f7; --input-bg: #f1f5f9;
+    --surface-border: rgba(15, 23, 42, 0.09);
+    --surface-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    --text: #0f172a; --muted: #64748b; --background: #f4f7fb;
+    --accent: #2563eb; --accent-strong: #1d4ed8; --accent-ink: #ffffff;
+    --up: #16a34a; --up-soft: rgba(22, 163, 74, 0.13);
+    --down: #dc2626; --down-soft: rgba(220, 38, 38, 0.12);
+    --glow: rgba(37, 99, 235, 0.10);
+    --sidebar: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    --chart-axis: #475569; --chart-grid: rgba(15, 23, 42, 0.10);
+    --page-bg: linear-gradient(180deg, #f8fafc, #f1f5f9);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--text);
+    background: var(--page-bg);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Shell Layout */
+  .tf-shell { min-height: 100vh; display: flex; flex-direction: column; }
+  @media (min-width: 1501px) {
+    .tf-body-wrap { display: grid; grid-template-columns: 228px minmax(0, 1fr); flex: 1; }
+    .tf-shell-aside { display: flex !important; position: sticky; top: 3.55rem; height: calc(100vh - 3.55rem); }
+    .tf-menu-btn { display: none !important; }
+  }
+  @media (max-width: 1500px) {
+    .tf-shell-aside { display: none; }
+  }
+
+  /* Topbar */
+  .tf-topbar {
+    position: sticky; top: 0; z-index: 40;
+    height: 3.55rem; padding: 0 1.1rem;
+    display: flex; align-items: center; justify-content: space-between; gap: .85rem;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 8%, var(--panel-solid)) 0, var(--panel-solid) 100%);
+    border-bottom: 1px solid var(--surface-border);
+    box-shadow: var(--surface-shadow), 0 8px 24px var(--glow);
+  }
+  @media (max-width: 640px) { .tf-topbar { height: 3.35rem; padding: 0 .7rem; } }
+  .tf-top-left { display: flex; align-items: center; gap: .75rem; min-width: 0; }
+  .tf-icon-btn {
+    width: 2.2rem; height: 2.2rem; border-radius: .65rem;
+    background: color-mix(in srgb, var(--text) 5%, transparent);
+    border: 1px solid var(--surface-border);
+    color: var(--text); cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; transition: .15s;
+  }
+  .tf-icon-btn:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+  .tf-brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; color: inherit; cursor: pointer; }
+  .tf-title-group { display: flex; flex-direction: column; line-height: 1.12; }
+  .tf-kicker { font-size: .62rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .tf-h1 { font-family: var(--font-display); font-size: 1.18rem; font-weight: 800; letter-spacing: -.025em; color: var(--text); }
+
+  .tf-top-right { display: flex; align-items: center; gap: .55rem; }
+  .tf-status-pill {
+    display: inline-flex; align-items: center; gap: .45rem;
+    padding: .32rem .75rem; border-radius: 999px;
+    background: color-mix(in srgb, var(--chip) 80%, var(--panel-solid));
+    border: 1px solid var(--surface-border);
+    font-size: .74rem; font-weight: 700; color: var(--text); white-space: nowrap;
+  }
+  .tf-dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--up); box-shadow: 0 0 8px var(--up); }
+
+  /* Sidebar / Drawer */
+  .tf-shell-aside, .tf-drawer-panel {
+    background: var(--sidebar);
+    border-right: 1px solid var(--surface-border);
+    padding: .9rem .7rem .85rem;
+    flex-direction: column; gap: .3rem; position: relative;
+  }
+  .tf-drawer-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 60;
+    background: rgba(2, 6, 14, 0.72); backdrop-filter: blur(4px);
+  }
+  .tf-drawer-backdrop.open { display: flex; }
+  .tf-drawer-panel {
+    width: min(20.5rem, 88vw); height: 100%; display: flex;
+    box-shadow: var(--surface-shadow), 8px 0 28px var(--glow);
+  }
+  .tf-nav-group { font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); padding: .65rem .6rem .25rem; opacity: .8; }
+  .tf-nav-link {
+    position: relative; display: flex; align-items: center; gap: .6rem;
+    min-height: 2.2rem; padding: .38rem .65rem; border-radius: .7rem;
+    color: var(--muted); font-size: .88rem; font-weight: 600;
+    cursor: pointer; border: 0; background: transparent; width: 100%; text-align: left; transition: .15s;
+  }
+  .tf-nav-link:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); color: var(--text); }
+  .tf-nav-link.is-active {
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 16%, var(--panel-solid)) 0, color-mix(in srgb, var(--accent) 6%, transparent) 100%);
+    color: var(--text);
+    box-shadow: inset 0 1px 0 var(--glass-highlight);
+  }
+  .tf-nav-link.is-active::before {
+    content: ""; position: absolute; left: .18rem; top: 50%; transform: translateY(-50%);
+    width: 2.5px; height: 1.05rem; border-radius: 999px;
+    background: var(--accent); box-shadow: 0 0 8px var(--glow);
+  }
+
+  /* Page Content */
+  .mp-page { padding: .85rem 1.1rem 1.4rem; width: 100%; min-width: 0; }
+  @media (max-width: 767px) { .mp-page { padding: .6rem .55rem 1rem; } }
+
+  /* 2-Column Scanner Grid */
+  .mp-grid-prod-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; align-items: start; }
+  @media (max-width: 1020px) { .mp-grid-prod-2 { grid-template-columns: 1fr; } }
+
+  /* Scanner Card (.mp-panel) */
+  .mp-panel {
+    background: var(--surface-fill);
+    border: 1px solid var(--surface-border);
+    border-radius: 1.15rem;
+    box-shadow: var(--surface-shadow);
+    backdrop-filter: blur(16px) saturate(1.2);
+    overflow: hidden; min-width: 0;
+    transition: box-shadow .2s, border-color .2s;
+  }
+  .mp-panel:hover { border-color: color-mix(in srgb, var(--accent) 22%, var(--surface-border)); }
+
+  .mp-panel-head {
+    padding: .95rem .95rem .7rem;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; flex-wrap: wrap;
+  }
+  .mp-head-left { display: flex; align-items: center; gap: .75rem; min-width: 0; flex: 1; }
+  .mp-thumb { width: 88px; height: 88px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  @media (max-width: 640px) { .mp-thumb { width: 58px; height: 58px; } }
+  .mp-title-col { display: flex; flex-direction: column; gap: .42rem; min-width: 0; }
+  .mp-title-row { display: flex; align-items: center; gap: .4rem; }
+  .mp-panel-title {
+    font-family: var(--font-display); font-size: 1.25rem; font-weight: 800;
+    letter-spacing: -.03em; line-height: 1.2; color: var(--text);
+  }
+  .mp-bulb-btn {
+    background: none; border: 0; cursor: pointer; font-size: 1rem; line-height: 1;
+    position: relative; padding: 2px;
+  }
+  .mp-tooltip {
+    display: none; position: absolute; left: 0; top: 130%; z-index: 50; width: 280px;
+    background: #ffffff; color: #0f172a; font-family: var(--font-sans); font-size: .76rem; font-weight: 500;
+    line-height: 1.45; padding: .75rem .9rem; border-radius: .75rem;
+    box-shadow: 0 16px 36px rgba(0,0,0,0.45);
+  }
+  .mp-bulb-btn:hover .mp-tooltip, .mp-bulb-btn:focus .mp-tooltip { display: block; }
+
+  .mp-badges-row { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
+  .mp-howto-btn {
+    display: inline-flex; align-items: center; gap: .38rem;
+    padding: .2rem .6rem; border-radius: 999px;
+    background: color-mix(in srgb, var(--text) 7%, transparent);
+    border: 1px solid var(--surface-border);
+    color: var(--text); font-size: .7rem; font-weight: 700; cursor: pointer;
+  }
+  .mp-play-dot {
+    width: 15px; height: 15px; border-radius: 50%; background: var(--accent); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 8px;
+  }
+  .mp-live-pill {
+    display: inline-flex; align-items: center; background: #fff; border-radius: 6px; padding: 2px 2px 2px 10px;
+    gap: 5px; cursor: pointer; border: 0; height: 21px;
+  }
+  .mp-live-pill.paused { opacity: 0.45; }
+  .mp-live-red {
+    background: #ef4444; color: #fff; font-size: .62rem; font-weight: 800;
+    letter-spacing: .04em; padding: 2px 7px; border-radius: 4px; line-height: 1;
+  }
+
+  .mp-filters-row { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; margin-top: .15rem; }
+  .tf-icon-select {
+    background: color-mix(in srgb, var(--input-bg) 72%, var(--panel-solid));
+    border: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
+    border-radius: 999px; min-height: 2.05rem; padding: .2rem .65rem;
+    font-size: .75rem; font-weight: 650; color: var(--text); outline: none; cursor: pointer;
+  }
+  .tf-icon-select:focus { border-color: var(--accent); }
+
+  .mp-head-right { display: flex; flex-direction: column; align-items: flex-end; gap: .5rem; }
+  .tf-search { position: relative; display: inline-flex; align-items: center; }
+  .tf-search svg { position: absolute; left: .8rem; color: var(--muted); pointer-events: none; }
+  .tf-search input {
+    width: 175px; height: 37px;
+    background: color-mix(in srgb, var(--input-bg) 72%, var(--panel-solid));
+    border: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
+    border-radius: 999px; color: var(--text); font-size: .82rem;
+    padding: .45rem .85rem .45rem 2.25rem; outline: none; transition: .15s;
+  }
+  .tf-search input::placeholder { color: var(--muted); }
+  .tf-search input:focus {
+    background: color-mix(in srgb, var(--accent) 8%, var(--panel-solid));
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+  .mp-view-toggle {
+    display: inline-flex; background: color-mix(in srgb, var(--accent) 16%, var(--panel-solid));
+    border-radius: 999px; padding: .14rem; gap: 2px;
+  }
+  .mp-view-btn {
+    border: 0; background: transparent; color: var(--accent); border-radius: 999px;
+    padding: .3rem .58rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .mp-view-btn.is-on {
+    background: var(--panel-solid);
+    box-shadow: 0 1px 4px color-mix(in srgb, var(--text) 10%, transparent);
+  }
+
+  /* Table */
+  .mp-tbl-wrap { overflow-x: auto; max-height: 495px; overflow-y: auto; padding: 0 .55rem .65rem; }
+  .mp-tbl-wrap::-webkit-scrollbar { width: 6px; height: 6px; }
+  .mp-tbl-wrap::-webkit-scrollbar-thumb { background: rgba(143, 164, 188, 0.22); border-radius: 999px; }
+  table.mp-table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: .86rem; }
+  table.mp-table thead th {
+    position: sticky; top: 0; z-index: 2;
+    background: var(--panel-solid);
+    color: color-mix(in srgb, var(--muted) 88%, var(--text));
+    font-size: .82rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em;
+    padding: .61rem .59rem; text-align: left; white-space: nowrap;
+    box-shadow: 0 1px 0 var(--surface-border);
+  }
+  table.mp-table thead th:first-child { border-radius: .85rem 0 0 .85rem; }
+  table.mp-table thead th:last-child { border-radius: 0 .85rem .85rem 0; }
+  table.mp-table tbody tr { height: 56px; }
+  table.mp-table tbody td { padding: .52rem .59rem; border: 0; vertical-align: middle; white-space: nowrap; }
+  table.mp-table tbody tr:nth-child(2n) td { background: color-mix(in srgb, var(--text) 2.2%, transparent); }
+  table.mp-table tbody tr:hover td { background: color-mix(in srgb, var(--text) 4.5%, transparent); }
+  table.mp-table tbody tr td:first-child { border-radius: .6rem 0 0 .6rem; }
+  table.mp-table tbody tr td:last-child { border-radius: 0 .6rem .6rem 0; }
+
+  .mp-sym-cell { display: flex; align-items: center; justify-content: space-between; gap: .6rem; min-width: 170px; }
+  .mp-sym-left { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+  .mp-logo {
+    width: 26px; height: 26px; border-radius: .55rem; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: .68rem; font-weight: 800; color: #fff; letter-spacing: -.02em;
+  }
+  .mp-sym-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.22; }
+  .mp-sym-name {
+    font-weight: 750; font-size: .86rem; color: var(--text); text-decoration: none;
+    display: inline-flex; align-items: center; gap: .35rem;
+  }
+  .mp-sym-name:hover { color: var(--accent); text-decoration: underline; }
+  .mp-sym-sub { font-size: .68rem; font-weight: 500; color: var(--muted); overflow: hidden; text-overflow: ellipsis; max-width: 155px; }
+  .mp-row-actions { display: inline-flex; align-items: center; gap: .38rem; flex-shrink: 0; }
+  .mp-act-btn {
+    background: none; border: 0; padding: 2px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; opacity: .9; transition: .12s;
+  }
+  .mp-act-btn:hover { opacity: 1; transform: scale(1.1); }
+  .mp-act-btn.is-added { opacity: .45; }
+
+  .mp-pct-chip {
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 999px; min-width: 4.55rem; padding: .38rem .78rem;
+    font-size: .8rem; font-weight: 750; font-variant-numeric: tabular-nums;
+  }
+  .mp-pct-up { color: var(--up); background: var(--up-soft); }
+  .mp-pct-down { color: var(--down); background: var(--down-soft); }
+  .mp-num { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--text); }
+  .mp-time { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--muted); font-size: .82rem; }
+  .right { text-align: right !important; }
+  .center { text-align: center !important; }
+  .empty { padding: 2rem; text-align: center; color: var(--muted); font-size: .85rem; }
+
+  /* Heatmap Tile Grid */
+  .mp-hm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: .45rem; padding: 0 .85rem .85rem; max-height: 495px; overflow-y: auto; }
+  .mp-hm-tile {
+    border-radius: .65rem; padding: .6rem .65rem; text-decoration: none; color: #fff;
+    display: flex; flex-direction: column; justify-content: space-between; min-height: 66px;
+    border: 1px solid rgba(255,255,255,0.08); transition: transform .12s;
+  }
+  .mp-hm-tile:hover { transform: scale(1.03); }
+
+  /* Sector Scope Treemap & Chart */
+  .ss-treemap-card {
+    border: 1px solid var(--surface-border); background: var(--panel-solid);
+    border-radius: 1rem; padding: .55rem; box-shadow: var(--surface-shadow); margin-bottom: .9rem;
+  }
+  .ss-treemap-canvas-wrap { position: relative; width: 100%; height: 420px; overflow: hidden; border-radius: .65rem; }
+  .tm-box {
+    position: absolute; border: 1px solid #04070e; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; text-decoration: none;
+    color: #fff; font-weight: 750; overflow: hidden; padding: 2px; transition: filter .12s;
+  }
+  .tm-box:hover { filter: brightness(1.18); z-index: 3; }
+  .tm-sec-lbl {
+    position: absolute; font-size: .72rem; font-weight: 800; color: #e8eef7;
+    letter-spacing: .03em; pointer-events: none; padding: 2px 4px;
+  }
+  .ss-chart-card {
+    border: 1px solid var(--surface-border); background: var(--panel-solid);
+    border-radius: 1rem; padding: .85rem; box-shadow: var(--surface-shadow); margin-bottom: .9rem;
+  }
+  .ss-chart-heading {
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid color-mix(in srgb, var(--surface-border) 55%, transparent);
+    font-size: .95rem; font-weight: 700; padding: .35rem .35rem .65rem; margin-bottom: .6rem;
+  }
+  .ss-chart-dot { width: .45rem; height: .45rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 45%, transparent); display: inline-block; }
+  .ss-chart-active {
+    color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent);
+    border-radius: 999px; padding: .22rem .55rem; font-size: .68rem; font-weight: 750; letter-spacing: .06em;
+  }
+  .ss-panel-pos {
+    background: linear-gradient(var(--up-soft), var(--up-soft)), var(--surface-fill) !important;
+    border-color: color-mix(in srgb, var(--up) 26%, var(--surface-border)) !important;
+  }
+  .ss-panel-neg {
+    background: linear-gradient(var(--down-soft), var(--down-soft)), var(--surface-fill) !important;
+    border-color: color-mix(in srgb, var(--down) 26%, var(--surface-border)) !important;
+  }
+  .ss-breadth { padding: 0 .95rem .65rem; }
+  .ss-breadth-track { height: .55rem; border-radius: 999px; margin-bottom: .4rem; overflow: hidden; }
+  .ss-breadth-up-lead { background: var(--down); }
+  .ss-breadth-down-lead { background: var(--up); }
+  .ss-breadth-fill { height: 100%; border-radius: 999px; }
+  .ss-breadth-labels { display: flex; justify-content: space-between; gap: .5rem; font-size: .72rem; font-weight: 650; }
 </style>
 </head>
 <body>
-  <div class="header">
-    <div class="title-wrap">
-      <div class="title">⚡ Market Pulse <span class="badge" id="modeBadge">Loading...</span></div>
-      <div class="nifty-pill" id="niftyPill" style="display:none;">NIFTY 50 --</div>
+<div class="tf-shell">
+  <!-- Top Bar -->
+  <header class="tf-topbar">
+    <div class="tf-top-left">
+      <button class="tf-icon-btn tf-menu-btn" onclick="toggleDrawer(true)" aria-label="Open menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+      </button>
+      <div class="tf-brand" onclick="setPage('marketPulse')">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="16" fill="#0d2247" stroke="#4b8ef7" stroke-width="2"/>
+          <path d="M10 13h16M18 13v13M18 18h6" stroke="#60a5fa" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <div class="tf-title-group">
+          <span class="tf-kicker" id="pageKicker">MARKETS</span>
+          <h1 class="tf-h1" id="pageTitle">Market Pulse</h1>
+        </div>
+      </div>
     </div>
-    <div class="sub" id="updatedAt">Updated: --</div>
-  </div>
-
-  <div class="tabs">
-    <button class="tab active" onclick="setTab('pulse', this)">📊 Market Pulse (7)</button>
-    <button class="tab" onclick="setTab('sectors', this)">🧭 Sector Scope</button>
-    <button class="tab" onclick="setTab('spikes', this)">⚡ 5m Momentum Spikes</button>
-  </div>
-
-  <div class="controls">
-    <div class="filters">
-      <button class="flt active" onclick="setDir('ALL', this)">All</button>
-      <button class="flt" onclick="setDir('BULL', this)">🟢 Bull</button>
-      <button class="flt" onclick="setDir('BEAR', this)">🔴 Bear</button>
-      <button class="flt" onclick="setDir('BOTH', this)">⭐ Both (Boost+Beacon)</button>
-      <select class="inp" id="sectorSel" onchange="render()">
-        <option value="ALL">Sector: All</option>
-      </select>
-      <input class="inp" id="searchInp" type="text" placeholder="Search symbol..." oninput="render()" style="width:150px;" />
+    <div class="tf-top-right">
+      <div class="tf-status-pill" id="niftyPill" style="display:none;">NIFTY 50 --</div>
+      <div class="tf-status-pill" id="updatedPill"><span class="tf-dot-live"></span><span id="updatedAt">Loading...</span></div>
+      <button class="tf-icon-btn" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#e8b84a" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="tf-icon-btn" onclick="setPage('watchlist')" title="Watchlist">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="#3b82f6" stroke="#60a5fa" stroke-width="1.8"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      </button>
+      <div class="tf-status-pill">AngelOne SmartAPI</div>
     </div>
-    <div class="filters">
-      <button class="flt active" id="viewTblBtn" onclick="setView('table')">📋 Table</button>
-      <button class="flt" id="viewHmBtn" onclick="setView('heatmap')">🟩 Heatmap</button>
-    </div>
-  </div>
+  </header>
 
-  <div id="mainContent"></div>
+  <div class="tf-body-wrap">
+    <!-- Desktop Rail Sidebar -->
+    <aside class="tf-shell-aside" id="desktopNav"></aside>
+    <!-- Main Page -->
+    <main class="mp-page" id="mainPage"></main>
+  </div>
+</div>
+
+<!-- Mobile Drawer -->
+<div class="tf-drawer-backdrop" id="drawerBackdrop" onclick="if(event.target===this)toggleDrawer(false)">
+  <div class="tf-drawer-panel" id="drawerNav"></div>
+</div>
 
 <script>
-let currentTab = 'pulse';
-let currentDir = 'ALL';
-let currentView = 'table';
+let currentPage = 'marketPulse';
 let latestData = null;
+let livePaused = false;
 const DATA_URL = location.hostname.includes('github.io') ? './market_pulse_live.json' : '/api/data';
 
-function setTab(t, el) {
-  currentTab = t;
-  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-  el.classList.add('active');
+// Per-card state
+const cardState = {};
+function getCardState(id) {
+  if (!cardState[id]) cardState[id] = { dir: 'Neutral', sector: 'All', search: '', view: 'table' };
+  return cardState[id];
+}
+
+// Watchlist in localStorage
+function getWatchlist() {
+  try { return JSON.parse(localStorage.getItem('tf_watchlist') || '[]'); } catch { return []; }
+}
+function toggleWatchlist(sym, btn) {
+  const wl = new Set(getWatchlist());
+  if (wl.has(sym)) wl.delete(sym); else wl.add(sym);
+  localStorage.setItem('tf_watchlist', JSON.stringify([...wl]));
+  if (btn) btn.classList.toggle('is-added', wl.has(sym));
+  if (currentPage === 'watchlist') render();
+}
+
+function toggleTheme() {
+  const html = document.documentElement;
+  html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  if (currentPage === 'sectorScope') render();
+}
+
+function toggleDrawer(open) {
+  document.getElementById('drawerBackdrop').classList.toggle('open', open);
+}
+
+function setPage(p) {
+  currentPage = p;
+  const meta = {
+    marketPulse: ['MARKETS', 'Market Pulse'],
+    sectorScope: ['MARKETS', 'Sector Scope'],
+    insiderStrategy: ['MARKETS', 'Insider Strategy'],
+    watchlist: ['TOOLS', 'Watchlist'],
+  }[p] || ['MARKETS', 'Market Pulse'];
+  document.getElementById('pageKicker').textContent = meta[0];
+  document.getElementById('pageTitle').textContent = meta[1];
+  document.title = meta[1] + ' — Tradefinder';
+  toggleDrawer(false);
+  renderNav();
   render();
 }
-function setDir(d, el) {
-  currentDir = d;
-  document.querySelectorAll('.controls .filters:first-child .flt').forEach(b => b.classList.remove('active'));
-  el.classList.add('active');
-  render();
-}
-function setView(v) {
-  currentView = v;
-  document.getElementById('viewTblBtn').classList.toggle('active', v === 'table');
-  document.getElementById('viewHmBtn').classList.toggle('active', v === 'heatmap');
-  render();
-}
 
-function tvUrl(sym) {
-  return `https://www.tradingview.com/chart/?symbol=NSE%3A${encodeURIComponent(sym)}`;
-}
-
-function matchRow(r, bothSet) {
-  const sec = document.getElementById('sectorSel').value;
-  const q = document.getElementById('searchInp').value.trim().toUpperCase();
-  if (currentDir === 'BOTH' && !bothSet.has(r.sym)) return false;
-  if (currentDir === 'BULL' && r.sgn !== 'BULL') return false;
-  if (currentDir === 'BEAR' && r.sgn !== 'BEAR') return false;
-  if (sec !== 'ALL' && (r.sector || 'OTHERS') !== sec) return false;
-  if (q && !r.sym.toUpperCase().includes(q)) return false;
-  return true;
+function renderNav() {
+  const navHtml = `
+    <div class="tf-nav-group">Stocks</div>
+    <button class="tf-nav-link ${currentPage==='marketPulse'?'is-active':''}" onclick="setPage('marketPulse')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Market Pulse
+    </button>
+    <button class="tf-nav-link ${currentPage==='insiderStrategy'?'is-active':''}" onclick="setPage('insiderStrategy')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Insider Strategy
+    </button>
+    <button class="tf-nav-link ${currentPage==='sectorScope'?'is-active':''}" onclick="setPage('sectorScope')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> Sector Scope
+    </button>
+    <div class="tf-nav-group">Tools</div>
+    <button class="tf-nav-link ${currentPage==='watchlist'?'is-active':''}" onclick="setPage('watchlist')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> Watchlist (${getWatchlist().length})
+    </button>
+  `;
+  document.getElementById('desktopNav').innerHTML = navHtml;
+  document.getElementById('drawerNav').innerHTML = navHtml;
 }
 
-function symCell(r, bothSet, subText) {
-  const badge = bothSet.has(r.sym) ? `<span class="both">⭐ BOTH</span>` : '';
-  const sec = r.sector && r.sector !== 'OTHERS' ? `<span class="sec-tag">${r.sector}</span>` : '';
-  return `<td><a class="sym-link" href="${tvUrl(r.sym)}" target="_blank">${r.sym}</a> ${badge} ${sec}<div class="sub">${subText}</div></td>`;
+// Inline SVG Assets matching TradeFinder
+const BULL_SVG = `<svg width="24" height="24" viewBox="0 0 24 24" fill="#3ecf8e"><path d="M4 9c1.5-2 3.5-3 5-3l2 2h3l2-2c1.5 0 3 1 4 3-1 1-2 1-3 1l1 3-2 4h-2l-1-3h-4l-1 3H7l-2-4 1-3c-1 0-2 0-2-1z"/></svg>`;
+const BEAR_SVG = `<svg width="24" height="24" viewBox="0 0 24 24" fill="#f07178"><path d="M5 7c1-1.5 3-1.5 4 0h6c1-1.5 3-1.5 4 0 1 1.5.5 3.5-.5 4.5L19 16l-2.5 2h-2l-.5-2h-4l-.5 2h-2L5 16l.5-4.5C4.5 10.5 4 8.5 5 7z"/></svg>`;
+const CHART_SVG = `<svg width="20" height="20" viewBox="0 0 24 24"><rect x="4" y="9" width="3" height="8" rx="1" fill="#3ecf8e"/><line x1="5.5" y1="5" x2="5.5" y2="19" stroke="#3ecf8e" stroke-width="1.6"/><rect x="10.5" y="6" width="3" height="9" rx="1" fill="#f07178"/><line x1="12" y1="3" x2="12" y2="18" stroke="#f07178" stroke-width="1.6"/><rect x="17" y="10" width="3" height="7" rx="1" fill="#3ecf8e"/><line x1="18.5" y1="7" x2="18.5" y2="20" stroke="#3ecf8e" stroke-width="1.6"/></svg>`;
+const BOOKMARK_SVG = `<svg width="19" height="19" viewBox="0 0 24 24"><path d="M5 3h14a1 1 0 0 1 1 1v17l-8-4-8 4V4a1 1 0 0 1 1-1z" fill="#3b82f6"/><path d="M12 7v6M9 10h6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+
+const THUMB_SVGS = {
+  beacon: `<svg viewBox="0 0 96 96" width="84" height="84"><rect x="12" y="54" width="12" height="24" rx="3" fill="#ef4444"/><rect x="30" y="44" width="12" height="28" rx="3" fill="#ef4444"/><rect x="48" y="34" width="12" height="26" rx="3" fill="#22c55e"/><rect x="66" y="20" width="12" height="32" rx="3" fill="#22c55e"/><path d="M72 8c4 4 6 9 0 14-6-5-4-10 0-14z" fill="#f59e0b"/></svg>`,
+  boost: `<svg viewBox="0 0 96 96" width="84" height="84"><text x="8" y="22" fill="#e8eef7" font-size="13" font-weight="800" font-family="Manrope">BOOST</text><rect x="14" y="62" width="10" height="18" rx="3" fill="#ef4444"/><rect x="30" y="54" width="10" height="26" rx="3" fill="#22c55e"/><rect x="46" y="44" width="10" height="36" rx="3" fill="#22c55e"/><rect x="62" y="28" width="10" height="52" rx="3" fill="#22c55e"/><path d="M14 54 Q42 48 67 24" fill="none" stroke="#4b8ef7" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+  topLvl: `<svg viewBox="0 0 96 96" width="84" height="84"><text x="10" y="22" fill="#3ecf8e" font-size="11" font-weight="800">DAY HIGH</text><line x1="48" y1="28" x2="48" y2="82" stroke="#22c55e" stroke-width="3"/><rect x="38" y="36" width="20" height="34" rx="4" fill="#22c55e"/></svg>`,
+  lowLvl: `<svg viewBox="0 0 96 96" width="84" height="84"><text x="12" y="22" fill="#f07178" font-size="11" font-weight="800">DAY LOW</text><line x1="48" y1="28" x2="48" y2="82" stroke="#ef4444" stroke-width="3"/><rect x="38" y="38" width="20" height="34" rx="4" fill="#ef4444"/></svg>`,
+  gainers: `<svg viewBox="0 0 96 96" width="84" height="84"><path d="M16 68 L38 48 L52 56 L78 24" fill="none" stroke="#22c55e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="62,24 78,24 78,40" fill="none" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/></svg>`,
+  losers: `<svg viewBox="0 0 96 96" width="84" height="84"><path d="M16 28 L38 48 L52 40 L78 72" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="62,72 78,72 78,56" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/></svg>`,
+  highPow: `<svg viewBox="0 0 96 96" width="84" height="84"><circle cx="48" cy="48" r="28" fill="#172554" stroke="#4b8ef7" stroke-width="3"/><path d="M51 28L36 50h12l-3 18 15-22H48l3-18z" fill="#f59e0b"/></svg>`,
+};
+
+const LOGO_COLORS = ['#1d4ed8','#0f766e','#b45309','#be123c','#6d28d9','#0369a1','#15803d','#7c2d12'];
+function symAvatarColor(sym) {
+  let h = 0; for (let i = 0; i < sym.length; i++) h = (h * 31 + sym.charCodeAt(i)) | 0;
+  return LOGO_COLORS[Math.abs(h) % LOGO_COLORS.length];
 }
+function tvUrl(sym) { return `https://www.tradingview.com/chart/?symbol=NSE%3A${encodeURIComponent(sym)}`; }
 
-function sgnPill(sgn) {
-  return sgn === 'BULL' ? `<span class="pill bull">🐂 BULL</span>` : `<span class="pill bear">🐻 BEAR</span>`;
-}
-
-function renderHeatmap(rows, metaFn) {
-  if (!rows.length) return `<div class="empty">No matching stocks.</div>`;
-  let html = `<div class="hm-grid">`;
-  for (const r of rows) {
-    const pct = Number(r.pct || 0);
-    const intensity = Math.min(0.85, Math.max(0.22, Math.abs(pct) / 6.0));
-    const bg = pct >= 0 ? `rgba(22, 163, 74, ${intensity})` : `rgba(220, 38, 38, ${intensity})`;
-    html += `<a class="hm-tile" href="${tvUrl(r.sym)}" target="_blank" style="background:${bg}">
-      <div class="hm-sym">${r.sym}</div>
-      <div class="hm-pct">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</div>
-      <div class="hm-meta">${metaFn(r)}</div>
-    </a>`;
-  }
-  return html + `</div>`;
-}
-
-function buildPanel(title, sub, count, bodyHtml) {
-  return `<div class="panel">
-    <div class="panel-head">
-      <div class="panel-title">${title} <span class="panel-sub">${sub}</span></div>
-      <span class="cnt">${count}</span>
-    </div>${bodyHtml}</div>`;
-}
-
-function renderPulse(bothSet) {
-  const beacon = (latestData.breakout_beacon || []).filter(r => matchRow(r, bothSet));
-  const boost = (latestData.intraday_boost || []).filter(r => matchRow(r, bothSet));
-  const topLvl = (latestData.top_level || []).filter(r => matchRow(r, bothSet));
-  const lowLvl = (latestData.low_level || []).filter(r => matchRow(r, bothSet));
-  const gainers = (latestData.top_gainers || []).filter(r => matchRow(r, bothSet));
-  const losers = (latestData.top_losers || []).filter(r => matchRow(r, bothSet));
-  const highPow = (latestData.high_power || []).filter(r => matchRow(r, bothSet));
-
-  const tblOrHm = (rows, headCols, rowFn, hmFn) => {
-    if (currentView === 'heatmap') return renderHeatmap(rows, hmFn);
-    if (!rows.length) return `<div class="tbl-wrap"><div class="empty">No signals match current filters.</div></div>`;
-    return `<div class="tbl-wrap"><table><thead><tr>${headCols}</tr></thead><tbody>${rows.map(rowFn).join('')}</tbody></table></div>`;
-  };
-
-  const p1 = buildPanel('🔥 BREAKOUT BEACON', '(5m OR/Prev H-L)', beacon.length, tblOrHm(
-    beacon,
-    '<th>Symbol</th><th class="right">%</th><th class="right">SGN %</th><th class="right">Time</th><th class="center">SGN</th>',
-    r => `<tr>${symCell(r, bothSet, `LTP ${r.ltp || '--'} · 5m ${r.vol5m}x`)}<td class="right ${r.pct>=0?'pos':'neg'}">${r.pct>0?'+':''}${Number(r.pct).toFixed(2)}%</td><td class="right ${r.sgn_pct>=0?'pos':'neg'}">${r.sgn_pct>0?'+':''}${Number(r.sgn_pct).toFixed(2)}%</td><td class="right rfac">${r.time}</td><td class="center">${sgnPill(r.sgn)}</td></tr>`,
-    r => `${r.time} · 5m ${r.vol5m}x`
-  ));
-
-  const p2 = buildPanel('🚀 INTRADAY BOOST', '(R.Fac vs 20D)', boost.length, tblOrHm(
-    boost,
-    '<th>Symbol</th><th class="right">%</th><th class="right">R.Fac</th><th class="center">SGN</th>',
-    r => `<tr>${symCell(r, bothSet, `Day ${r.day_rfac}x · Peak5m ${r.peak5m}x`)}<td class="right ${r.pct>=0?'pos':'neg'}">${r.pct>0?'+':''}${Number(r.pct).toFixed(2)}%</td><td class="right rfac">${Number(r.rfac).toFixed(2)}</td><td class="center">${sgnPill(r.sgn)}</td></tr>`,
-    r => `R.Fac ${Number(r.rfac).toFixed(2)}`
-  ));
-
-  const p3 = buildPanel('📈 TOP LEVEL STOCKS', '(Near Day High)', topLvl.length, tblOrHm(
-    topLvl,
-    '<th>Symbol</th><th class="right">%</th><th class="right">Diff H</th>',
-    r => `<tr>${symCell(r, bothSet, `LTP ${r.ltp} · R.Fac ${r.rfac}`)}<td class="right pos">+${Number(r.pct).toFixed(2)}%</td><td class="right rfac">${Number(r.diff).toFixed(2)}%</td></tr>`,
-    r => `Diff ${Number(r.diff).toFixed(2)}%`
-  ));
-
-  const p4 = buildPanel('📉 LOW LEVEL STOCKS', '(Near Day Low)', lowLvl.length, tblOrHm(
-    lowLvl,
-    '<th>Symbol</th><th class="right">%</th><th class="right">Diff L</th>',
-    r => `<tr>${symCell(r, bothSet, `LTP ${r.ltp} · R.Fac ${r.rfac}`)}<td class="right neg">${Number(r.pct).toFixed(2)}%</td><td class="right rfac">${Number(r.diff).toFixed(2)}%</td></tr>`,
-    r => `Diff ${Number(r.diff).toFixed(2)}%`
-  ));
-
-  const p5 = buildPanel('🟢 TOP GAINERS', '(Day %)', gainers.length, tblOrHm(
-    gainers,
-    '<th>Symbol</th><th class="right">%</th><th class="right">R.Fac</th>',
-    r => `<tr>${symCell(r, bothSet, `LTP ${r.ltp}`)}<td class="right pos">+${Number(r.pct).toFixed(2)}%</td><td class="right rfac">${Number(r.rfac).toFixed(2)}</td></tr>`,
-    r => `R.Fac ${Number(r.rfac).toFixed(2)}`
-  ));
-
-  const p6 = buildPanel('🔴 TOP LOSERS', '(Day %)', losers.length, tblOrHm(
-    losers,
-    '<th>Symbol</th><th class="right">%</th><th class="right">R.Fac</th>',
-    r => `<tr>${symCell(r, bothSet, `LTP ${r.ltp}`)}<td class="right neg">${Number(r.pct).toFixed(2)}%</td><td class="right rfac">${Number(r.rfac).toFixed(2)}</td></tr>`,
-    r => `R.Fac ${Number(r.rfac).toFixed(2)}`
-  ));
-
-  const p7 = buildPanel('💰 HIGH POWER STOCKS', '(Turnover Cr)', highPow.length, tblOrHm(
-    highPow,
-    '<th>Symbol</th><th class="right">%</th><th class="right">T.O. (Cr)</th>',
-    r => `<tr>${symCell(r, bothSet, `LTP ${r.ltp} · R.Fac ${r.rfac}`)}<td class="right ${r.pct>=0?'pos':'neg'}">${r.pct>0?'+':''}${Number(r.pct).toFixed(2)}%</td><td class="right rfac">₹${Number(r.to_cr).toFixed(1)}</td></tr>`,
-    r => `₹${Number(r.to_cr).toFixed(0)} Cr`
-  ));
-
-  return `<div class="grid">${p1}${p2}${p3}${p4}${p5}${p6}${p7}</div>`;
-}
-
-function renderSectors(bothSet) {
-  const secs = latestData.sector_scope || [];
-  if (!secs.length) return `<div class="panel"><div class="empty">Sector Scope data not available yet. Run scanner to populate.</div></div>`;
-  const maxAbs = Math.max(1, ...secs.map(s => Math.abs(s.score)));
-  let chartHtml = `<div class="panel" style="margin-bottom:12px;"><div class="panel-head"><div class="panel-title">🧭 DAILY SECTOR SCORE <span class="panel-sub">(Avg % × R.Fac)</span></div><span class="cnt">${secs.length} Sectors</span></div><div class="bar-chart">`;
-  for (const s of secs) {
-    const w = Math.max(4, Math.min(100, Math.abs(s.score) / maxAbs * 100));
-    const col = s.score >= 0 ? 'var(--green)' : 'var(--red)';
-    chartHtml += `<div class="bar-row">
-      <div style="font-weight:700;">${s.sector}</div>
-      <div class="bar-track"><div class="bar-fill" style="width:${w}%;background:${col};"></div></div>
-      <div class="right ${s.score>=0?'pos':'neg'}">${s.score>0?'+':''}${Number(s.score).toFixed(2)} X</div>
-    </div>`;
-  }
-  chartHtml += `</div></div>`;
-
-  const q = document.getElementById('searchInp').value.trim().toUpperCase();
-  const selSec = document.getElementById('sectorSel').value;
-  const filteredSecs = secs.filter(s => selSec === 'ALL' || s.sector === selSec);
-
-  let cards = `<div class="grid">`;
-  for (const s of filteredSecs) {
-    const rows = (s.stocks || []).filter(r => (!q || r.sym.includes(q)) && (currentDir === 'ALL' || (currentDir === 'BULL' && r.sgn === 'BULL') || (currentDir === 'BEAR' && r.sgn === 'BEAR') || (currentDir === 'BOTH' && bothSet.has(r.sym))));
-    const breadth = `<div class="breadth-wrap">
-      <div style="display:flex;justify-content:space-between;">
-        <span class="pos">${s.up} Up (${s.up_pct}%)</span>
-        <span class="neg">${s.down} Down (${(100 - s.up_pct).toFixed(1)}%)</span>
+function symCellHtml(r) {
+  const wl = new Set(getWatchlist());
+  const added = wl.has(r.sym) ? 'is-added' : '';
+  const sub = r.sector && r.sector !== 'OTHERS' ? `${r.sector}${r.ltp ? ' · ₹' + r.ltp : ''}` : (r.ltp ? '₹' + r.ltp : 'NSE F&O');
+  return `<td><div class="mp-sym-cell">
+    <div class="mp-sym-left">
+      <div class="mp-logo" style="background:${symAvatarColor(r.sym)}">${r.sym.slice(0,2)}</div>
+      <div class="mp-sym-text">
+        <a class="mp-sym-name" href="${tvUrl(r.sym)}" target="_blank">${r.sym}</a>
+        <span class="mp-sym-sub">${sub}</span>
       </div>
-      <div class="breadth-bar"><div class="breadth-up" style="width:${s.up_pct}%;"></div></div>
-    </div>`;
-    let body = breadth;
-    if (currentView === 'heatmap') {
-      body += renderHeatmap(rows, r => `R.Fac ${Number(r.rfac).toFixed(2)}`);
-    } else if (!rows.length) {
-      body += `<div class="empty">No matching stocks.</div>`;
-    } else {
-      body += `<div class="tbl-wrap"><table><thead><tr><th>Symbol</th><th class="right">Pre C</th><th class="right">%</th><th class="right">R.Fac</th><th class="center">SGN</th></tr></thead><tbody>` +
-        rows.map(r => `<tr><td><a class="sym-link" href="${tvUrl(r.sym)}" target="_blank">${r.sym}</a></td><td class="right rfac">${r.pre_c}</td><td class="right ${r.pct>=0?'pos':'neg'}">${r.pct>0?'+':''}${Number(r.pct).toFixed(2)}%</td><td class="right rfac">${Number(r.rfac).toFixed(2)}</td><td class="center">${sgnPill(r.sgn)}</td></tr>`).join('') +
-        `</tbody></table></div>`;
-    }
-    cards += buildPanel(s.sector, `Score ${s.score>0?'+':''}${s.score} X`, `${rows.length}/${s.count}`, body);
-  }
-  return chartHtml + cards + `</div>`;
+    </div>
+    <div class="mp-row-actions">
+      <a class="mp-act-btn" href="${tvUrl(r.sym)}" target="_blank" title="Open TradingView Chart">${CHART_SVG}</a>
+      <button class="mp-act-btn ${added}" onclick="toggleWatchlist('${r.sym}', this)" title="Add to Watchlist">${BOOKMARK_SVG}</button>
+    </div>
+  </div></td>`;
 }
 
-function renderSpikes(bothSet) {
-  const rows = (latestData.momentum_spike || []).filter(r => matchRow(r, bothSet));
-  if (!rows.length) return `<div class="panel"><div class="empty">No 5m momentum spikes (&ge; 2.5x) match current filters.</div></div>`;
-  const hm = buildPanel('⚡ 5m MOMENTUM SPIKE HEATMAP', '(Peak 5m Vol vs 20D)', rows.length, renderHeatmap(rows, r => `5m ${r.vol5m}x`));
-  const tbl = buildPanel('📋 5m MOMENTUM SPIKE TABLE', '(>= 2.5x Avg 5m)', rows.length,
-    `<div class="tbl-wrap"><table><thead><tr><th>Symbol</th><th class="right">LTP</th><th class="right">%</th><th class="right">5m Vol</th><th class="right">R.Fac</th><th class="center">SGN</th></tr></thead><tbody>` +
-    rows.map(r => `<tr>${symCell(r, bothSet, r.sector || '')}<td class="right rfac">${r.ltp}</td><td class="right ${r.pct>=0?'pos':'neg'}">${r.pct>0?'+':''}${Number(r.pct).toFixed(2)}%</td><td class="right rfac">${r.vol5m}x</td><td class="right rfac">${Number(r.rfac).toFixed(2)}</td><td class="center">${sgnPill(r.sgn)}</td></tr>`).join('') +
-    `</tbody></table></div>`
-  );
-  return `<div class="grid">${hm}${tbl}</div>`;
+function pctChip(pct) {
+  const v = Number(pct || 0);
+  return `<span class="mp-pct-chip ${v >= 0 ? 'mp-pct-up' : 'mp-pct-down'}">${v.toFixed(2)}</span>`;
+}
+function sgnImg(sgn) { return sgn === 'BULL' ? BULL_SVG : BEAR_SVG; }
+
+function filterCardRows(id, rows) {
+  const st = getCardState(id);
+  const q = st.search.trim().toUpperCase();
+  return rows.filter(r => {
+    if (st.dir === 'Bullish' && r.sgn !== 'BULL') return false;
+    if (st.dir === 'Bearish' && r.sgn !== 'BEAR') return false;
+    if (st.sector !== 'All' && (r.sector || 'OTHERS') !== st.sector) return false;
+    if (q && !r.sym.toUpperCase().includes(q)) return false;
+    return true;
+  });
 }
 
-function populateSectorDropdown() {
-  const sel = document.getElementById('sectorSel');
-  const prev = sel.value;
+function renderCardHeatmap(rows, metaFn) {
+  if (!rows.length) return `<div class="empty">No matching stocks.</div>`;
+  return `<div class="mp-hm-grid">` + rows.map(r => {
+    const pct = Number(r.pct || 0);
+    const alpha = Math.min(0.88, Math.max(0.24, Math.abs(pct) / 6.0));
+    const bg = pct >= 0 ? `rgba(22, 163, 74, ${alpha})` : `rgba(220, 38, 38, ${alpha})`;
+    return `<a class="mp-hm-tile" href="${tvUrl(r.sym)}" target="_blank" style="background:${bg}">
+      <div style="font-weight:800;font-size:.78rem;">${r.sym}</div>
+      <div style="font-weight:800;font-size:.86rem;">${pct>0?'+':''}${pct.toFixed(2)}%</div>
+      <div style="font-size:.68rem;opacity:.88;">${metaFn(r)}</div>
+    </a>`;
+  }).join('') + `</div>`;
+}
+
+function renderScannerCard({ id, title, thumb, tip, rows, showSideFilters, thead, rowFn, hmFn, extraTopHtml = '', panelClass = '' }) {
+  const st = getCardState(id);
+  const filtered = filterCardRows(id, rows);
   const secs = latestData.sector_scope || [];
-  let opts = `<option value="ALL">Sector: All</option>`;
-  for (const s of secs) {
-    opts += `<option value="${s.sector}">${s.sector} (${s.score>0?'+':''}${s.score} X)</option>`;
+  const secOpts = `<option value="All">All</option>` + secs.map(s =>
+    `<option value="${s.sector}" ${st.sector===s.sector?'selected':''}>${s.sector} (${s.score} X)</option>`
+  ).join('');
+
+  const sideFiltersHtml = showSideFilters ? `
+    <div class="mp-filters-row">
+      <select class="tf-icon-select" onchange="cardState['${id}'].dir=this.value;render();">
+        <option value="Neutral" ${st.dir==='Neutral'?'selected':''}>↕ Neutral</option>
+        <option value="Bullish" ${st.dir==='Bullish'?'selected':''}>🟢 Bullish</option>
+        <option value="Bearish" ${st.dir==='Bearish'?'selected':''}>🔴 Bearish</option>
+      </select>
+      <select class="tf-icon-select" onchange="cardState['${id}'].sector=this.value;render();">${secOpts}</select>
+    </div>` : '';
+
+  const body = st.view === 'heatmap'
+    ? renderCardHeatmap(filtered, hmFn)
+    : (!filtered.length
+        ? `<div class="empty">No symbols match filter.</div>`
+        : `<div class="mp-tbl-wrap"><table class="mp-table"><thead><tr>${thead}</tr></thead><tbody>${filtered.map(rowFn).join('')}</tbody></table></div>`);
+
+  return `<section class="mp-panel ${panelClass}">
+    <div class="mp-panel-head">
+      <div class="mp-head-left">
+        ${thumb ? `<div class="mp-thumb">${thumb}</div>` : ''}
+        <div class="mp-title-col">
+          <div class="mp-title-row">
+            <h2 class="mp-panel-title">${title}</h2>
+            <button class="mp-bulb-btn" aria-label="About this scanner">💡<div class="mp-tooltip">${tip}</div></button>
+          </div>
+          <div class="mp-badges-row">
+            <button class="mp-howto-btn" onclick="alert('${tip.replace(/'/g,"\\'")}')">How to use <span class="mp-play-dot">▶</span></button>
+            <button class="mp-live-pill ${livePaused?'paused':''}" onclick="livePaused=!livePaused;render();"><span class="mp-live-red">LIVE</span></button>
+          </div>
+          ${sideFiltersHtml}
+        </div>
+      </div>
+      <div class="mp-head-right">
+        <label class="tf-search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" data-search-id="${id}" placeholder="Search symbol..." value="${st.search}" oninput="cardState['${id}'].search=this.value;render();" />
+        </label>
+        <div class="mp-view-toggle">
+          <button class="mp-view-btn ${st.view==='table'?'is-on':''}" onclick="cardState['${id}'].view='table';render();" title="Table View">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/></svg>
+          </button>
+          <button class="mp-view-btn ${st.view==='heatmap'?'is-on':''}" onclick="cardState['${id}'].view='heatmap';render();" title="Heatmap View">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    ${extraTopHtml}
+    ${body}
+  </section>`;
+}
+
+function renderMarketPulse() {
+  const cards = [
+    renderScannerCard({
+      id: 'beacon', title: 'Breakout Beacon', thumb: THUMB_SVGS.beacon, showSideFilters: true,
+      tip: 'Breakout Beacon detects 5-minute candle closes breaking Opening Range & Prev-Day H/L with >= 3.0x volume surge.',
+      rows: latestData.breakout_beacon || [],
+      thead: '<th>SGN</th><th>SYMBOL</th><th class="center">%</th><th class="right">SGN %</th><th class="right">TIME</th>',
+      rowFn: r => `<tr><td>${sgnImg(r.sgn)}</td>${symCellHtml(r)}<td class="center">${pctChip(r.pct)}</td><td class="right mp-num">${Number(r.sgn_pct).toFixed(2)}</td><td class="right mp-time">${r.time}</td></tr>`,
+      hmFn: r => `${r.time} · ${r.vol5m}x`,
+    }),
+    renderScannerCard({
+      id: 'boost', title: 'Intraday Boost', thumb: THUMB_SVGS.boost, showSideFilters: true,
+      tip: 'Spot the Rising Stars of Today\'s Market! Compares today\'s activity against the past 20 days to highlight stocks with significant uptick in intraday R.Fac.',
+      rows: latestData.intraday_boost || [],
+      thead: '<th>SYMBOL</th><th class="center">%</th><th class="right">R.FAC</th><th class="center">SGN</th>',
+      rowFn: r => `<tr>${symCellHtml(r)}<td class="center">${pctChip(r.pct)}</td><td class="right mp-num">${Number(r.rfac).toFixed(2)}</td><td class="center">${sgnImg(r.sgn)}</td></tr>`,
+      hmFn: r => `R.Fac ${Number(r.rfac).toFixed(2)}`,
+    }),
+    renderScannerCard({
+      id: 'topLvl', title: 'Top Level Stocks', thumb: THUMB_SVGS.topLvl, showSideFilters: false,
+      tip: 'Stocks trading within 0.40% of their Intraday High with positive momentum.',
+      rows: latestData.top_level || [],
+      thead: '<th>SYMBOL</th><th class="center">%</th><th class="right">DIFF</th>',
+      rowFn: r => `<tr>${symCellHtml(r)}<td class="center">${pctChip(r.pct)}</td><td class="right mp-num">${Number(r.diff).toFixed(2)}</td></tr>`,
+      hmFn: r => `Diff ${Number(r.diff).toFixed(2)}%`,
+    }),
+    renderScannerCard({
+      id: 'lowLvl', title: 'Low Level Stocks', thumb: THUMB_SVGS.lowLvl, showSideFilters: false,
+      tip: 'Stocks trading within 0.40% of their Intraday Low with bearish pressure.',
+      rows: latestData.low_level || [],
+      thead: '<th>SYMBOL</th><th class="center">%</th><th class="right">DIFF</th>',
+      rowFn: r => `<tr>${symCellHtml(r)}<td class="center">${pctChip(r.pct)}</td><td class="right mp-num">${Number(r.diff).toFixed(2)}</td></tr>`,
+      hmFn: r => `Diff ${Number(r.diff).toFixed(2)}%`,
+    }),
+    renderScannerCard({
+      id: 'gainers', title: 'Top Gainers', thumb: THUMB_SVGS.gainers, showSideFilters: false,
+      tip: 'Top advancing F&O stocks ranked by % gain today alongside R.Fac.',
+      rows: latestData.top_gainers || [],
+      thead: '<th>SYMBOL</th><th class="center">%</th><th class="right">R.FAC</th>',
+      rowFn: r => `<tr>${symCellHtml(r)}<td class="center">${pctChip(r.pct)}</td><td class="right mp-num">${Number(r.rfac).toFixed(2)}</td></tr>`,
+      hmFn: r => `R.Fac ${Number(r.rfac).toFixed(2)}`,
+    }),
+    renderScannerCard({
+      id: 'losers', title: 'Top Losers', thumb: THUMB_SVGS.losers, showSideFilters: false,
+      tip: 'Top declining F&O stocks ranked by % drop today alongside R.Fac.',
+      rows: latestData.top_losers || [],
+      thead: '<th>SYMBOL</th><th class="center">%</th><th class="right">R.FAC</th>',
+      rowFn: r => `<tr>${symCellHtml(r)}<td class="center">${pctChip(r.pct)}</td><td class="right mp-num">${Number(r.rfac).toFixed(2)}</td></tr>`,
+      hmFn: r => `R.Fac ${Number(r.rfac).toFixed(2)}`,
+    }),
+    renderScannerCard({
+      id: 'highPow', title: 'High Power Stocks', thumb: THUMB_SVGS.highPow, showSideFilters: false,
+      tip: 'Highest institutional cash turnover (T.O. in Crores) F&O stocks today.',
+      rows: latestData.high_power || [],
+      thead: '<th>SYMBOL</th><th class="center">%</th><th class="right">T.O.</th>',
+      rowFn: r => `<tr>${symCellHtml(r)}<td class="center">${pctChip(r.pct)}</td><td class="right mp-num">${Number(r.to_cr).toFixed(2)}</td></tr>`,
+      hmFn: r => `₹${Number(r.to_cr).toFixed(0)} Cr`,
+    }),
+  ];
+  return `<div class="mp-grid-prod-2">${cards.join('')}</div>`;
+}
+
+// Squarified treemap layout helper
+function layoutTreemap(items, x, y, w, h) {
+  if (!items.length || w <= 0 || h <= 0) return [];
+  const total = items.reduce((s, a) => s + a.weight, 0) || 1;
+  const res = [];
+  let cx = x, cy = y, cw = w, ch = h, rem = [...items];
+  while (rem.length) {
+    const horiz = cw >= ch;
+    const sumRem = rem.reduce((s, a) => s + a.weight, 0) || 1;
+    // Take slice up to 3 items or single item if large
+    const takeN = rem.length > 4 ? Math.max(1, Math.min(3, Math.ceil(rem.length / 3))) : 1;
+    const slice = rem.splice(0, takeN);
+    const sliceW = slice.reduce((s, a) => s + a.weight, 0);
+    const frac = sliceW / sumRem;
+    if (horiz) {
+      const bw = cw * frac;
+      let sy = cy;
+      for (const it of slice) {
+        const bh = ch * (it.weight / (sliceW || 1));
+        res.push({ ...it, x: cx, y: sy, w: bw, h: bh });
+        sy += bh;
+      }
+      cx += bw; cw -= bw;
+    } else {
+      const bh = ch * frac;
+      let sx = cx;
+      for (const it of slice) {
+        const bw = cw * (it.weight / (sliceW || 1));
+        res.push({ ...it, x: sx, y: cy, w: bw, h: bh });
+        sx += bw;
+      }
+      cy += bh; ch -= bh;
+    }
   }
-  sel.innerHTML = opts;
-  if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+  return res;
+}
+
+function drawSectorChart(secs) {
+  const canvas = document.getElementById('sectorScoreCanvas');
+  if (!canvas || !secs.length) return;
+  const dpr = window.devicePixelRatio || 1;
+  const w = canvas.parentElement.clientWidth || 1000;
+  const h = 380;
+  canvas.width = w * dpr; canvas.height = h * dpr;
+  canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  const sorted = [...secs].sort((a, b) => b.score - a.score);
+  const maxVal = Math.max(2, ...sorted.map(s => Math.abs(s.score))) * 1.18;
+  const padL = 44, padR = 16, padT = 24, padB = 82;
+  const cw = w - padL - padR, ch = h - padT - padB;
+  const zeroY = padT + ch / 2;
+
+  ctx.strokeStyle = 'rgba(158, 180, 204, 0.16)';
+  ctx.fillStyle = '#9eb4cc';
+  ctx.font = '600 11px Inter, sans-serif';
+  ctx.textAlign = 'right';
+  for (const frac of [-1, -0.5, 0, 0.5, 1]) {
+    const yy = zeroY - frac * (ch / 2);
+    ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(w - padR, yy); ctx.stroke();
+    ctx.fillText((frac * maxVal).toFixed(1), padL - 6, yy + 4);
+  }
+
+  const slot = cw / sorted.length;
+  const barW = Math.min(48, slot * 0.62);
+  sorted.forEach((s, i) => {
+    const bx = padL + i * slot + (slot - barW) / 2;
+    const bh = (Math.abs(s.score) / maxVal) * (ch / 2);
+    const pos = s.score >= 0;
+    const by = pos ? zeroY - bh : zeroY;
+
+    const grad = ctx.createLinearGradient(0, by, 0, by + bh);
+    if (pos) { grad.addColorStop(0, '#4ade80'); grad.addColorStop(1, '#15803d'); }
+    else { grad.addColorStop(0, '#dc2626'); grad.addColorStop(1, '#f87171'); }
+
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    const r = Math.min(6, barW / 2, bh);
+    if (pos) ctx.roundRect(bx, by, barW, bh, [r, r, 0, 0]);
+    else ctx.roundRect(bx, by, barW, bh, [0, 0, r, r]);
+    ctx.fill();
+
+    ctx.fillStyle = '#e8eef7';
+    ctx.font = '700 11px Inter, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(s.score.toFixed(2), bx + barW / 2, pos ? by - 6 : by + bh + 13);
+
+    // Rotated sector label
+    ctx.save();
+    ctx.translate(bx + barW / 2, h - 8);
+    ctx.rotate(-Math.PI / 3);
+    ctx.fillStyle = '#9eb4cc';
+    ctx.font = '600 10.5px Inter, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(s.sector, 0, 0);
+    ctx.restore();
+  });
+}
+
+function renderSectorScope() {
+  const secs = latestData.sector_scope || [];
+  if (!secs.length) return `<div class="mp-panel"><div class="empty">No Sector Scope data available.</div></div>`;
+
+  // Top squarified treemap
+  const secBoxes = layoutTreemap(
+    secs.map(s => ({ ...s, weight: Math.max(2, s.stocks.reduce((a, x) => a + Math.abs(x.pct) * Math.max(1, x.rfac), 0)) })),
+    0, 0, 100, 100
+  );
+  let tmHtml = `<div class="ss-treemap-card"><div class="ss-treemap-canvas-wrap">`;
+  for (const sb of secBoxes) {
+    const stockBoxes = layoutTreemap(
+      sb.stocks.slice(0, 16).map(x => ({ ...x, weight: Math.max(0.4, Math.abs(x.pct) * Math.max(0.8, x.rfac)) })),
+      sb.x, sb.y + 3.8, sb.w, Math.max(1, sb.h - 3.8)
+    );
+    tmHtml += `<div class="tm-sec-lbl" style="left:${sb.x}%;top:${sb.y}%;">${sb.sector}</div>`;
+    for (const tb of stockBoxes) {
+      const col = tb.pct >= 0
+        ? (tb.pct > 2.5 ? '#15803d' : '#16a34a')
+        : (tb.pct < -2.5 ? '#b91c1c' : '#dc2626');
+      const showLbl = tb.w > 4.2 && tb.h > 5.5;
+      tmHtml += `<a class="tm-box" href="${tvUrl(tb.sym)}" target="_blank" title="${tb.sym} ${tb.pct}%" style="left:${tb.x}%;top:${tb.y}%;width:${tb.w}%;height:${tb.h}%;background:${col};">
+        ${showLbl ? `<span style="font-size:${tb.w>10?'12px':'9.5px'};">${tb.sym}</span>` : ''}
+      </a>`;
+    }
+  }
+  tmHtml += `</div></div>`;
+
+  const chartCard = `<div class="ss-chart-card">
+    <div class="ss-chart-heading">
+      <div style="display:flex;align-items:center;gap:.55rem;">
+        <span>Daily sector score</span>
+        <span class="ss-chart-dot"></span>
+        <span class="ss-chart-active">ACTIVE</span>
+      </div>
+      <button class="mp-live-pill ${livePaused?'paused':''}" onclick="livePaused=!livePaused;render();"><span class="mp-live-red">LIVE</span></button>
+    </div>
+    <canvas id="sectorScoreCanvas"></canvas>
+  </div>`;
+
+  const cards = secs.map(s => {
+    const upLead = s.up >= s.down;
+    const breadthHtml = `<div class="ss-breadth">
+      <div class="ss-breadth-track ${upLead?'ss-breadth-up-lead':'ss-breadth-down-lead'}">
+        <div class="ss-breadth-fill" style="width:${upLead?s.up_pct:(100-s.up_pct).toFixed(1)}%;background:${upLead?'var(--up)':'var(--down)'};"></div>
+      </div>
+      <div class="ss-breadth-labels">
+        <span style="color:var(--up);">${s.up} stocks (${s.up_pct}% Up)</span>
+        <span style="color:var(--down);">${s.down} stocks (${(100-s.up_pct).toFixed(2)}% Down)</span>
+      </div>
+    </div>`;
+    return renderScannerCard({
+      id: 'sec_' + s.sector, title: s.sector, thumb: '', showSideFilters: false,
+      panelClass: upLead ? 'ss-panel-pos' : 'ss-panel-neg',
+      tip: `${s.sector} sector constituents sorted by R.Fac. Score: ${s.score} X.`,
+      rows: (s.stocks || []).map(x => ({ ...x, sector: s.sector })),
+      extraTopHtml: breadthHtml,
+      thead: '<th>SYMBOL</th><th class="right">PRE C</th><th class="center">%</th><th class="right">R.FAC</th><th class="center">SGN</th>',
+      rowFn: r => `<tr>${symCellHtml(r)}<td class="right mp-num">${Number(r.pre_c).toFixed(2)}</td><td class="center">${pctChip(r.pct)}</td><td class="right mp-num">${Number(r.rfac).toFixed(2)}</td><td class="center">${sgnImg(r.sgn)}</td></tr>`,
+      hmFn: r => `R.Fac ${Number(r.rfac).toFixed(2)}`,
+    });
+  }).join('');
+
+  setTimeout(() => drawSectorChart(secs), 20);
+  return tmHtml + chartCard + `<div class="mp-grid-prod-2">${cards}</div>`;
+}
+
+function renderInsiderStrategy() {
+  const spikes = latestData.momentum_spike || [];
+  const boxes = layoutTreemap(
+    spikes.map(x => ({ ...x, weight: Math.max(1, x.vol5m * Math.max(0.5, Math.abs(x.pct))) })),
+    0, 0, 100, 100
+  );
+  const tmHtml = `<div class="ss-treemap-card"><div style="font-family:var(--font-display);font-weight:800;font-size:1rem;padding:.3rem .4rem .55rem;">5 MIN MOMENTUM SPIKE</div>
+    <div class="ss-treemap-canvas-wrap" style="height:280px;">${
+      boxes.map(tb => {
+        const col = tb.pct >= 0 ? '#16a34a' : '#dc2626';
+        return `<a class="tm-box" href="${tvUrl(tb.sym)}" target="_blank" style="left:${tb.x}%;top:${tb.y}%;width:${tb.w}%;height:${tb.h}%;background:${col};">
+          <span style="font-size:11px;">${tb.sym}</span><span style="font-size:10px;opacity:.9;">${tb.vol5m}x (${tb.pct}%)</span>
+        </a>`;
+      }).join('')
+    }</div></div>`;
+  const tblCard = renderScannerCard({
+    id: 'spikes', title: '5 Min Momentum Spike', thumb: THUMB_SVGS.boost, showSideFilters: true,
+    tip: 'Stocks experiencing >= 2.5x 5-minute volume bursts relative to their 20-day 5m average.',
+    rows: spikes,
+    thead: '<th>SYMBOL</th><th class="center">%</th><th class="right">5M VOL</th><th class="right">R.FAC</th><th class="center">SGN</th>',
+    rowFn: r => `<tr>${symCellHtml(r)}<td class="center">${pctChip(r.pct)}</td><td class="right mp-num">${r.vol5m}x</td><td class="right mp-num">${Number(r.rfac).toFixed(2)}</td><td class="center">${sgnImg(r.sgn)}</td></tr>`,
+    hmFn: r => `5m ${r.vol5m}x`,
+  });
+  return tmHtml + tblCard;
+}
+
+function renderWatchlist() {
+  const wl = new Set(getWatchlist());
+  const seen = new Map();
+  for (const key of ['breakout_beacon','intraday_boost','top_gainers','top_losers','high_power','top_level','low_level']) {
+    for (const r of (latestData[key] || [])) {
+      if (wl.has(r.sym) && !seen.has(r.sym)) seen.set(r.sym, r);
+    }
+  }
+  const rows = [...seen.values()];
+  return renderScannerCard({
+    id: 'wl', title: 'My Watchlist', thumb: '', showSideFilters: false,
+    tip: 'Stocks you bookmarked using the blue + icon across any scanner.',
+    rows,
+    thead: '<th>SYMBOL</th><th class="center">%</th><th class="right">R.FAC</th><th class="center">SGN</th>',
+    rowFn: r => `<tr>${symCellHtml(r)}<td class="center">${pctChip(r.pct)}</td><td class="right mp-num">${Number(r.rfac||0).toFixed(2)}</td><td class="center">${sgnImg(r.sgn)}</td></tr>`,
+    hmFn: r => `₹${r.ltp || '--'}`,
+  });
 }
 
 function render() {
   if (!latestData) return;
-  document.getElementById('modeBadge').textContent = latestData.mode || 'LIVE';
-  document.getElementById('updatedAt').textContent = 'Updated: ' + (latestData.updated_at || '--');
+  const activeEl = document.activeElement;
+  const activeSearchId = activeEl && activeEl.dataset ? activeEl.dataset.searchId : null;
+  const selStart = activeSearchId ? activeEl.selectionStart : null;
+  const selEnd = activeSearchId ? activeEl.selectionEnd : null;
 
+  document.getElementById('updatedAt').textContent = (latestData.mode || 'LIVE') + ' · ' + (latestData.updated_at || '--');
   const n = latestData.nifty || {};
   const np = document.getElementById('niftyPill');
   if (n.ltp) {
-    np.style.display = 'inline-block';
-    const cls = n.pct >= 0 ? 'pos' : 'neg';
-    np.innerHTML = `NIFTY 50 <span class="${cls}">${n.ltp} (${n.pct>=0?'+':''}${n.pct}%)</span>`;
+    np.style.display = 'inline-flex';
+    np.innerHTML = `NIFTY 50 <span style="color:${n.pct>=0?'var(--up)':'var(--down)'};margin-left:4px;">${n.ltp} (${n.pct>=0?'+':''}${n.pct}%)</span>`;
   } else {
     np.style.display = 'none';
   }
+  renderNav();
+  const main = document.getElementById('mainPage');
+  if (currentPage === 'marketPulse') main.innerHTML = renderMarketPulse();
+  else if (currentPage === 'sectorScope') main.innerHTML = renderSectorScope();
+  else if (currentPage === 'insiderStrategy') main.innerHTML = renderInsiderStrategy();
+  else main.innerHTML = renderWatchlist();
 
-  populateSectorDropdown();
-
-  const boostSyms = new Set((latestData.intraday_boost || []).map(r => r.sym));
-  const beaconSyms = new Set((latestData.breakout_beacon || []).map(r => r.sym));
-  const bothSet = new Set([...boostSyms].filter(s => beaconSyms.has(s)));
-
-  let html = '';
-  if (currentTab === 'pulse') html = renderPulse(bothSet);
-  else if (currentTab === 'sectors') html = renderSectors(bothSet);
-  else html = renderSpikes(bothSet);
-  document.getElementById('mainContent').innerHTML = html;
+  if (activeSearchId) {
+    const el = main.querySelector(`input[data-search-id="${activeSearchId}"]`);
+    if (el) {
+      el.focus();
+      if (selStart !== null) el.setSelectionRange(selStart, selEnd);
+    }
+  }
 }
 
 async function poll() {
+  if (livePaused && latestData) return;
   try {
     const res = await fetch(DATA_URL + '?t=' + Date.now());
     latestData = await res.json();
     render();
   } catch (e) {}
 }
+renderNav();
 poll();
 setInterval(poll, 5000);
 </script>
