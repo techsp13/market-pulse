@@ -312,14 +312,39 @@
   .center { text-align: center !important; }
   .empty { padding: 2rem; text-align: center; color: var(--muted); font-size: .85rem; }
 
-  /* Heatmap Tile Grid */
-  .mp-hm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: .45rem; padding: 0 .85rem .85rem; max-height: 495px; overflow-y: auto; }
-  .mp-hm-tile {
-    border-radius: .65rem; padding: .6rem .65rem; text-decoration: none; color: #fff;
-    display: flex; flex-direction: column; justify-content: space-between; min-height: 66px;
-    border: 1px solid rgba(255,255,255,0.08); transition: transform .12s;
+  /* TradeFinder Squarified Treemap Heatmap */
+  .tf-tm-wrap { position: relative; width: 100%; height: 430px; margin: 0 auto; overflow: hidden; border-radius: .65rem; background: transparent; }
+  .tf-tm-pad { padding: 0 .75rem .75rem; }
+  .tf-tm-tile {
+    position: absolute; border-radius: 8px; text-decoration: none; color: #fff;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    font-weight: 750; font-size: .78rem; letter-spacing: .01em; padding: 0 4px;
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    transition: filter .12s ease, transform .12s ease; cursor: pointer;
+    box-sizing: border-box;
   }
-  .mp-hm-tile:hover { transform: scale(1.03); }
+  .tf-tm-tile:hover { filter: brightness(1.16); z-index: 4; }
+  .tf-tm-tile-lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; pointer-events: none; }
+  .tf-tm-tip {
+    position: fixed; z-index: 9999; pointer-events: none; display: none;
+    background: #ffffff; color: #0b101b; border: 1px solid rgba(0,0,0,0.14);
+    border-radius: 6px; padding: 8px 11px; font-size: 12px; line-height: 1.45;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35); min-width: 120px;
+  }
+  .mp-seeall-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .5rem .85rem .7rem; border-top: 1px solid rgba(148,163,184,0.08);
+  }
+  .mp-seeall-count { font-size: .76rem; color: var(--muted); font-weight: 600; }
+  .mp-seeall-btn {
+    background: rgba(29, 123, 255, 0.14); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.28);
+    border-radius: 999px; padding: .32rem .85rem; font-size: .78rem; font-weight: 700;
+    cursor: pointer; transition: background .15s, color .15s;
+  }
+  .mp-seeall-btn:hover { background: rgba(29, 123, 255, 0.26); color: #fff; }
+  .is-spike-panel { margin-bottom: 1rem; }
+  .is-spike-head { display: flex; align-items: center; gap: .85rem; padding: .85rem 1rem .55rem; flex-wrap: wrap; }
+  .is-spike-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; letter-spacing: .02em; margin: 0; }
 
   /* Sector Scope Treemap & Chart */
   .ss-treemap-card {
@@ -518,8 +543,9 @@
     .mp-row-actions { gap: .22rem; }
     .mp-pct-chip { min-width: 3.3rem; padding: .22rem .42rem; font-size: .71rem; }
     .mp-time { font-size: .7rem; }
-    .mp-hm-grid { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: .35rem; padding: 0 .55rem .65rem; }
-    .mp-hm-tile { padding: .45rem .5rem; min-height: 56px; }
+    .tf-tm-wrap { height: 290px; }
+    .tf-tm-pad { padding: 0 .45rem .55rem; }
+    .tf-tm-tile { border-radius: 6px; font-size: .68rem; }
     .ss-treemap-canvas-wrap { height: 260px; }
     .tm-sec-lbl { font-size: .58rem; padding: 1px 2px; }
     .ss-chart-card { padding: .6rem; }
@@ -722,18 +748,53 @@ function filterCardRows(id, rows) {
   });
 }
 
-function renderCardHeatmap(rows, metaFn) {
-  if (!rows.length) return `<div class="empty">No matching stocks.</div>`;
-  return `<div class="mp-hm-grid">` + rows.map(r => {
-    const pct = Number(r.pct || 0);
-    const alpha = Math.min(0.88, Math.max(0.24, Math.abs(pct) / 6.0));
-    const bg = pct >= 0 ? `rgba(22, 163, 74, ${alpha})` : `rgba(220, 38, 38, ${alpha})`;
-    return `<a class="mp-hm-tile" href="${tvUrl(r.sym)}" target="_blank" style="background:${bg}">
-      <div style="font-weight:800;font-size:.78rem;">${r.sym}</div>
-      <div style="font-weight:800;font-size:.86rem;">${pct>0?'+':''}${pct.toFixed(2)}%</div>
-      <div style="font-size:.68rem;opacity:.88;">${metaFn(r)}</div>
+function showTmTip(ev, sym, pct, extra) {
+  let tip = document.getElementById('tfTmTip');
+  if (!tip) {
+    tip = document.createElement('div');
+    tip.id = 'tfTmTip';
+    tip.className = 'tf-tm-tip';
+    document.body.appendChild(tip);
+  }
+  const p = Number(pct || 0);
+  const pStr = `${p >= 0 ? '+' : ''}${p.toFixed(2)}%`;
+  const pCol = p >= 0 ? '#15803d' : '#b91c1c';
+  tip.innerHTML = `<div style="font-weight:800;font-size:12.5px;margin-bottom:2px;">${sym}</div>` +
+    `<div>% CHG.: <b style="color:${pCol}">${pStr}</b></div>` +
+    (extra ? `<div style="color:#475569;font-size:11px;margin-top:1px;">${extra}</div>` : '');
+  tip.style.display = 'block';
+  const x = Math.min(window.innerWidth - 165, ev.clientX + 14);
+  const y = Math.min(window.innerHeight - 85, ev.clientY + 14);
+  tip.style.left = Math.max(8, x) + 'px';
+  tip.style.top = Math.max(8, y) + 'px';
+}
+function hideTmTip() {
+  const tip = document.getElementById('tfTmTip');
+  if (tip) tip.style.display = 'none';
+}
+function renderTreemapHtml(items, weightFn, metaFn, heightPx = 430) {
+  if (!items.length) return `<div class="empty">No matching stocks.</div>`;
+  const weighted = [...items].map(r => ({
+    ...r,
+    weight: Math.max(0.4, Number(weightFn(r) || 0.4))
+  })).sort((a, b) => b.weight - a.weight);
+  const boxes = layoutTreemap(weighted, 0, 0, 100, 100);
+  const gap = 2.5;
+  return `<div class="tf-tm-pad"><div class="tf-tm-wrap" style="height:${heightPx}px">` + boxes.map(tb => {
+    const pct = Number(tb.pct || 0);
+    const bg = pct >= 0 ? '#15994c' : '#b82e3a';
+    const showLbl = tb.w >= 7 && tb.h >= 7.5;
+    const extra = metaFn ? String(metaFn(tb)).replace(/'/g, "\\'") : '';
+    const fs = tb.w > 22 && tb.h > 22 ? '.92rem' : (tb.w > 12 && tb.h > 12 ? '.78rem' : '.66rem');
+    return `<a class="tf-tm-tile" href="${tvUrl(tb.sym)}" target="_blank"
+      style="left:calc(${tb.x.toFixed(3)}% + ${gap}px);top:calc(${tb.y.toFixed(3)}% + ${gap}px);width:calc(${tb.w.toFixed(3)}% - ${gap*2}px);height:calc(${tb.h.toFixed(3)}% - ${gap*2}px);background:${bg};font-size:${fs};"
+      onmousemove="showTmTip(event,'${tb.sym}',${pct},'${extra}')" onmouseleave="hideTmTip()">
+      ${showLbl ? `<span class="tf-tm-tile-lbl">${tb.sym}</span>` : ''}
     </a>`;
-  }).join('') + `</div>`;
+  }).join('') + `</div></div>`;
+}
+function renderCardHeatmap(rows, metaFn) {
+  return renderTreemapHtml(rows.slice(0, 35), r => Math.max(0.6, Number(r.rfac || Math.abs(r.sgn_pct || 0) || Math.abs(r.pct || 0) || 1)), metaFn, 430);
 }
 
 function mobCardBase(r, bodyHtml, showSgn = false) {
@@ -779,11 +840,19 @@ function renderScannerCard({ id, title, thumb, tip, rows, showSideFilters, thead
       <select class="tf-icon-select" onchange="cardState['${id}'].sector=this.value;render();">${secOpts}</select>
     </div>` : '';
 
+  const isExpanded = !!st.expanded;
+  const visibleRows = isExpanded ? filtered : filtered.slice(0, 5);
+  const seeAllFooter = (!isExpanded && filtered.length > 5)
+    ? `<div class="mp-seeall-bar"><span class="mp-seeall-count">Showing 5 of ${filtered.length}</span><button class="mp-seeall-btn" onclick="cardState['${id}'].expanded=true;render();">See all (${filtered.length}) &gt;</button></div>`
+    : (isExpanded && filtered.length > 5
+        ? `<div class="mp-seeall-bar"><span class="mp-seeall-count">Showing all ${filtered.length}</span><button class="mp-seeall-btn" onclick="cardState['${id}'].expanded=false;render();">Show top 5 &lt;</button></div>`
+        : '');
+
   const body = st.view === 'heatmap'
     ? renderCardHeatmap(filtered, hmFn)
     : (!filtered.length
         ? `<div class="empty">No symbols match filter.</div>`
-        : `<div class="mp-tbl-wrap"><table class="mp-table"><thead><tr>${thead}</tr></thead><tbody>${filtered.map(rowFn).join('')}</tbody></table></div>`);
+        : `<div class="mp-tbl-wrap"><table class="mp-table"><thead><tr>${thead}</tr></thead><tbody>${visibleRows.map(rowFn).join('')}</tbody></table></div>${seeAllFooter}`);
 
   const hasMob = Boolean(mobCardFn);
   const mobHtml = hasMob ? `
@@ -802,7 +871,7 @@ function renderScannerCard({ id, title, thumb, tip, rows, showSideFilters, thead
       ${showSideFilters && st.mobFilters ? `<div class="mp-mob-filters-bar">${sideFiltersHtml}</div>` : ''}
       ${!filtered.length
         ? `<div class="empty" style="padding:1rem .5rem;">No symbols match filter.</div>`
-        : `<div class="mp-mob-strip">${filtered.map(mobCardFn).join('')}</div>`}
+        : `<div class="mp-mob-strip">${filtered.slice(0, 5).map(mobCardFn).join('')}</div>`}
     </section>` : '';
 
   const deskPanelClass = `${panelClass} ${hasMob ? 'mp-has-mob' : ''} ${st.expanded ? 'mp-mob-expanded' : ''}`.trim();
@@ -1127,26 +1196,35 @@ function renderSectorScope() {
 
 function renderInsiderStrategy() {
   const spikes = latestData.momentum_spike || [];
-  const boxes = layoutTreemap(
-    spikes.map(x => ({ ...x, weight: Math.max(1, x.vol5m * Math.max(0.5, Math.abs(x.pct))) })),
-    0, 0, 100, 100
-  );
-  const tmHtml = `<div class="ss-treemap-card"><div style="font-family:var(--font-display);font-weight:800;font-size:1rem;padding:.3rem .4rem .55rem;">5 MIN MOMENTUM SPIKE</div>
-    <div class="ss-treemap-canvas-wrap" style="height:280px;">${
-      boxes.map(tb => {
-        const col = tb.pct >= 0 ? '#16a34a' : '#dc2626';
-        return `<a class="tm-box" href="${tvUrl(tb.sym)}" target="_blank" style="left:${tb.x}%;top:${tb.y}%;width:${tb.w}%;height:${tb.h}%;background:${col};">
-          <span style="font-size:11px;">${tb.sym}</span><span style="font-size:10px;opacity:.9;">${tb.vol5m}x (${tb.pct}%)</span>
-        </a>`;
-      }).join('')
-    }</div></div>`;
+  const top15 = [...spikes].sort((a, b) => Number(b.vol5m || 0) - Number(a.vol5m || 0)).slice(0, 15);
+  const tip5m = 'Stocks experiencing sudden 5-minute volume bursts relative to their 20-day 5m average. Tile size reflects spike magnitude; hover for % CHG. & 5m Vol.';
+  const tmHtml = `<section class="mp-panel is-spike-panel">
+    <div class="is-spike-head">
+      <div class="mp-thumb">${THUMB_SVGS.boost}</div>
+      <div class="mp-title-col">
+        <div class="mp-title-row">
+          <h2 class="is-spike-title">5 MIN MOMENTUM SPIKE</h2>
+          <button class="mp-bulb-btn" aria-label="About this scanner" onclick="alert('${tip5m}')">💡<div class="mp-tooltip">${tip5m}</div></button>
+        </div>
+        <div class="mp-badges-row">
+          <button class="mp-howto-btn" onclick="alert('${tip5m}')">How to use <span class="mp-play-dot">▶</span></button>
+          <button class="mp-live-pill ${livePaused?'paused':''}" onclick="livePaused=!livePaused;render();"><span class="mp-live-red">LIVE</span></button>
+        </div>
+      </div>
+    </div>
+    ${renderTreemapHtml(top15, r => Math.max(1, Number(r.vol5m || 1) * Math.max(0.6, Math.abs(Number(r.pct || 0)))), r => `5M VOL: ${r.vol5m}x · R.Fac ${Number(r.rfac||0).toFixed(2)}`, 390)}
+  </section>`;
   const tblCard = renderScannerCard({
-    id: 'spikes', title: '5 Min Momentum Spike', thumb: THUMB_SVGS.boost, showSideFilters: true,
+    id: 'spikes', title: '5 Min Momentum Spike Table', thumb: THUMB_SVGS.boost, showSideFilters: true,
     tip: 'Stocks experiencing >= 2.5x 5-minute volume bursts relative to their 20-day 5m average.',
     rows: spikes,
     thead: '<th>SYMBOL</th><th class="center">%</th><th class="right">5M VOL</th><th class="right">R.FAC</th><th class="center">SGN</th>',
     rowFn: r => `<tr>${symCellHtml(r)}<td class="center">${pctChip(r.pct)}</td><td class="right mp-num">${r.vol5m}x</td><td class="right mp-num">${Number(r.rfac).toFixed(2)}</td><td class="center">${sgnImg(r.sgn)}</td></tr>`,
-    hmFn: r => `5m ${r.vol5m}x`,
+    hmFn: r => `5M VOL: ${r.vol5m}x`,
+    mobCardFn: r => mobCardBase(r, `<div class="mp-mc-metrics">
+      <div><div class="mp-mc-lbl">5M Vol</div><div class="mp-mc-val">${r.vol5m}x</div></div>
+      <div><div class="mp-mc-lbl">R.Fac</div><div class="mp-mc-val">${Number(r.rfac).toFixed(2)}</div></div>
+    </div>`, true),
   });
   return tmHtml + tblCard;
 }
