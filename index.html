@@ -18,15 +18,27 @@
   .filters { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .flt { padding: 6px 13px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 700; transition: 0.15s; }
   .flt.active { color: #fff; border-color: #60a5fa; background: #1e3a5f; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
-  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
-  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.28); }
-  .panel-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: #0d1424; border-bottom: 1px solid var(--border); }
-  .panel-title { font-size: 14px; font-weight: 800; letter-spacing: 0.03em; display: flex; align-items: center; gap: 7px; }
-  .cnt { font-size: 11px; color: var(--muted); background: #1a2438; padding: 2px 8px; border-radius: 999px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.28); min-width: 0; }
+  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .panel-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #0d1424; border-bottom: 1px solid var(--border); }
+  .panel-title { font-size: 13px; font-weight: 800; letter-spacing: 0.02em; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .cnt { font-size: 11px; color: var(--muted); background: #1a2438; padding: 2px 7px; border-radius: 999px; }
   table { width: 100%; border-collapse: collapse; }
-  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 9px 12px; background: #0f172a; border-bottom: 1px solid var(--border); }
-  td { padding: 10px 12px; border-bottom: 1px solid #1a2438; font-size: 13px; }
+  th { text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding: 8px 8px; background: #0f172a; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 8px 8px; border-bottom: 1px solid #1a2438; font-size: 12px; white-space: nowrap; }
+  @media (max-width: 640px) {
+    body { padding: 8px; }
+    .grid { gap: 6px; }
+    .panel-head { padding: 8px; }
+    .panel-title { font-size: 11px; }
+    th { font-size: 9px; padding: 6px 5px; }
+    td { font-size: 11px; padding: 6px 5px; }
+    .sym { font-size: 11px; }
+    .sub { font-size: 9px; }
+    .pill { font-size: 9px; padding: 2px 5px; }
+    .both { font-size: 8px; padding: 1px 4px; }
+  }
   tr:last-child td { border-bottom: none; }
   tr:hover { background: #162033; }
   .sym { font-weight: 700; font-size: 14px; color: #f8fafc; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -64,7 +76,7 @@
         <div class="panel-title">🚀 INTRADAY BOOST <span style="font-weight:500;color:var(--muted);font-size:12px;">(R.Fac)</span></div>
         <span class="cnt" id="boostCnt">0</span>
       </div>
-      <table id="boostTbl"></table>
+      <div class="tbl-wrap"><table id="boostTbl"></table></div>
     </div>
 
     <div class="panel">
@@ -72,7 +84,7 @@
         <div class="panel-title">🔥 BREAKOUT BEACON <span style="font-weight:500;color:var(--muted);font-size:12px;">(5m Triggers)</span></div>
         <span class="cnt" id="beaconCnt">0</span>
       </div>
-      <table id="beaconTbl"></table>
+      <div class="tbl-wrap"><table id="beaconTbl"></table></div>
     </div>
   </div>
 
