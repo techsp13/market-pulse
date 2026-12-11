@@ -1,0 +1,200 @@
+{
+  "updated_at": "2026-12-11 15:30:00 IST (Verified EOD)",
+  "mode": "2026-12-11 SESSION",
+  "intraday_boost": [
+    {
+      "sym": "JSWENERGY",
+      "rfac": 11.98,
+      "day_rfac": 3.91,
+      "peak5m": 59.9,
+      "pct": 3.49,
+      "sgn": "BULL"
+    },
+    {
+      "sym": "PATANJALI",
+      "rfac": 10.87,
+      "day_rfac": 6.91,
+      "peak5m": 54.3,
+      "pct": -15.42,
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "PIIND",
+      "rfac": 9.05,
+      "day_rfac": 6.5,
+      "peak5m": 45.3,
+      "pct": -15.15,
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "SAIL",
+      "rfac": 8.08,
+      "day_rfac": 4.09,
+      "peak5m": 40.4,
+      "pct": -1.1,
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "SWIGGY",
+      "rfac": 7.6,
+      "day_rfac": 7.6,
+      "peak5m": 25.5,
+      "pct": 12.6,
+      "sgn": "BULL"
+    },
+    {
+      "sym": "PREMIERENE",
+      "rfac": 4.69,
+      "day_rfac": 1.12,
+      "peak5m": 23.5,
+      "pct": -3.02,
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "ONGC",
+      "rfac": 4.36,
+      "day_rfac": 1.15,
+      "peak5m": 21.8,
+      "pct": -1.08,
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "CUB",
+      "rfac": 4.08,
+      "day_rfac": 1.73,
+      "peak5m": 20.4,
+      "pct": -2.42,
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "GMRAIRPORT",
+      "rfac": 4.04,
+      "day_rfac": 1.76,
+      "peak5m": 20.2,
+      "pct": -1.17,
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "NAM-INDIA",
+      "rfac": 3.5,
+      "day_rfac": 0.99,
+      "peak5m": 17.5,
+      "pct": 1.48,
+      "sgn": "BULL"
+    },
+    {
+      "sym": "KARURVYSYA",
+      "rfac": 3.42,
+      "day_rfac": 3.42,
+      "peak5m": 14.4,
+      "pct": -2.53,
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "MPHASIS",
+      "rfac": 3.4,
+      "day_rfac": 2.14,
+      "peak5m": 17.0,
+      "pct": -2.36,
+      "sgn": "BEAR"
+    }
+  ],
+  "breakout_beacon": [
+    {
+      "sym": "PATANJALI",
+      "sgn": "BEAR",
+      "time": "11:15",
+      "pct": -15.42,
+      "sgn_pct": -14.29,
+      "vol5m": 4.9
+    },
+    {
+      "sym": "PIIND",
+      "sgn": "BEAR",
+      "time": "11:35",
+      "pct": -15.15,
+      "sgn_pct": -11.38,
+      "vol5m": 6.7
+    },
+    {
+      "sym": "SWIGGY",
+      "sgn": "BULL",
+      "time": "09:50",
+      "pct": 12.6,
+      "sgn_pct": 9.04,
+      "vol5m": 8.8
+    },
+    {
+      "sym": "DRREDDY",
+      "sgn": "BEAR",
+      "time": "12:00",
+      "pct": -5.08,
+      "sgn_pct": -4.11,
+      "vol5m": 4.2
+    },
+    {
+      "sym": "CROMPTON",
+      "sgn": "BULL",
+      "time": "13:00",
+      "pct": 4.31,
+      "sgn_pct": 0.87,
+      "vol5m": 4.2
+    },
+    {
+      "sym": "TVSMOTOR",
+      "sgn": "BULL",
+      "time": "14:20",
+      "pct": 3.84,
+      "sgn_pct": 0.9,
+      "vol5m": 3.7
+    },
+    {
+      "sym": "TMPV",
+      "sgn": "BULL",
+      "time": "11:00",
+      "pct": 3.74,
+      "sgn_pct": 0.62,
+      "vol5m": 7.6
+    },
+    {
+      "sym": "APARINDS",
+      "sgn": "BEAR",
+      "time": "14:40",
+      "pct": -3.61,
+      "sgn_pct": -0.49,
+      "vol5m": 4.0
+    },
+    {
+      "sym": "JSWENERGY",
+      "sgn": "BULL",
+      "time": "13:15",
+      "pct": 3.49,
+      "sgn_pct": 0.33,
+      "vol5m": 21.4
+    },
+    {
+      "sym": "BPCL",
+      "sgn": "BULL",
+      "time": "13:00",
+      "pct": 3.38,
+      "sgn_pct": 1.41,
+      "vol5m": 4.3
+    },
+    {
+      "sym": "GVT&D",
+      "sgn": "BEAR",
+      "time": "10:15",
+      "pct": -3.25,
+      "sgn_pct": 1.17,
+      "vol5m": 4.9
+    },
+    {
+      "sym": "AXISBANK",
+      "sgn": "BULL",
+      "time": "13:30",
+      "pct": 3.23,
+      "sgn_pct": 0.89,
+      "vol5m": 3.4
+    }
+  ]
+}
