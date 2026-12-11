@@ -362,6 +362,10 @@
   .ss-breadth-fill { height: 100%; border-radius: 999px; }
   .ss-breadth-labels { display: flex; justify-content: space-between; gap: .5rem; font-size: .72rem; font-weight: 650; }
 
+  /* Mobile Horizontal Carousel (hidden on desktop >640px) */
+  .mp-mob-section { display: none; }
+  .mp-mob-back-btn { display: none; }
+
   /* Mobile Responsive Overrides (<=640px preserves 100% desktop >640px) */
   @media (max-width: 640px) {
     .tf-hide-mobile { display: none !important; }
@@ -374,8 +378,110 @@
     .tf-icon-btn { width: 1.9rem; height: 1.9rem; border-radius: .52rem; }
     .tf-status-pill { padding: .22rem .48rem; font-size: .64rem; gap: .28rem; }
     .tf-dot-live { width: 6px; height: 6px; }
-    .mp-page { padding: .48rem .42rem .9rem; }
-    .mp-grid-prod-2 { gap: .55rem; }
+    .mp-page { padding: .5rem .55rem 1.1rem; }
+    .mp-grid-prod-2 { gap: .95rem; }
+
+    /* Toggle desktop table vs mobile carousel */
+    .mp-panel.mp-has-mob:not(.mp-mob-expanded) { display: none !important; }
+    .mp-mob-section { display: flex; flex-direction: column; gap: .48rem; min-width: 0; width: 100%; }
+    .mp-mob-section.is-hidden { display: none !important; }
+    .mp-mob-back-btn {
+      display: inline-flex; align-items: center; gap: .25rem;
+      background: rgba(59, 130, 246, .14); border: 1px solid rgba(59, 130, 246, .32);
+      color: #60a5fa; border-radius: .45rem; padding: .22rem .52rem;
+      font-size: .72rem; font-weight: 700; cursor: pointer;
+    }
+    .mp-mob-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: .4rem; padding: 0 .1rem;
+    }
+    .mp-mob-head-left {
+      display: flex; align-items: center; gap: .35rem; min-width: 0;
+    }
+    .mp-mob-title {
+      margin: 0; font-size: .86rem; font-weight: 800; letter-spacing: .02em;
+      text-transform: uppercase; color: var(--text); white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis;
+    }
+    .mp-mob-head-right {
+      display: flex; align-items: center; gap: .55rem; flex-shrink: 0;
+    }
+    .mp-mob-link {
+      background: transparent; border: 0; padding: 0; color: #4b8ef7;
+      font-size: .78rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .mp-mob-filters-bar {
+      display: flex; gap: .4rem; align-items: center; padding: .1rem 0 .2rem;
+    }
+    .mp-mob-strip {
+      display: flex; flex-direction: row; gap: .55rem;
+      overflow-x: auto; overflow-y: hidden;
+      scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; padding: .1rem .05rem .25rem;
+      width: 100%; max-width: 100%;
+    }
+    .mp-mob-strip::-webkit-scrollbar { display: none; }
+    .mp-mob-card {
+      flex: 0 0 134px; min-width: 134px; max-width: 134px;
+      scroll-snap-align: start;
+      background: #0d1524; border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: .78rem; padding: .62rem .6rem;
+      display: flex; flex-direction: column; gap: .38rem;
+      color: var(--text); box-shadow: 0 4px 12px rgba(0,0,0,.22);
+    }
+    html[data-theme="light"] .mp-mob-card {
+      background: var(--panel-solid); border-color: var(--surface-border);
+      box-shadow: var(--shadow-sm);
+    }
+    .mp-mc-top {
+      display: flex; align-items: center; justify-content: space-between; gap: .3rem;
+    }
+    .mp-mc-avatar {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: .64rem; font-weight: 800; color: #fff; flex-shrink: 0;
+    }
+    .mp-mc-actions {
+      display: flex; align-items: center; gap: .28rem; flex-shrink: 0;
+    }
+    .mp-mc-tv {
+      width: 20px; height: 20px; display: grid; place-items: center;
+      color: var(--muted); text-decoration: none;
+    }
+    .mp-mc-bm {
+      width: 20px; height: 22px; border-radius: .32rem; border: 0;
+      background: #3b82f6; color: #fff; font-size: .85rem; font-weight: 800;
+      line-height: 1; display: grid; place-items: center; cursor: pointer;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+      padding-bottom: 3px;
+    }
+    .mp-mc-bm.is-added { background: #16a34a; }
+    .mp-mc-id { display: flex; flex-direction: column; gap: .05rem; min-width: 0; }
+    .mp-mc-sym {
+      font-size: .78rem; font-weight: 800; color: var(--text); text-decoration: none;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: .01em;
+    }
+    .mp-mc-sub {
+      font-size: .63rem; color: var(--muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .mp-mc-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem; margin-top: .08rem; }
+    .mp-mc-metric-single { display: flex; flex-direction: column; gap: .08rem; margin-top: .08rem; }
+    .mp-mc-lbl { font-size: .63rem; color: var(--muted); font-weight: 500; }
+    .mp-mc-val { font-size: .78rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .mp-mc-val-lg { font-size: .96rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.15; }
+    .mp-mc-up { color: #22c55e; }
+    .mp-mc-down { color: #ef4444; }
+    .mp-mc-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: .25rem; margin-top: auto; padding-top: .12rem;
+    }
+    .mp-mc-pct {
+      font-size: .74rem; font-weight: 800; font-variant-numeric: tabular-nums;
+      display: inline-flex; align-items: center; gap: .18rem; white-space: nowrap;
+    }
+    .mp-mc-sgn svg { width: 19px; height: 19px; display: block; }
+
     .mp-panel { border-radius: .85rem; }
     .mp-panel-head { padding: .68rem .72rem .48rem; gap: .52rem; }
     .mp-head-left { gap: .55rem; min-width: 0; flex: 1 1 100%; }
@@ -475,7 +581,7 @@ const DATA_URL = location.hostname.includes('github.io') ? './market_pulse_live.
 // Per-card state
 const cardState = {};
 function getCardState(id) {
-  if (!cardState[id]) cardState[id] = { dir: 'Neutral', sector: 'All', search: '', view: 'table' };
+  if (!cardState[id]) cardState[id] = { dir: 'Neutral', sector: 'All', search: '', view: 'table', expanded: false, mobFilters: false };
   return cardState[id];
 }
 
@@ -612,7 +718,32 @@ function renderCardHeatmap(rows, metaFn) {
   }).join('') + `</div>`;
 }
 
-function renderScannerCard({ id, title, thumb, tip, rows, showSideFilters, thead, rowFn, hmFn, extraTopHtml = '', panelClass = '' }) {
+function mobCardBase(r, bodyHtml, showSgn = false) {
+  const wl = new Set(getWatchlist());
+  const isAdded = wl.has(r.sym);
+  const pct = Number(r.pct || 0);
+  const up = pct >= 0;
+  return `<div class="mp-mob-card">
+    <div class="mp-mc-top">
+      <div class="mp-mc-avatar" style="background:${logoColor(r.sym)}">${r.sym.slice(0,2)}</div>
+      <div class="mp-mc-actions">
+        <a class="mp-mc-tv" href="${tvUrl(r.sym)}" target="_blank" title="Open TradingView Chart">${CHART_SVG}</a>
+        <button class="mp-mc-bm ${isAdded?'is-added':''}" onclick="toggleWatchlist('${r.sym}', this); this.textContent=this.classList.contains('is-added')?'✓':'+'" title="Add to Watchlist">${isAdded?'✓':'+'}</button>
+      </div>
+    </div>
+    <div class="mp-mc-id">
+      <a class="mp-mc-sym" href="${tvUrl(r.sym)}" target="_blank">${r.sym}</a>
+      <span class="mp-mc-sub">${r.sector || 'F&O Stock'}</span>
+    </div>
+    ${bodyHtml}
+    <div class="mp-mc-foot">
+      <span class="mp-mc-pct ${up?'mp-mc-up':'mp-mc-down'}">${up?'▲':'▼'}${Math.abs(pct).toFixed(2)} %</span>
+      ${showSgn && r.sgn ? `<span class="mp-mc-sgn">${sgnImg(r.sgn)}</span>` : ''}
+    </div>
+  </div>`;
+}
+
+function renderScannerCard({ id, title, thumb, tip, rows, showSideFilters, thead, rowFn, hmFn, mobCardFn = null, extraTopHtml = '', panelClass = '' }) {
   const st = getCardState(id);
   const filtered = filterCardRows(id, rows);
   const secs = latestData.sector_scope || [];
@@ -636,12 +767,35 @@ function renderScannerCard({ id, title, thumb, tip, rows, showSideFilters, thead
         ? `<div class="empty">No symbols match filter.</div>`
         : `<div class="mp-tbl-wrap"><table class="mp-table"><thead><tr>${thead}</tr></thead><tbody>${filtered.map(rowFn).join('')}</tbody></table></div>`);
 
-  return `<section class="mp-panel ${panelClass}">
+  const hasMob = Boolean(mobCardFn);
+  const mobHtml = hasMob ? `
+    <section class="mp-mob-section ${st.expanded ? 'is-hidden' : ''}" data-mob-id="${id}">
+      <div class="mp-mob-head">
+        <div class="mp-mob-head-left">
+          <h2 class="mp-mob-title">${title}</h2>
+          <button class="mp-bulb-btn" aria-label="About this scanner" onclick="alert('${tip.replace(/'/g,"\\'")}')">💡</button>
+          <button class="mp-play-dot" style="border:0;cursor:pointer;" onclick="alert('${tip.replace(/'/g,"\\'")}')" title="How to use">▶</button>
+        </div>
+        <div class="mp-mob-head-right">
+          ${showSideFilters ? `<button class="mp-mob-link" onclick="cardState['${id}'].mobFilters=!cardState['${id}'].mobFilters;render();">Filters&gt;</button>` : ''}
+          <button class="mp-mob-link" onclick="cardState['${id}'].expanded=true;render();">See all&gt;</button>
+        </div>
+      </div>
+      ${showSideFilters && st.mobFilters ? `<div class="mp-mob-filters-bar">${sideFiltersHtml}</div>` : ''}
+      ${!filtered.length
+        ? `<div class="empty" style="padding:1rem .5rem;">No symbols match filter.</div>`
+        : `<div class="mp-mob-strip">${filtered.map(mobCardFn).join('')}</div>`}
+    </section>` : '';
+
+  const deskPanelClass = `${panelClass} ${hasMob ? 'mp-has-mob' : ''} ${st.expanded ? 'mp-mob-expanded' : ''}`.trim();
+
+  return `${mobHtml}<section class="mp-panel ${deskPanelClass}">
     <div class="mp-panel-head">
       <div class="mp-head-left">
         ${thumb ? `<div class="mp-thumb">${thumb}</div>` : ''}
         <div class="mp-title-col">
           <div class="mp-title-row">
+            ${hasMob ? `<button class="mp-mob-back-btn" onclick="cardState['${id}'].expanded=false;render();">‹ Back</button>` : ''}
             <h2 class="mp-panel-title">${title}</h2>
             <button class="mp-bulb-btn" aria-label="About this scanner">💡<div class="mp-tooltip">${tip}</div></button>
           </div>
@@ -681,6 +835,13 @@ function renderMarketPulse() {
       thead: '<th>SGN</th><th>SYMBOL</th><th class="center">%</th><th class="right">SGN %</th><th class="right">TIME</th>',
       rowFn: r => `<tr><td>${sgnImg(r.sgn)}</td>${symCellHtml(r)}<td class="center">${pctChip(r.pct)}</td><td class="right mp-num">${Number(r.sgn_pct).toFixed(2)}</td><td class="right mp-time">${r.time}</td></tr>`,
       hmFn: r => `${r.time} · ${r.vol5m}x`,
+      mobCardFn: r => {
+        const sp = Number(r.sgn_pct || 0);
+        return mobCardBase(r, `<div class="mp-mc-metrics">
+          <div><div class="mp-mc-lbl">Time</div><div class="mp-mc-val">${r.time}</div></div>
+          <div><div class="mp-mc-lbl">SGN %</div><div class="mp-mc-val ${sp>=0?'mp-mc-up':'mp-mc-down'}">${sp.toFixed(2)} %</div></div>
+        </div>`, true);
+      },
     }),
     renderScannerCard({
       id: 'boost', title: 'Intraday Boost', thumb: THUMB_SVGS.boost, showSideFilters: true,
@@ -689,6 +850,7 @@ function renderMarketPulse() {
       thead: '<th>SYMBOL</th><th class="center">%</th><th class="right">R.FAC</th><th class="center">SGN</th>',
       rowFn: r => `<tr>${symCellHtml(r)}<td class="center">${pctChip(r.pct)}</td><td class="right mp-num">${Number(r.rfac).toFixed(2)}</td><td class="center">${sgnImg(r.sgn)}</td></tr>`,
       hmFn: r => `R.Fac ${Number(r.rfac).toFixed(2)}`,
+      mobCardFn: r => mobCardBase(r, `<div class="mp-mc-metric-single"><div class="mp-mc-lbl">R.Fac</div><div class="mp-mc-val-lg">${Number(r.rfac).toFixed(2)}</div></div>`, true),
     }),
     renderScannerCard({
       id: 'topLvl', title: 'Top Level Stocks', thumb: THUMB_SVGS.topLvl, showSideFilters: false,
@@ -697,6 +859,7 @@ function renderMarketPulse() {
       thead: '<th>SYMBOL</th><th class="center">%</th><th class="right">DIFF</th>',
       rowFn: r => `<tr>${symCellHtml(r)}<td class="center">${pctChip(r.pct)}</td><td class="right mp-num">${Number(r.diff).toFixed(2)}</td></tr>`,
       hmFn: r => `Diff ${Number(r.diff).toFixed(2)}%`,
+      mobCardFn: r => mobCardBase(r, `<div class="mp-mc-metric-single"><div class="mp-mc-lbl">Diff</div><div class="mp-mc-val-lg">${Number(r.diff).toFixed(2)}%</div></div>`),
     }),
     renderScannerCard({
       id: 'lowLvl', title: 'Low Level Stocks', thumb: THUMB_SVGS.lowLvl, showSideFilters: false,
@@ -705,6 +868,7 @@ function renderMarketPulse() {
       thead: '<th>SYMBOL</th><th class="center">%</th><th class="right">DIFF</th>',
       rowFn: r => `<tr>${symCellHtml(r)}<td class="center">${pctChip(r.pct)}</td><td class="right mp-num">${Number(r.diff).toFixed(2)}</td></tr>`,
       hmFn: r => `Diff ${Number(r.diff).toFixed(2)}%`,
+      mobCardFn: r => mobCardBase(r, `<div class="mp-mc-metric-single"><div class="mp-mc-lbl">Diff</div><div class="mp-mc-val-lg">${Number(r.diff).toFixed(2)}%</div></div>`),
     }),
     renderScannerCard({
       id: 'gainers', title: 'Top Gainers', thumb: THUMB_SVGS.gainers, showSideFilters: false,
@@ -713,6 +877,7 @@ function renderMarketPulse() {
       thead: '<th>SYMBOL</th><th class="center">%</th><th class="right">R.FAC</th>',
       rowFn: r => `<tr>${symCellHtml(r)}<td class="center">${pctChip(r.pct)}</td><td class="right mp-num">${Number(r.rfac).toFixed(2)}</td></tr>`,
       hmFn: r => `R.Fac ${Number(r.rfac).toFixed(2)}`,
+      mobCardFn: r => mobCardBase(r, `<div class="mp-mc-metric-single"><div class="mp-mc-lbl">R.Fac</div><div class="mp-mc-val-lg">${Number(r.rfac).toFixed(2)}</div></div>`),
     }),
     renderScannerCard({
       id: 'losers', title: 'Top Losers', thumb: THUMB_SVGS.losers, showSideFilters: false,
@@ -721,6 +886,7 @@ function renderMarketPulse() {
       thead: '<th>SYMBOL</th><th class="center">%</th><th class="right">R.FAC</th>',
       rowFn: r => `<tr>${symCellHtml(r)}<td class="center">${pctChip(r.pct)}</td><td class="right mp-num">${Number(r.rfac).toFixed(2)}</td></tr>`,
       hmFn: r => `R.Fac ${Number(r.rfac).toFixed(2)}`,
+      mobCardFn: r => mobCardBase(r, `<div class="mp-mc-metric-single"><div class="mp-mc-lbl">R.Fac</div><div class="mp-mc-val-lg">${Number(r.rfac).toFixed(2)}</div></div>`),
     }),
     renderScannerCard({
       id: 'highPow', title: 'High Power Stocks', thumb: THUMB_SVGS.highPow, showSideFilters: false,
@@ -729,6 +895,7 @@ function renderMarketPulse() {
       thead: '<th>SYMBOL</th><th class="center">%</th><th class="right">T.O.</th>',
       rowFn: r => `<tr>${symCellHtml(r)}<td class="center">${pctChip(r.pct)}</td><td class="right mp-num">${Number(r.to_cr).toFixed(2)}</td></tr>`,
       hmFn: r => `₹${Number(r.to_cr).toFixed(0)} Cr`,
+      mobCardFn: r => mobCardBase(r, `<div class="mp-mc-metric-single"><div class="mp-mc-lbl">T.O.</div><div class="mp-mc-val-lg">₹${Number(r.to_cr).toFixed(0)}Cr</div></div>`),
     }),
   ];
   return `<div class="mp-grid-prod-2">${cards.join('')}</div>`;
