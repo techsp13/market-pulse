@@ -3,106 +3,315 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Market Pulse — Live F&O Scanner</title>
+<title>Market Pulse — TradeFinder Pro Scanner (AngelOne)</title>
 <style>
   :root {
-    --bg: #090e1a; --card: #111827; --card2: #162033; --border: #223049;
+    --bg: #090e1a; --card: #111827; --card2: #0d1424; --hover: #162033; --border: #223049;
     --text: #e6edf7; --muted: #8b9bb4; --green: #22c55e; --red: #ef4444; --blue: #3b82f6; --gold: #f59e0b;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background: var(--bg); color: var(--text); padding: 14px; max-width: 1360px; margin: 0 auto; }
+  body { background: var(--bg); color: var(--text); padding: 14px; max-width: 1440px; margin: 0 auto; }
   .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
-  .title { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 8px; letter-spacing: -0.02em; }
+  .title-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
   .badge { font-size: 11px; padding: 3px 9px; border-radius: 999px; background: #172554; color: #60a5fa; border: 1px solid #1d4ed8; font-weight: 700; }
+  .nifty-pill { font-size: 12px; padding: 4px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); font-weight: 700; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  .tab { padding: 7px 14px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 700; transition: 0.15s; }
+  .tab.active { color: #fff; background: #1d4ed8; border-color: #3b82f6; }
   .controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
   .filters { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .flt { padding: 6px 13px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 700; transition: 0.15s; }
+  .flt { padding: 6px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 700; transition: 0.15s; }
   .flt.active { color: #fff; border-color: #60a5fa; background: #1e3a5f; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+  select.inp, input.inp { padding: 6px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 12px; font-weight: 600; outline: none; }
+  select.inp:focus, input.inp:focus { border-color: #3b82f6; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
   .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.28); min-width: 0; }
-  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .panel-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #0d1424; border-bottom: 1px solid var(--border); }
+  .panel-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--card2); border-bottom: 1px solid var(--border); gap: 8px; }
   .panel-title { font-size: 13px; font-weight: 800; letter-spacing: 0.02em; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
-  .cnt { font-size: 11px; color: var(--muted); background: #1a2438; padding: 2px 7px; border-radius: 999px; }
+  .panel-sub { font-weight: 500; color: var(--muted); font-size: 11px; }
+  .cnt { font-size: 11px; color: var(--muted); background: #1a2438; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+  .tbl-wrap { overflow-x: auto; max-height: 410px; overflow-y: auto; }
   table { width: 100%; border-collapse: collapse; }
-  th { text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding: 8px 8px; background: #0f172a; border-bottom: 1px solid var(--border); white-space: nowrap; }
-  td { padding: 8px 8px; border-bottom: 1px solid #1a2438; font-size: 12px; white-space: nowrap; }
-  @media (max-width: 640px) {
-    body { padding: 8px; }
-    .grid { gap: 6px; }
-    .panel-head { padding: 8px; }
-    .panel-title { font-size: 11px; }
-    th { font-size: 9px; padding: 6px 5px; }
-    td { font-size: 11px; padding: 6px 5px; }
-    .sym { font-size: 11px; }
-    .sub { font-size: 9px; }
-    .pill { font-size: 9px; padding: 2px 5px; }
-    .both { font-size: 8px; padding: 1px 4px; }
-  }
+  th { position: sticky; top: 0; z-index: 1; text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding: 8px 8px; background: #0f172a; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 7px 8px; border-bottom: 1px solid #1a2438; font-size: 12px; white-space: nowrap; }
   tr:last-child td { border-bottom: none; }
-  tr:hover { background: #162033; }
-  .sym { font-weight: 700; font-size: 14px; color: #f8fafc; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .both { font-size: 10px; padding: 1px 6px; border-radius: 5px; background: rgba(245,158,11,0.16); color: var(--gold); border: 1px solid rgba(245,158,11,0.35); font-weight: 800; }
-  .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  tr:hover { background: var(--hover); }
+  .sym-link { font-weight: 700; font-size: 13px; color: #f8fafc; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+  .sym-link:hover { color: #60a5fa; text-decoration: underline; }
+  .both { font-size: 9px; padding: 1px 5px; border-radius: 5px; background: rgba(245,158,11,0.16); color: var(--gold); border: 1px solid rgba(245,158,11,0.35); font-weight: 800; }
+  .sec-tag { font-size: 9px; padding: 1px 5px; border-radius: 4px; background: #1e293b; color: #94a3b8; font-weight: 600; }
+  .sub { font-size: 10px; color: var(--muted); margin-top: 2px; }
   .rfac { font-weight: 700; color: #e2e8f0; }
   .pos { color: var(--green); font-weight: 700; }
   .neg { color: var(--red); font-weight: 700; }
-  .pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .pill { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; }
   .pill.bull { background: rgba(34,197,94,0.14); color: var(--green); }
   .pill.bear { background: rgba(239,68,68,0.14); color: var(--red); }
   .right { text-align: right; }
   .center { text-align: center; }
-  .empty { padding: 24px; text-align: center; color: var(--muted); }
+  .empty { padding: 22px; text-align: center; color: var(--muted); font-size: 12px; }
+  /* Heatmap tiles */
+  .hm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 6px; padding: 10px; max-height: 410px; overflow-y: auto; }
+  .hm-tile { border-radius: 8px; padding: 8px; text-decoration: none; color: #fff; display: flex; flex-direction: column; justify-content: space-between; min-height: 64px; border: 1px solid rgba(255,255,255,0.08); transition: transform 0.12s; }
+  .hm-tile:hover { transform: scale(1.03); }
+  .hm-sym { font-weight: 800; font-size: 12px; letter-spacing: 0.01em; }
+  .hm-pct { font-weight: 800; font-size: 13px; margin-top: 2px; }
+  .hm-meta { font-size: 10px; opacity: 0.85; margin-top: 3px; }
+  /* Sector Scope */
+  .bar-chart { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .bar-row { display: grid; grid-template-columns: 110px 1fr 70px; align-items: center; gap: 10px; font-size: 12px; }
+  .bar-track { height: 18px; background: #0f172a; border-radius: 6px; overflow: hidden; position: relative; border: 1px solid #1e293b; }
+  .bar-fill { height: 100%; border-radius: 6px; transition: width 0.3s; }
+  .breadth-wrap { padding: 6px 12px; background: #0f172a; border-bottom: 1px solid var(--border); font-size: 11px; }
+  .breadth-bar { height: 6px; border-radius: 999px; background: var(--red); overflow: hidden; margin-top: 4px; }
+  .breadth-up { height: 100%; background: var(--green); }
 </style>
 </head>
 <body>
   <div class="header">
-    <div class="title">⚡ Market Pulse <span class="badge" id="modeBadge">Loading...</span></div>
+    <div class="title-wrap">
+      <div class="title">⚡ Market Pulse <span class="badge" id="modeBadge">Loading...</span></div>
+      <div class="nifty-pill" id="niftyPill" style="display:none;">NIFTY 50 --</div>
+    </div>
     <div class="sub" id="updatedAt">Updated: --</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="setTab('pulse', this)">📊 Market Pulse (7)</button>
+    <button class="tab" onclick="setTab('sectors', this)">🧭 Sector Scope</button>
+    <button class="tab" onclick="setTab('spikes', this)">⚡ 5m Momentum Spikes</button>
   </div>
 
   <div class="controls">
     <div class="filters">
-      <button class="flt active" onclick="setDir('ALL', this)">All Signals</button>
-      <button class="flt" onclick="setDir('BULL', this)">🟢 Bull Only</button>
-      <button class="flt" onclick="setDir('BEAR', this)">🔴 Bear Only</button>
-      <button class="flt" onclick="setDir('BOTH', this)">⭐ Both Scanners</button>
+      <button class="flt active" onclick="setDir('ALL', this)">All</button>
+      <button class="flt" onclick="setDir('BULL', this)">🟢 Bull</button>
+      <button class="flt" onclick="setDir('BEAR', this)">🔴 Bear</button>
+      <button class="flt" onclick="setDir('BOTH', this)">⭐ Both (Boost+Beacon)</button>
+      <select class="inp" id="sectorSel" onchange="render()">
+        <option value="ALL">Sector: All</option>
+      </select>
+      <input class="inp" id="searchInp" type="text" placeholder="Search symbol..." oninput="render()" style="width:150px;" />
+    </div>
+    <div class="filters">
+      <button class="flt active" id="viewTblBtn" onclick="setView('table')">📋 Table</button>
+      <button class="flt" id="viewHmBtn" onclick="setView('heatmap')">🟩 Heatmap</button>
     </div>
   </div>
 
-  <div class="grid">
-    <div class="panel">
-      <div class="panel-head">
-        <div class="panel-title">🚀 INTRADAY BOOST <span style="font-weight:500;color:var(--muted);font-size:12px;">(R.Fac)</span></div>
-        <span class="cnt" id="boostCnt">0</span>
-      </div>
-      <div class="tbl-wrap"><table id="boostTbl"></table></div>
-    </div>
-
-    <div class="panel">
-      <div class="panel-head">
-        <div class="panel-title">🔥 BREAKOUT BEACON <span style="font-weight:500;color:var(--muted);font-size:12px;">(5m Triggers)</span></div>
-        <span class="cnt" id="beaconCnt">0</span>
-      </div>
-      <div class="tbl-wrap"><table id="beaconTbl"></table></div>
-    </div>
-  </div>
+  <div id="mainContent"></div>
 
 <script>
+let currentTab = 'pulse';
 let currentDir = 'ALL';
+let currentView = 'table';
 let latestData = null;
+const DATA_URL = location.hostname.includes('github.io') ? './market_pulse_live.json' : '/api/data';
 
-function setDir(d, el) {
-  currentDir = d;
-  document.querySelectorAll('.flt').forEach(b => b.classList.remove('active'));
+function setTab(t, el) {
+  currentTab = t;
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
   el.classList.add('active');
   render();
 }
+function setDir(d, el) {
+  currentDir = d;
+  document.querySelectorAll('.controls .filters:first-child .flt').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  render();
+}
+function setView(v) {
+  currentView = v;
+  document.getElementById('viewTblBtn').classList.toggle('active', v === 'table');
+  document.getElementById('viewHmBtn').classList.toggle('active', v === 'heatmap');
+  render();
+}
 
-function matchFilter(r, bothSet) {
-  if (currentDir === 'ALL') return true;
-  if (currentDir === 'BOTH') return bothSet.has(r.sym);
-  return r.sgn === currentDir;
+function tvUrl(sym) {
+  return `https://www.tradingview.com/chart/?symbol=NSE%3A${encodeURIComponent(sym)}`;
+}
+
+function matchRow(r, bothSet) {
+  const sec = document.getElementById('sectorSel').value;
+  const q = document.getElementById('searchInp').value.trim().toUpperCase();
+  if (currentDir === 'BOTH' && !bothSet.has(r.sym)) return false;
+  if (currentDir === 'BULL' && r.sgn !== 'BULL') return false;
+  if (currentDir === 'BEAR' && r.sgn !== 'BEAR') return false;
+  if (sec !== 'ALL' && (r.sector || 'OTHERS') !== sec) return false;
+  if (q && !r.sym.toUpperCase().includes(q)) return false;
+  return true;
+}
+
+function symCell(r, bothSet, subText) {
+  const badge = bothSet.has(r.sym) ? `<span class="both">⭐ BOTH</span>` : '';
+  const sec = r.sector && r.sector !== 'OTHERS' ? `<span class="sec-tag">${r.sector}</span>` : '';
+  return `<td><a class="sym-link" href="${tvUrl(r.sym)}" target="_blank">${r.sym}</a> ${badge} ${sec}<div class="sub">${subText}</div></td>`;
+}
+
+function sgnPill(sgn) {
+  return sgn === 'BULL' ? `<span class="pill bull">🐂 BULL</span>` : `<span class="pill bear">🐻 BEAR</span>`;
+}
+
+function renderHeatmap(rows, metaFn) {
+  if (!rows.length) return `<div class="empty">No matching stocks.</div>`;
+  let html = `<div class="hm-grid">`;
+  for (const r of rows) {
+    const pct = Number(r.pct || 0);
+    const intensity = Math.min(0.85, Math.max(0.22, Math.abs(pct) / 6.0));
+    const bg = pct >= 0 ? `rgba(22, 163, 74, ${intensity})` : `rgba(220, 38, 38, ${intensity})`;
+    html += `<a class="hm-tile" href="${tvUrl(r.sym)}" target="_blank" style="background:${bg}">
+      <div class="hm-sym">${r.sym}</div>
+      <div class="hm-pct">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</div>
+      <div class="hm-meta">${metaFn(r)}</div>
+    </a>`;
+  }
+  return html + `</div>`;
+}
+
+function buildPanel(title, sub, count, bodyHtml) {
+  return `<div class="panel">
+    <div class="panel-head">
+      <div class="panel-title">${title} <span class="panel-sub">${sub}</span></div>
+      <span class="cnt">${count}</span>
+    </div>${bodyHtml}</div>`;
+}
+
+function renderPulse(bothSet) {
+  const beacon = (latestData.breakout_beacon || []).filter(r => matchRow(r, bothSet));
+  const boost = (latestData.intraday_boost || []).filter(r => matchRow(r, bothSet));
+  const topLvl = (latestData.top_level || []).filter(r => matchRow(r, bothSet));
+  const lowLvl = (latestData.low_level || []).filter(r => matchRow(r, bothSet));
+  const gainers = (latestData.top_gainers || []).filter(r => matchRow(r, bothSet));
+  const losers = (latestData.top_losers || []).filter(r => matchRow(r, bothSet));
+  const highPow = (latestData.high_power || []).filter(r => matchRow(r, bothSet));
+
+  const tblOrHm = (rows, headCols, rowFn, hmFn) => {
+    if (currentView === 'heatmap') return renderHeatmap(rows, hmFn);
+    if (!rows.length) return `<div class="tbl-wrap"><div class="empty">No signals match current filters.</div></div>`;
+    return `<div class="tbl-wrap"><table><thead><tr>${headCols}</tr></thead><tbody>${rows.map(rowFn).join('')}</tbody></table></div>`;
+  };
+
+  const p1 = buildPanel('🔥 BREAKOUT BEACON', '(5m OR/Prev H-L)', beacon.length, tblOrHm(
+    beacon,
+    '<th>Symbol</th><th class="right">%</th><th class="right">SGN %</th><th class="right">Time</th><th class="center">SGN</th>',
+    r => `<tr>${symCell(r, bothSet, `LTP ${r.ltp || '--'} · 5m ${r.vol5m}x`)}<td class="right ${r.pct>=0?'pos':'neg'}">${r.pct>0?'+':''}${Number(r.pct).toFixed(2)}%</td><td class="right ${r.sgn_pct>=0?'pos':'neg'}">${r.sgn_pct>0?'+':''}${Number(r.sgn_pct).toFixed(2)}%</td><td class="right rfac">${r.time}</td><td class="center">${sgnPill(r.sgn)}</td></tr>`,
+    r => `${r.time} · 5m ${r.vol5m}x`
+  ));
+
+  const p2 = buildPanel('🚀 INTRADAY BOOST', '(R.Fac vs 20D)', boost.length, tblOrHm(
+    boost,
+    '<th>Symbol</th><th class="right">%</th><th class="right">R.Fac</th><th class="center">SGN</th>',
+    r => `<tr>${symCell(r, bothSet, `Day ${r.day_rfac}x · Peak5m ${r.peak5m}x`)}<td class="right ${r.pct>=0?'pos':'neg'}">${r.pct>0?'+':''}${Number(r.pct).toFixed(2)}%</td><td class="right rfac">${Number(r.rfac).toFixed(2)}</td><td class="center">${sgnPill(r.sgn)}</td></tr>`,
+    r => `R.Fac ${Number(r.rfac).toFixed(2)}`
+  ));
+
+  const p3 = buildPanel('📈 TOP LEVEL STOCKS', '(Near Day High)', topLvl.length, tblOrHm(
+    topLvl,
+    '<th>Symbol</th><th class="right">%</th><th class="right">Diff H</th>',
+    r => `<tr>${symCell(r, bothSet, `LTP ${r.ltp} · R.Fac ${r.rfac}`)}<td class="right pos">+${Number(r.pct).toFixed(2)}%</td><td class="right rfac">${Number(r.diff).toFixed(2)}%</td></tr>`,
+    r => `Diff ${Number(r.diff).toFixed(2)}%`
+  ));
+
+  const p4 = buildPanel('📉 LOW LEVEL STOCKS', '(Near Day Low)', lowLvl.length, tblOrHm(
+    lowLvl,
+    '<th>Symbol</th><th class="right">%</th><th class="right">Diff L</th>',
+    r => `<tr>${symCell(r, bothSet, `LTP ${r.ltp} · R.Fac ${r.rfac}`)}<td class="right neg">${Number(r.pct).toFixed(2)}%</td><td class="right rfac">${Number(r.diff).toFixed(2)}%</td></tr>`,
+    r => `Diff ${Number(r.diff).toFixed(2)}%`
+  ));
+
+  const p5 = buildPanel('🟢 TOP GAINERS', '(Day %)', gainers.length, tblOrHm(
+    gainers,
+    '<th>Symbol</th><th class="right">%</th><th class="right">R.Fac</th>',
+    r => `<tr>${symCell(r, bothSet, `LTP ${r.ltp}`)}<td class="right pos">+${Number(r.pct).toFixed(2)}%</td><td class="right rfac">${Number(r.rfac).toFixed(2)}</td></tr>`,
+    r => `R.Fac ${Number(r.rfac).toFixed(2)}`
+  ));
+
+  const p6 = buildPanel('🔴 TOP LOSERS', '(Day %)', losers.length, tblOrHm(
+    losers,
+    '<th>Symbol</th><th class="right">%</th><th class="right">R.Fac</th>',
+    r => `<tr>${symCell(r, bothSet, `LTP ${r.ltp}`)}<td class="right neg">${Number(r.pct).toFixed(2)}%</td><td class="right rfac">${Number(r.rfac).toFixed(2)}</td></tr>`,
+    r => `R.Fac ${Number(r.rfac).toFixed(2)}`
+  ));
+
+  const p7 = buildPanel('💰 HIGH POWER STOCKS', '(Turnover Cr)', highPow.length, tblOrHm(
+    highPow,
+    '<th>Symbol</th><th class="right">%</th><th class="right">T.O. (Cr)</th>',
+    r => `<tr>${symCell(r, bothSet, `LTP ${r.ltp} · R.Fac ${r.rfac}`)}<td class="right ${r.pct>=0?'pos':'neg'}">${r.pct>0?'+':''}${Number(r.pct).toFixed(2)}%</td><td class="right rfac">₹${Number(r.to_cr).toFixed(1)}</td></tr>`,
+    r => `₹${Number(r.to_cr).toFixed(0)} Cr`
+  ));
+
+  return `<div class="grid">${p1}${p2}${p3}${p4}${p5}${p6}${p7}</div>`;
+}
+
+function renderSectors(bothSet) {
+  const secs = latestData.sector_scope || [];
+  if (!secs.length) return `<div class="panel"><div class="empty">Sector Scope data not available yet. Run scanner to populate.</div></div>`;
+  const maxAbs = Math.max(1, ...secs.map(s => Math.abs(s.score)));
+  let chartHtml = `<div class="panel" style="margin-bottom:12px;"><div class="panel-head"><div class="panel-title">🧭 DAILY SECTOR SCORE <span class="panel-sub">(Avg % × R.Fac)</span></div><span class="cnt">${secs.length} Sectors</span></div><div class="bar-chart">`;
+  for (const s of secs) {
+    const w = Math.max(4, Math.min(100, Math.abs(s.score) / maxAbs * 100));
+    const col = s.score >= 0 ? 'var(--green)' : 'var(--red)';
+    chartHtml += `<div class="bar-row">
+      <div style="font-weight:700;">${s.sector}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${w}%;background:${col};"></div></div>
+      <div class="right ${s.score>=0?'pos':'neg'}">${s.score>0?'+':''}${Number(s.score).toFixed(2)} X</div>
+    </div>`;
+  }
+  chartHtml += `</div></div>`;
+
+  const q = document.getElementById('searchInp').value.trim().toUpperCase();
+  const selSec = document.getElementById('sectorSel').value;
+  const filteredSecs = secs.filter(s => selSec === 'ALL' || s.sector === selSec);
+
+  let cards = `<div class="grid">`;
+  for (const s of filteredSecs) {
+    const rows = (s.stocks || []).filter(r => (!q || r.sym.includes(q)) && (currentDir === 'ALL' || (currentDir === 'BULL' && r.sgn === 'BULL') || (currentDir === 'BEAR' && r.sgn === 'BEAR') || (currentDir === 'BOTH' && bothSet.has(r.sym))));
+    const breadth = `<div class="breadth-wrap">
+      <div style="display:flex;justify-content:space-between;">
+        <span class="pos">${s.up} Up (${s.up_pct}%)</span>
+        <span class="neg">${s.down} Down (${(100 - s.up_pct).toFixed(1)}%)</span>
+      </div>
+      <div class="breadth-bar"><div class="breadth-up" style="width:${s.up_pct}%;"></div></div>
+    </div>`;
+    let body = breadth;
+    if (currentView === 'heatmap') {
+      body += renderHeatmap(rows, r => `R.Fac ${Number(r.rfac).toFixed(2)}`);
+    } else if (!rows.length) {
+      body += `<div class="empty">No matching stocks.</div>`;
+    } else {
+      body += `<div class="tbl-wrap"><table><thead><tr><th>Symbol</th><th class="right">Pre C</th><th class="right">%</th><th class="right">R.Fac</th><th class="center">SGN</th></tr></thead><tbody>` +
+        rows.map(r => `<tr><td><a class="sym-link" href="${tvUrl(r.sym)}" target="_blank">${r.sym}</a></td><td class="right rfac">${r.pre_c}</td><td class="right ${r.pct>=0?'pos':'neg'}">${r.pct>0?'+':''}${Number(r.pct).toFixed(2)}%</td><td class="right rfac">${Number(r.rfac).toFixed(2)}</td><td class="center">${sgnPill(r.sgn)}</td></tr>`).join('') +
+        `</tbody></table></div>`;
+    }
+    cards += buildPanel(s.sector, `Score ${s.score>0?'+':''}${s.score} X`, `${rows.length}/${s.count}`, body);
+  }
+  return chartHtml + cards + `</div>`;
+}
+
+function renderSpikes(bothSet) {
+  const rows = (latestData.momentum_spike || []).filter(r => matchRow(r, bothSet));
+  if (!rows.length) return `<div class="panel"><div class="empty">No 5m momentum spikes (&ge; 2.5x) match current filters.</div></div>`;
+  const hm = buildPanel('⚡ 5m MOMENTUM SPIKE HEATMAP', '(Peak 5m Vol vs 20D)', rows.length, renderHeatmap(rows, r => `5m ${r.vol5m}x`));
+  const tbl = buildPanel('📋 5m MOMENTUM SPIKE TABLE', '(>= 2.5x Avg 5m)', rows.length,
+    `<div class="tbl-wrap"><table><thead><tr><th>Symbol</th><th class="right">LTP</th><th class="right">%</th><th class="right">5m Vol</th><th class="right">R.Fac</th><th class="center">SGN</th></tr></thead><tbody>` +
+    rows.map(r => `<tr>${symCell(r, bothSet, r.sector || '')}<td class="right rfac">${r.ltp}</td><td class="right ${r.pct>=0?'pos':'neg'}">${r.pct>0?'+':''}${Number(r.pct).toFixed(2)}%</td><td class="right rfac">${r.vol5m}x</td><td class="right rfac">${Number(r.rfac).toFixed(2)}</td><td class="center">${sgnPill(r.sgn)}</td></tr>`).join('') +
+    `</tbody></table></div>`
+  );
+  return `<div class="grid">${hm}${tbl}</div>`;
+}
+
+function populateSectorDropdown() {
+  const sel = document.getElementById('sectorSel');
+  const prev = sel.value;
+  const secs = latestData.sector_scope || [];
+  let opts = `<option value="ALL">Sector: All</option>`;
+  for (const s of secs) {
+    opts += `<option value="${s.sector}">${s.sector} (${s.score>0?'+':''}${s.score} X)</option>`;
+  }
+  sel.innerHTML = opts;
+  if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
 }
 
 function render() {
@@ -110,65 +319,38 @@ function render() {
   document.getElementById('modeBadge').textContent = latestData.mode || 'LIVE';
   document.getElementById('updatedAt').textContent = 'Updated: ' + (latestData.updated_at || '--');
 
-  const boostAll = latestData.intraday_boost || [];
-  const beaconAll = latestData.breakout_beacon || [];
-  const boostSyms = new Set(boostAll.map(r => r.sym));
-  const beaconSyms = new Set(beaconAll.map(r => r.sym));
+  const n = latestData.nifty || {};
+  const np = document.getElementById('niftyPill');
+  if (n.ltp) {
+    np.style.display = 'inline-block';
+    const cls = n.pct >= 0 ? 'pos' : 'neg';
+    np.innerHTML = `NIFTY 50 <span class="${cls}">${n.ltp} (${n.pct>=0?'+':''}${n.pct}%)</span>`;
+  } else {
+    np.style.display = 'none';
+  }
+
+  populateSectorDropdown();
+
+  const boostSyms = new Set((latestData.intraday_boost || []).map(r => r.sym));
+  const beaconSyms = new Set((latestData.breakout_beacon || []).map(r => r.sym));
   const bothSet = new Set([...boostSyms].filter(s => beaconSyms.has(s)));
 
-  // Render Intraday Boost
-  const boostRows = boostAll.filter(r => matchFilter(r, bothSet));
-  document.getElementById('boostCnt').textContent = boostRows.length;
-  let bHtml = `<thead><tr><th>Symbol</th><th class="right">R.Fac</th><th class="right">%</th><th class="center">SGN</th></tr></thead><tbody>`;
-  if (!boostRows.length) bHtml += `<tr><td colspan="4" class="empty">No Intraday Boost signals match filter.</td></tr>`;
-  for (const r of boostRows) {
-    const cls = r.pct >= 0 ? 'pos' : 'neg';
-    const arrow = r.pct >= 0 ? '▲' : '▼';
-    const sgnCls = r.sgn === 'BULL' ? 'bull' : 'bear';
-    const icon = r.sgn === 'BULL' ? '🐂 BULL' : '🐻 BEAR';
-    const badge = bothSet.has(r.sym) ? `<span class="both">⭐ BOTH</span>` : '';
-    bHtml += `<tr>
-      <td><div class="sym">${r.sym}${badge}</div><div class="sub">Day ${r.day_rfac}x | Peak5m ${r.peak5m}x</div></td>
-      <td class="right rfac">${Number(r.rfac).toFixed(2)}</td>
-      <td class="right ${cls}">${arrow} ${Math.abs(r.pct).toFixed(2)}%</td>
-      <td class="center"><span class="pill ${sgnCls}">${icon}</span></td>
-    </tr>`;
-  }
-  bHtml += `</tbody>`;
-  document.getElementById('boostTbl').innerHTML = bHtml;
-
-  // Render Breakout Beacon
-  const beaconRows = beaconAll.filter(r => matchFilter(r, bothSet));
-  document.getElementById('beaconCnt').textContent = beaconRows.length;
-  let cHtml = `<thead><tr><th>Symbol</th><th class="right">%</th><th class="right">SGN %</th><th class="right">Time</th><th class="center">SGN</th></tr></thead><tbody>`;
-  if (!beaconRows.length) cHtml += `<tr><td colspan="5" class="empty">No Breakout Beacon signals match filter.</td></tr>`;
-  for (const r of beaconRows) {
-    const cls = r.pct >= 0 ? 'pos' : 'neg';
-    const scls = r.sgn_pct >= 0 ? 'pos' : 'neg';
-    const sgnCls = r.sgn === 'BULL' ? 'bull' : 'bear';
-    const icon = r.sgn === 'BULL' ? '🐂 BULL' : '🐻 BEAR';
-    const badge = bothSet.has(r.sym) ? `<span class="both">⭐ BOTH</span>` : '';
-    cHtml += `<tr>
-      <td><div class="sym">${r.sym}${badge}</div><div class="sub">5m Vol ${r.vol5m}x</div></td>
-      <td class="right ${cls}">${r.pct > 0 ? '+' : ''}${Number(r.pct).toFixed(2)}%</td>
-      <td class="right ${scls}">${r.sgn_pct > 0 ? '+' : ''}${Number(r.sgn_pct).toFixed(2)}%</td>
-      <td class="right rfac">${r.time}</td>
-      <td class="center"><span class="pill ${sgnCls}">${icon}</span></td>
-    </tr>`;
-  }
-  cHtml += `</tbody>`;
-  document.getElementById('beaconTbl').innerHTML = cHtml;
+  let html = '';
+  if (currentTab === 'pulse') html = renderPulse(bothSet);
+  else if (currentTab === 'sectors') html = renderSectors(bothSet);
+  else html = renderSpikes(bothSet);
+  document.getElementById('mainContent').innerHTML = html;
 }
 
 async function poll() {
   try {
-    const res = await fetch('./market_pulse_live.json?t=' + Date.now());
+    const res = await fetch(DATA_URL + '?t=' + Date.now());
     latestData = await res.json();
     render();
   } catch (e) {}
 }
 poll();
-setInterval(poll, 15000);
+setInterval(poll, 5000);
 </script>
 </body>
 </html>
