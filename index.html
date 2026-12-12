@@ -615,7 +615,7 @@ const DATA_URL = location.hostname.includes('github.io') ? './market_pulse_live.
 // Per-card state
 const cardState = {};
 function getCardState(id) {
-  if (!cardState[id]) cardState[id] = { dir: 'Neutral', sector: 'All', search: '', view: 'table', expanded: false, mobFilters: false };
+  if (!cardState[id]) cardState[id] = { dir: 'Neutral', sector: 'All', priceRange: 'All', vol: 'Neutral', search: '', view: 'table', expanded: false, mobFilters: false };
   return cardState[id];
 }
 
@@ -744,13 +744,34 @@ function filterCardRows(id, rows) {
   return rows.filter(r => {
     if (st.dir === 'Bullish' && r.sgn !== 'BULL') return false;
     if (st.dir === 'Bearish' && r.sgn !== 'BEAR') return false;
-    if (st.sector !== 'All' && (r.sector || 'OTHERS') !== st.sector) return false;
+    if (st.sector !== 'All') {
+      const sec = r.sector || 'OTHERS';
+      if (st.sector === 'BANK') {
+        if (sec !== 'PVT BANK' && sec !== 'PSU BANK') return false;
+      } else if (sec !== st.sector) {
+        return false;
+      }
+    }
+    if (st.priceRange && st.priceRange !== 'All') {
+      const px = Number(r.open || r.ltp || 0);
+      if (st.priceRange === '100-1K' && (px < 100 || px > 1000)) return false;
+      if (st.priceRange === '1K-1.5K' && (px < 1000 || px > 1500)) return false;
+      if (st.priceRange === '1.5K-2K' && (px < 1500 || px > 2000)) return false;
+      if (st.priceRange === '2K-3K' && (px < 2000 || px > 3000)) return false;
+      if (st.priceRange === '3K-5K' && (px < 3000 || px > 5000)) return false;
+      if (st.priceRange === '5K+' && px <= 5000) return false;
+    }
+    if (st.vol === 'High' && Math.abs(Number(r.pct || 0)) < 2.0) return false;
+    if (st.vol === 'Low' && Math.abs(Number(r.pct || 0)) >= 2.0) return false;
     if (q && !r.sym.toUpperCase().includes(q)) return false;
     return true;
   });
 }
 
-function showTmTip(ev, sym, pct, extra) {
+let _tmTipPinned = false;
+function showTmTip(ev, sym, pct, extra, pin = false) {
+  if (pin) { ev.stopPropagation(); _tmTipPinned = true; }
+  else if (_tmTipPinned) return;
   let tip = document.getElementById('tfTmTip');
   if (!tip) {
     tip = document.createElement('div');
@@ -765,15 +786,22 @@ function showTmTip(ev, sym, pct, extra) {
     `<div>% CHG.: <b style="color:${pCol}">${pStr}</b></div>` +
     (extra ? `<div style="color:#475569;font-size:11px;margin-top:1px;">${extra}</div>` : '');
   tip.style.display = 'block';
-  const x = Math.min(window.innerWidth - 165, ev.clientX + 14);
-  const y = Math.min(window.innerHeight - 85, ev.clientY + 14);
+  const cx = ev.clientX ?? (ev.touches && ev.touches[0] ? ev.touches[0].clientX : window.innerWidth / 2);
+  const cy = ev.clientY ?? (ev.touches && ev.touches[0] ? ev.touches[0].clientY : window.innerHeight / 2);
+  const x = Math.min(window.innerWidth - 175, cx + 14);
+  const y = Math.min(window.innerHeight - 95, cy + 14);
   tip.style.left = Math.max(8, x) + 'px';
   tip.style.top = Math.max(8, y) + 'px';
 }
-function hideTmTip() {
+function hideTmTip(force = false) {
+  if (_tmTipPinned && !force) return;
+  _tmTipPinned = false;
   const tip = document.getElementById('tfTmTip');
   if (tip) tip.style.display = 'none';
 }
+document.addEventListener('click', (e) => {
+  if (!e.target.closest || !e.target.closest('.tf-tm-tile')) hideTmTip(true);
+});
 function renderTreemapHtml(items, weightFn, metaFn, heightPx = 430) {
   if (!items.length) return `<div class="empty">No matching stocks.</div>`;
   const weighted = [...items].map(r => ({
@@ -788,11 +816,12 @@ function renderTreemapHtml(items, weightFn, metaFn, heightPx = 430) {
     const showLbl = tb.w >= 7 && tb.h >= 7.5;
     const extra = metaFn ? String(metaFn(tb)).replace(/'/g, "\\'") : '';
     const fs = tb.w > 22 && tb.h > 22 ? '.92rem' : (tb.w > 12 && tb.h > 12 ? '.78rem' : '.66rem');
-    return `<a class="tf-tm-tile" href="${tvUrl(tb.sym)}" target="_blank"
+    return `<div class="tf-tm-tile" role="button" tabindex="0"
       style="left:calc(${tb.x.toFixed(3)}% + ${gap}px);top:calc(${tb.y.toFixed(3)}% + ${gap}px);width:calc(${tb.w.toFixed(3)}% - ${gap*2}px);height:calc(${tb.h.toFixed(3)}% - ${gap*2}px);background:${bg};font-size:${fs};"
-      onmousemove="showTmTip(event,'${tb.sym}',${pct},'${extra}')" onmouseleave="hideTmTip()">
+      onclick="showTmTip(event,'${tb.sym}',${pct},'${extra}',true)"
+      onmousemove="showTmTip(event,'${tb.sym}',${pct},'${extra}',false)" onmouseleave="hideTmTip(false)">
       ${showLbl ? `<span class="tf-tm-tile-lbl">${tb.sym}</span>` : ''}
-    </a>`;
+    </div>`;
   }).join('') + `</div></div>`;
 }
 function renderCardHeatmap(rows, metaFn) {
@@ -828,9 +857,25 @@ function renderScannerCard({ id, title, thumb, tip, rows, showSideFilters, thead
   const st = getCardState(id);
   const filtered = filterCardRows(id, rows);
   const secs = latestData.sector_scope || [];
-  const secOpts = `<option value="All">All</option>` + secs.map(s =>
+  const secOpts = `<option value="All">All</option><option value="BANK" ${st.sector==='BANK'?'selected':''}>BANK</option>` + secs.map(s =>
     `<option value="${s.sector}" ${st.sector===s.sector?'selected':''}>${s.sector} (${s.score} X)</option>`
   ).join('');
+
+  const extraBoostFilters = (id === 'boost') ? `
+      <select class="tf-icon-select" onchange="cardState['${id}'].priceRange=this.value;render();" title="Open price range">
+        <option value="All" ${st.priceRange==='All'?'selected':''}>₹ Price: All</option>
+        <option value="100-1K" ${st.priceRange==='100-1K'?'selected':''}>100 - 1K</option>
+        <option value="1K-1.5K" ${st.priceRange==='1K-1.5K'?'selected':''}>1K - 1.5K</option>
+        <option value="1.5K-2K" ${st.priceRange==='1.5K-2K'?'selected':''}>1.5K - 2K</option>
+        <option value="2K-3K" ${st.priceRange==='2K-3K'?'selected':''}>2K - 3K</option>
+        <option value="3K-5K" ${st.priceRange==='3K-5K'?'selected':''}>3K - 5K</option>
+        <option value="5K+" ${st.priceRange==='5K+'?'selected':''}>5K - Beyond</option>
+      </select>
+      <select class="tf-icon-select" onchange="cardState['${id}'].vol=this.value;render();" title="Volatility">
+        <option value="Neutral" ${st.vol==='Neutral'?'selected':''}>⚡ Vol: Neutral</option>
+        <option value="High" ${st.vol==='High'?'selected':''}>🔥 High Vol</option>
+        <option value="Low" ${st.vol==='Low'?'selected':''}>🌊 Low Vol</option>
+      </select>` : '';
 
   const sideFiltersHtml = showSideFilters ? `
     <div class="mp-filters-row">
@@ -839,6 +884,7 @@ function renderScannerCard({ id, title, thumb, tip, rows, showSideFilters, thead
         <option value="Bullish" ${st.dir==='Bullish'?'selected':''}>🟢 Bullish</option>
         <option value="Bearish" ${st.dir==='Bearish'?'selected':''}>🔴 Bearish</option>
       </select>
+      ${extraBoostFilters}
       <select class="tf-icon-select" onchange="cardState['${id}'].sector=this.value;render();">${secOpts}</select>
     </div>` : '';
 
