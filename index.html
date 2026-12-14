@@ -581,6 +581,7 @@
       </div>
     </div>
     <div class="tf-top-right">
+      <div class="tf-status-pill" id="regimePill" style="display:none;">--</div>
       <div class="tf-status-pill" id="niftyPill" style="display:none;">NIFTY 50 --</div>
       <div class="tf-status-pill" id="updatedPill"><span class="tf-dot-live"></span><span id="updatedAt">Loading...</span></div>
       <button class="tf-icon-btn" onclick="toggleTheme()" title="Toggle theme">
@@ -1339,6 +1340,16 @@ function render() {
     np.innerHTML = `NIFTY 50 <span style="color:${n.pct>=0?'var(--up)':'var(--down)'};margin-left:4px;">${n.ltp} (${n.pct>=0?'+':''}${n.pct}%)</span>`;
   } else {
     np.style.display = 'none';
+  }
+  const rg = latestData.regime || {};
+  const rp = document.getElementById('regimePill');
+  if (rg.label) {
+    rp.style.display = 'inline-flex';
+    const col = rg.label.includes('BULL') ? 'var(--up)' : (rg.label.includes('BEAR') ? 'var(--down)' : '#f59e0b');
+    rp.title = `Adv: ${rg.adv || 0} / Dec: ${rg.dec || 0} | Beacon Bull: ${rg.beacon_bull_pct || 0}%`;
+    rp.innerHTML = `<span style="color:${col};font-weight:700;">${rg.label}</span> <span style="opacity:.8;margin-left:4px;">${rg.breadth_pct || 0}%</span>`;
+  } else {
+    rp.style.display = 'none';
   }
   renderNav();
   if (currentPage === 'marketPulse') main.innerHTML = renderMarketPulse();
