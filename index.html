@@ -559,6 +559,17 @@
     .mp-tv-btn { display: none !important; }
     #updatedPill { display: none !important; }
   }
+  .regime-panel { margin-bottom: 1rem; padding: .9rem 1.15rem; display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; flex-wrap: wrap; }
+  .regime-dial-wrap { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .regime-svg { width: 176px; height: 98px; overflow: visible; flex-shrink: 0; }
+  .regime-info { display: flex; flex-direction: column; gap: .25rem; }
+  .regime-kicker { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .regime-badge { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; letter-spacing: .02em; }
+  .regime-sub { font-size: .78rem; color: var(--muted); }
+  .regime-stats { display: flex; gap: .65rem; flex-wrap: wrap; }
+  .regime-stat { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 10px; padding: .45rem .75rem; min-width: 92px; }
+  .regime-stat-lbl { font-size: .68rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .regime-stat-val { font-size: .95rem; font-weight: 700; margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -987,6 +998,49 @@ function getBeaconBoostConfluence() {
   return common;
 }
 
+function renderRegimeMeterHtml() {
+  const rg = latestData.regime || {};
+  const label = rg.label || 'CHOPPY';
+  const breadth = Number(rg.breadth_pct ?? 50);
+  const adv = Number(rg.adv ?? 0);
+  const dec = Number(rg.dec ?? 0);
+  const bullPct = Number(rg.beacon_bull_pct ?? 50);
+  const angle = Math.max(-85, Math.min(85, (breadth - 50) * 1.8));
+  const isBull = label.includes('BULL');
+  const isBear = label.includes('BEAR');
+  const col = isBull ? 'var(--up)' : (isBear ? 'var(--down)' : '#f59e0b');
+  const tip = isBull
+    ? 'Clean directional breadth — favor trend-following breakouts.'
+    : (isBear ? 'Broad selling pressure — favor bearish setups.' : 'Two-way whipsaw risk — stick to max 2 trades & strict SL.');
+  return `<section class="mp-panel regime-panel">
+    <div class="regime-dial-wrap">
+      <svg class="regime-svg" viewBox="0 0 220 120" aria-label="Market Regime Meter">
+        <path d="M 22 104 A 88 88 0 0 1 68 27" fill="none" stroke="#ef4444" stroke-width="14" stroke-linecap="round" opacity="0.88"/>
+        <path d="M 74 24 A 88 88 0 0 1 146 24" fill="none" stroke="#f59e0b" stroke-width="14" stroke-linecap="round" opacity="0.9"/>
+        <path d="M 152 27 A 88 88 0 0 1 198 104" fill="none" stroke="#22c55e" stroke-width="14" stroke-linecap="round" opacity="0.88"/>
+        <text x="14" y="116" fill="#ef4444" font-size="9.5" font-weight="700">BEAR</text>
+        <text x="92" y="12" fill="#f59e0b" font-size="9.5" font-weight="700">CHOPPY</text>
+        <text x="180" y="116" fill="#22c55e" font-size="9.5" font-weight="700">BULL</text>
+        <g transform="rotate(${angle.toFixed(1)} 110 104)">
+          <line x1="110" y1="104" x2="110" y2="31" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round"/>
+          <polygon points="110,21 104,35 116,35" fill="${col}"/>
+        </g>
+        <circle cx="110" cy="104" r="7" fill="#0f172a" stroke="${col}" stroke-width="3"/>
+      </svg>
+      <div class="regime-info">
+        <div class="regime-kicker">MARKET REGIME METER</div>
+        <div class="regime-badge" style="color:${col};">${label}</div>
+        <div class="regime-sub">${tip}</div>
+      </div>
+    </div>
+    <div class="regime-stats">
+      <div class="regime-stat"><div class="regime-stat-lbl">F&amp;O Breadth</div><div class="regime-stat-val" style="color:${col};">${breadth.toFixed(1)}%</div></div>
+      <div class="regime-stat"><div class="regime-stat-lbl">Adv / Dec</div><div class="regime-stat-val"><span style="color:var(--up);">${adv}</span> / <span style="color:var(--down);">${dec}</span></div></div>
+      <div class="regime-stat"><div class="regime-stat-lbl">Beacon Bull</div><div class="regime-stat-val">${bullPct.toFixed(0)}%</div></div>
+    </div>
+  </section>`;
+}
+
 function renderMarketPulse() {
   const confluenceRows = getBeaconBoostConfluence();
   const cards = [
@@ -1072,7 +1126,7 @@ function renderMarketPulse() {
       mobCardFn: r => mobCardBase(r, `<div class="mp-mc-metric-single"><div class="mp-mc-lbl">T.O.</div><div class="mp-mc-val-lg">₹${Number(r.to_cr).toFixed(0)}Cr</div></div>`),
     }),
   ];
-  return `<div class="mp-grid-prod-2">${cards.join('')}</div>`;
+  return `${renderRegimeMeterHtml()}<div class="mp-grid-prod-2">${cards.join('')}</div>`;
 }
 
 // Squarified treemap layout helper
