@@ -1,783 +1,1542 @@
 {
-  "updated_at": "2026-12-22 09:15:08 IST",
+  "updated_at": "2026-12-22 09:20:14 IST",
   "mode": "LIVE",
   "nifty": {},
   "intraday_boost": [
     {
       "sym": "ADANIENSOL",
-      "ltp": 1253.0,
+      "ltp": 1276.5,
       "open": 1217.0,
-      "rfac": 0.83,
-      "day_rfac": 0.77,
-      "peak5m": 0.0,
-      "pct": -1.32,
+      "rfac": 2.25,
+      "day_rfac": 2.88,
+      "peak5m": 30.7,
+      "pct": 0.54,
       "sector": "ENERGY",
-      "sgn": "BEAR"
+      "sgn": "BULL"
     },
     {
       "sym": "LUPIN",
-      "ltp": 2186.6,
+      "ltp": 2146.6,
       "open": 2212.0,
-      "rfac": 0.47,
-      "day_rfac": 0.38,
-      "peak5m": 0.0,
-      "pct": 0.83,
+      "rfac": 2.13,
+      "day_rfac": 2.54,
+      "peak5m": 31.0,
+      "pct": -1.02,
       "sector": "PHARMA",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "LAURUSLABS",
-      "ltp": 2726.6,
-      "open": 2740.0,
-      "rfac": 0.32,
-      "day_rfac": 0.25,
-      "peak5m": 0.0,
-      "pct": 1.34,
-      "sector": "PHARMA",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "GAIL",
-      "ltp": 180.55,
-      "open": 181.0,
-      "rfac": 0.25,
-      "day_rfac": 0.05,
-      "peak5m": 0.0,
-      "pct": -3.19,
-      "sector": "ENERGY",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "WAAREEENER",
-      "ltp": 1995.5,
-      "open": 2001.0,
-      "rfac": 0.24,
-      "day_rfac": 0.18,
-      "peak5m": 0.0,
-      "pct": -0.22,
-      "sector": "ENERGY",
       "sgn": "BEAR"
     },
     {
       "sym": "CUB",
-      "ltp": 197.26,
+      "ltp": 198.4,
       "open": 194.51,
-      "rfac": 0.23,
-      "day_rfac": 0.09,
-      "peak5m": 0.0,
-      "pct": 2.21,
+      "rfac": 2.03,
+      "day_rfac": 2.09,
+      "peak5m": 28.7,
+      "pct": 2.8,
       "sector": "OTHERS",
       "sgn": "BULL"
     },
     {
-      "sym": "ADANIPORTS",
-      "ltp": 1825.9,
-      "open": 1847.0,
-      "rfac": 0.18,
-      "day_rfac": 0.13,
-      "peak5m": 0.0,
-      "pct": 0.53,
-      "sector": "OTHERS",
+      "sym": "WAAREEENER",
+      "ltp": 2003.3,
+      "open": 2001.0,
+      "rfac": 1.92,
+      "day_rfac": 2.19,
+      "peak5m": 28.8,
+      "pct": 0.16,
+      "sector": "ENERGY",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "LAURUSLABS",
+      "ltp": 2798.0,
+      "open": 2740.0,
+      "rfac": 1.86,
+      "day_rfac": 1.63,
+      "peak5m": 20.0,
+      "pct": 3.99,
+      "sector": "PHARMA",
       "sgn": "BULL"
     },
     {
       "sym": "ADANIENT",
-      "ltp": 2280.0,
+      "ltp": 2272.9,
       "open": 2278.0,
-      "rfac": 0.17,
-      "day_rfac": 0.13,
-      "peak5m": 0.0,
-      "pct": 0.63,
+      "rfac": 1.37,
+      "day_rfac": 1.21,
+      "peak5m": 15.7,
+      "pct": 0.31,
       "sector": "METAL",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "PREMIERENE",
+      "ltp": 696.05,
+      "open": 697.15,
+      "rfac": 1.03,
+      "day_rfac": 0.77,
+      "peak5m": 9.9,
+      "pct": 0.41,
+      "sector": "ENERGY",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "VMM",
+      "ltp": 83.24,
+      "open": 84.65,
+      "rfac": 0.93,
+      "day_rfac": 0.53,
+      "peak5m": 6.9,
+      "pct": -2.38,
+      "sector": "FMCG",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "TATAELXSI",
+      "ltp": 3803.7,
+      "open": 3819.0,
+      "rfac": 0.93,
+      "day_rfac": 0.68,
+      "peak5m": 9.6,
+      "pct": 0.1,
+      "sector": "IT",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "PGEL",
+      "ltp": 550.05,
+      "open": 539.15,
+      "rfac": 0.9,
+      "day_rfac": 0.55,
+      "peak5m": 7.9,
+      "pct": 1.59,
+      "sector": "OTHERS",
       "sgn": "BULL"
     },
     {
-      "sym": "AUBANK",
-      "ltp": 940.8,
-      "open": 942.0,
-      "rfac": 0.15,
-      "day_rfac": 0.06,
-      "peak5m": 0.0,
-      "pct": -1.37,
+      "sym": "LTM",
+      "ltp": 4196.0,
+      "open": 4207.3,
+      "rfac": 0.81,
+      "day_rfac": 0.55,
+      "peak5m": 7.5,
+      "pct": 0.21,
       "sector": "OTHERS",
       "sgn": "BEAR"
     },
     {
+      "sym": "MAHABANK",
+      "ltp": 86.93,
+      "open": 87.75,
+      "rfac": 0.81,
+      "day_rfac": 0.49,
+      "peak5m": 6.5,
+      "pct": -1.04,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "YESBANK",
+      "ltp": 18.4,
+      "open": 18.42,
+      "rfac": 0.81,
+      "day_rfac": 0.53,
+      "peak5m": 7.0,
+      "pct": -0.38,
+      "sector": "PVT BANK",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "JIOFIN",
+      "ltp": 203.75,
+      "open": 204.61,
+      "rfac": 0.8,
+      "day_rfac": 0.53,
+      "peak5m": 6.3,
+      "pct": -0.37,
+      "sector": "FIN SERVICE",
+      "sgn": "BEAR"
+    },
+    {
       "sym": "HCLTECH",
-      "ltp": 1469.6,
+      "ltp": 1449.1,
       "open": 1464.9,
-      "rfac": 0.15,
-      "day_rfac": 0.07,
-      "peak5m": 0.0,
-      "pct": 1.23,
+      "rfac": 0.78,
+      "day_rfac": 0.52,
+      "peak5m": 6.5,
+      "pct": -0.18,
+      "sector": "IT",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "PFC",
+      "ltp": 304.3,
+      "open": 308.0,
+      "rfac": 0.78,
+      "day_rfac": 0.45,
+      "peak5m": 5.5,
+      "pct": -1.33,
+      "sector": "FIN SERVICE",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "RVNL",
+      "ltp": 179.65,
+      "open": 181.92,
+      "rfac": 0.77,
+      "day_rfac": 0.45,
+      "peak5m": 5.8,
+      "pct": -1.24,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "AUBANK",
+      "ltp": 941.5,
+      "open": 942.0,
+      "rfac": 0.75,
+      "day_rfac": 0.42,
+      "peak5m": 5.2,
+      "pct": -1.3,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "ETERNAL",
+      "ltp": 397.85,
+      "open": 400.0,
+      "rfac": 0.73,
+      "day_rfac": 0.43,
+      "peak5m": 4.8,
+      "pct": -0.88,
+      "sector": "FMCG",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "INDIANB",
+      "ltp": 881.65,
+      "open": 873.95,
+      "rfac": 0.72,
+      "day_rfac": 0.43,
+      "peak5m": 5.8,
+      "pct": 0.88,
+      "sector": "PSU BANK",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "FORCEMOT",
+      "ltp": 26220.0,
+      "open": 26050.0,
+      "rfac": 0.72,
+      "day_rfac": 0.42,
+      "peak5m": 5.7,
+      "pct": 0.96,
+      "sector": "OTHERS",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "SUZLON",
+      "ltp": 31.74,
+      "open": 31.98,
+      "rfac": 0.71,
+      "day_rfac": 0.42,
+      "peak5m": 5.0,
+      "pct": -0.75,
+      "sector": "ENERGY",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "ACUTAAS",
+      "ltp": 4292.6,
+      "open": 4357.8,
+      "rfac": 0.7,
+      "day_rfac": 0.37,
+      "peak5m": 5.1,
+      "pct": -1.46,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "AMBUJACEM",
+      "ltp": 323.55,
+      "open": 326.0,
+      "rfac": 0.7,
+      "day_rfac": 0.44,
+      "peak5m": 5.9,
+      "pct": -0.22,
+      "sector": "CEMENT",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "COCHINSHIP",
+      "ltp": 1078.1,
+      "open": 1085.0,
+      "rfac": 0.68,
+      "day_rfac": 0.37,
+      "peak5m": 5.1,
+      "pct": -1.05,
+      "sector": "CAP GOODS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "LODHA",
+      "ltp": 1256.8,
+      "open": 1247.6,
+      "rfac": 0.68,
+      "day_rfac": 0.4,
+      "peak5m": 5.6,
+      "pct": 0.54,
+      "sector": "REALTY",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "GAIL",
+      "ltp": 181.04,
+      "open": 181.0,
+      "rfac": 0.67,
+      "day_rfac": 0.26,
+      "peak5m": 3.1,
+      "pct": -2.93,
+      "sector": "ENERGY",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "IRFC",
+      "ltp": 75.55,
+      "open": 76.1,
+      "rfac": 0.65,
+      "day_rfac": 0.35,
+      "peak5m": 4.5,
+      "pct": -1.09,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "CROMPTON",
+      "ltp": 224.38,
+      "open": 224.71,
+      "rfac": 0.62,
+      "day_rfac": 0.33,
+      "peak5m": 4.0,
+      "pct": -0.94,
+      "sector": "CAP GOODS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "SBILIFE",
+      "ltp": 1781.5,
+      "open": 1792.0,
+      "rfac": 0.62,
+      "day_rfac": 0.34,
+      "peak5m": 4.8,
+      "pct": -0.54,
+      "sector": "FIN SERVICE",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "KALYANKJIL",
+      "ltp": 691.45,
+      "open": 692.0,
+      "rfac": 0.61,
+      "day_rfac": 0.32,
+      "peak5m": 3.8,
+      "pct": 1.04,
+      "sector": "OTHERS",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "DATAPATTNS",
+      "ltp": 5209.6,
+      "open": 5191.0,
+      "rfac": 0.61,
+      "day_rfac": 0.35,
+      "peak5m": 4.9,
+      "pct": 0.36,
+      "sector": "OTHERS",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "INOXWIND",
+      "ltp": 47.93,
+      "open": 48.3,
+      "rfac": 0.6,
+      "day_rfac": 0.32,
+      "peak5m": 4.4,
+      "pct": -0.87,
+      "sector": "ENERGY",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "BOSCHLTD",
+      "ltp": 56310.0,
+      "open": 56600.0,
+      "rfac": 0.57,
+      "day_rfac": 0.31,
+      "peak5m": 3.9,
+      "pct": -0.51,
+      "sector": "AUTO",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "PAGEIND",
+      "ltp": 30020.0,
+      "open": 30145.0,
+      "rfac": 0.57,
+      "day_rfac": 0.3,
+      "peak5m": 4.1,
+      "pct": -0.74,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "SOLARINDS",
+      "ltp": 19815.0,
+      "open": 19910.0,
+      "rfac": 0.57,
+      "day_rfac": 0.31,
+      "peak5m": 4.3,
+      "pct": -0.48,
+      "sector": "CAP GOODS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "SHREECEM",
+      "ltp": 22220.0,
+      "open": 22500.0,
+      "rfac": 0.57,
+      "day_rfac": 0.29,
+      "peak5m": 4.0,
+      "pct": -1.0,
+      "sector": "CEMENT",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "RECLTD",
+      "ltp": 277.6,
+      "open": 279.35,
+      "rfac": 0.56,
+      "day_rfac": 0.29,
+      "peak5m": 4.1,
+      "pct": -0.63,
+      "sector": "FIN SERVICE",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "BHARTIARTL",
+      "ltp": 2007.8,
+      "open": 2022.9,
+      "rfac": 0.55,
+      "day_rfac": 0.29,
+      "peak5m": 3.1,
+      "pct": -0.45,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "APARINDS",
+      "ltp": 15530.0,
+      "open": 15713.0,
+      "rfac": 0.54,
+      "day_rfac": 0.27,
+      "peak5m": 3.5,
+      "pct": -0.67,
+      "sector": "ENERGY",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "OFSS",
+      "ltp": 9482.0,
+      "open": 9525.0,
+      "rfac": 0.54,
+      "day_rfac": 0.28,
+      "peak5m": 3.5,
+      "pct": -0.45,
+      "sector": "IT",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "MAZDOCK",
+      "ltp": 1883.2,
+      "open": 1904.0,
+      "rfac": 0.52,
+      "day_rfac": 0.29,
+      "peak5m": 3.5,
+      "pct": -1.09,
+      "sector": "CAP GOODS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "SYRMA",
+      "ltp": 1659.2,
+      "open": 1670.1,
+      "rfac": 0.52,
+      "day_rfac": 0.28,
+      "peak5m": 3.4,
+      "pct": -0.23,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "CHOLAFIN",
+      "ltp": 1733.2,
+      "open": 1743.0,
+      "rfac": 0.51,
+      "day_rfac": 0.25,
+      "peak5m": 3.5,
+      "pct": -0.56,
+      "sector": "FIN SERVICE",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "ADANIPORTS",
+      "ltp": 1811.3,
+      "open": 1847.0,
+      "rfac": 0.51,
+      "day_rfac": 0.43,
+      "peak5m": 4.3,
+      "pct": -0.27,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "BANDHANBNK",
+      "ltp": 151.17,
+      "open": 151.95,
+      "rfac": 0.51,
+      "day_rfac": 0.23,
+      "peak5m": 3.1,
+      "pct": -1.1,
+      "sector": "PVT BANK",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "BIOCON",
+      "ltp": 433.5,
+      "open": 432.8,
+      "rfac": 0.5,
+      "day_rfac": 0.27,
+      "peak5m": 3.5,
+      "pct": -0.3,
+      "sector": "PHARMA",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "AUROPHARMA",
+      "ltp": 1956.2,
+      "open": 1945.0,
+      "rfac": 0.49,
+      "day_rfac": 0.22,
+      "peak5m": 3.0,
+      "pct": 0.88,
+      "sector": "PHARMA",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "HDFCBANK",
+      "ltp": 865.0,
+      "open": 868.15,
+      "rfac": 0.49,
+      "day_rfac": 0.24,
+      "peak5m": 2.5,
+      "pct": -0.4,
+      "sector": "PVT BANK",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "M&M",
+      "ltp": 3498.2,
+      "open": 3461.5,
+      "rfac": 0.49,
+      "day_rfac": 0.24,
+      "peak5m": 3.2,
+      "pct": 0.39,
+      "sector": "AUTO",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "PERSISTENT",
+      "ltp": 6314.5,
+      "open": 6361.0,
+      "rfac": 0.49,
+      "day_rfac": 0.26,
+      "peak5m": 3.1,
+      "pct": -0.24,
+      "sector": "IT",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "IDEA",
+      "ltp": 10.92,
+      "open": 10.99,
+      "rfac": 0.48,
+      "day_rfac": 0.25,
+      "peak5m": 3.2,
+      "pct": -0.46,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "TCS",
+      "ltp": 2508.2,
+      "open": 2516.0,
+      "rfac": 0.48,
+      "day_rfac": 0.25,
+      "peak5m": 3.0,
+      "pct": -0.22,
+      "sector": "IT",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "ADANIGREEN",
+      "ltp": 1090.9,
+      "open": 1094.7,
+      "rfac": 0.47,
+      "day_rfac": 0.23,
+      "peak5m": 2.9,
+      "pct": -0.35,
+      "sector": "ENERGY",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "COFORGE",
+      "ltp": 2295.0,
+      "open": 2295.0,
+      "rfac": 0.47,
+      "day_rfac": 0.22,
+      "peak5m": 2.8,
+      "pct": -0.61,
+      "sector": "IT",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "VEDL",
+      "ltp": 224.8,
+      "open": 224.39,
+      "rfac": 0.47,
+      "day_rfac": 0.26,
+      "peak5m": 2.9,
+      "pct": -0.2,
+      "sector": "METAL",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "CANBK",
+      "ltp": 123.42,
+      "open": 124.0,
+      "rfac": 0.46,
+      "day_rfac": 0.21,
+      "peak5m": 2.7,
+      "pct": -0.6,
+      "sector": "PSU BANK",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "GODFRYPHLP",
+      "ltp": 1599.0,
+      "open": 1620.0,
+      "rfac": 0.46,
+      "day_rfac": 0.19,
+      "peak5m": 2.6,
+      "pct": -1.9,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "MPHASIS",
+      "ltp": 2394.3,
+      "open": 2410.0,
+      "rfac": 0.46,
+      "day_rfac": 0.2,
+      "peak5m": 2.6,
+      "pct": -0.98,
+      "sector": "IT",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "INDIGO",
+      "ltp": 5529.0,
+      "open": 5546.0,
+      "rfac": 0.45,
+      "day_rfac": 0.22,
+      "peak5m": 2.9,
+      "pct": -0.29,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "GLENMARK",
+      "ltp": 3299.4,
+      "open": 3289.0,
+      "rfac": 0.45,
+      "day_rfac": 0.22,
+      "peak5m": 3.1,
+      "pct": 0.29,
+      "sector": "PHARMA",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "UNIONBANK",
+      "ltp": 194.08,
+      "open": 195.98,
+      "rfac": 0.44,
+      "day_rfac": 0.2,
+      "peak5m": 2.5,
+      "pct": -0.53,
+      "sector": "PSU BANK",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "BDL",
+      "ltp": 1128.2,
+      "open": 1140.0,
+      "rfac": 0.44,
+      "day_rfac": 0.21,
+      "peak5m": 2.7,
+      "pct": -1.0,
+      "sector": "CAP GOODS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "HDFCAMC",
+      "ltp": 2710.0,
+      "open": 2730.0,
+      "rfac": 0.43,
+      "day_rfac": 0.19,
+      "peak5m": 2.4,
+      "pct": -0.71,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "POWERINDIA",
+      "ltp": 31585.0,
+      "open": 31800.0,
+      "rfac": 0.43,
+      "day_rfac": 0.21,
+      "peak5m": 2.8,
+      "pct": -0.86,
+      "sector": "ENERGY",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "SBIN",
+      "ltp": 1080.3,
+      "open": 1081.0,
+      "rfac": 0.43,
+      "day_rfac": 0.2,
+      "peak5m": 2.5,
+      "pct": -0.25,
+      "sector": "PSU BANK",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "BANKINDIA",
+      "ltp": 161.09,
+      "open": 161.0,
+      "rfac": 0.43,
+      "day_rfac": 0.23,
+      "peak5m": 2.7,
+      "pct": 0.18,
+      "sector": "PSU BANK",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "WIPRO",
+      "ltp": 189.45,
+      "open": 190.1,
+      "rfac": 0.43,
+      "day_rfac": 0.24,
+      "peak5m": 2.8,
+      "pct": -0.08,
+      "sector": "IT",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "SWIGGY",
+      "ltp": 209.81,
+      "open": 212.0,
+      "rfac": 0.43,
+      "day_rfac": 0.15,
+      "peak5m": 1.9,
+      "pct": -1.49,
+      "sector": "FMCG",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "BSE",
+      "ltp": 4296.5,
+      "open": 4288.0,
+      "rfac": 0.42,
+      "day_rfac": 0.23,
+      "peak5m": 3.1,
+      "pct": 0.2,
+      "sector": "FIN SERVICE",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "KARURVYSYA",
+      "ltp": 314.45,
+      "open": 315.0,
+      "rfac": 0.42,
+      "day_rfac": 0.2,
+      "peak5m": 2.6,
+      "pct": -0.17,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "TECHM",
+      "ltp": 947.9,
+      "open": 947.75,
+      "rfac": 0.42,
+      "day_rfac": 0.22,
+      "peak5m": 2.9,
+      "pct": -0.48,
       "sector": "IT",
       "sgn": "BULL"
     },
     {
-      "sym": "ETERNAL",
-      "ltp": 398.25,
-      "open": 400.0,
-      "rfac": 0.15,
-      "day_rfac": 0.1,
-      "peak5m": 0.0,
-      "pct": -0.78,
+      "sym": "BEL",
+      "ltp": 425.25,
+      "open": 426.65,
+      "rfac": 0.42,
+      "day_rfac": 0.21,
+      "peak5m": 2.5,
+      "pct": -0.21,
+      "sector": "CAP GOODS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "PATANJALI",
+      "ltp": 305.75,
+      "open": 306.0,
+      "rfac": 0.41,
+      "day_rfac": 0.2,
+      "peak5m": 2.6,
+      "pct": -0.08,
       "sector": "FMCG",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "JUBLFOOD",
+      "ltp": 423.4,
+      "open": 428.0,
+      "rfac": 0.41,
+      "day_rfac": 0.13,
+      "peak5m": 1.8,
+      "pct": -1.53,
+      "sector": "FMCG",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "COROMANDEL",
+      "ltp": 2043.5,
+      "open": 2050.6,
+      "rfac": 0.4,
+      "day_rfac": 0.15,
+      "peak5m": 2.1,
+      "pct": -1.04,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "KOTAKBANK",
+      "ltp": 517.3,
+      "open": 521.0,
+      "rfac": 0.4,
+      "day_rfac": 0.15,
+      "peak5m": 2.0,
+      "pct": -0.9,
+      "sector": "PVT BANK",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "NMDC",
+      "ltp": 65.4,
+      "open": 65.79,
+      "rfac": 0.4,
+      "day_rfac": 0.17,
+      "peak5m": 2.1,
+      "pct": -0.61,
+      "sector": "METAL",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "BPCL",
+      "ltp": 293.35,
+      "open": 295.2,
+      "rfac": 0.4,
+      "day_rfac": 0.14,
+      "peak5m": 1.9,
+      "pct": -1.23,
+      "sector": "ENERGY",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "TMPV",
+      "ltp": 249.45,
+      "open": 251.15,
+      "rfac": 0.4,
+      "day_rfac": 0.18,
+      "peak5m": 2.2,
+      "pct": -0.68,
+      "sector": "AUTO",
       "sgn": "BEAR"
     }
   ],
   "breakout_beacon": [],
   "top_level": [
     {
-      "sym": "ACUTAAS",
-      "ltp": 4357.8,
-      "pct": 0.04,
-      "diff": 0.0,
-      "rfac": 0.03,
+      "sym": "TITAN",
+      "ltp": 4764.0,
+      "pct": 0.46,
+      "diff": 0.03,
+      "rfac": 0.36,
       "sector": "OTHERS",
       "sgn": "BULL"
     },
     {
-      "sym": "ALKEM",
-      "ltp": 5290.0,
-      "pct": 0.37,
-      "diff": 0.0,
-      "rfac": 0.02,
-      "sector": "PHARMA",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "AMBER",
-      "ltp": 6435.5,
-      "pct": 0.16,
-      "diff": 0.0,
-      "rfac": 0.02,
-      "sector": "OTHERS",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "APLAPOLLO",
-      "ltp": 1640.0,
-      "pct": 0.03,
-      "diff": 0.0,
-      "rfac": 0.01,
-      "sector": "METAL",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "ASIANPAINT",
-      "ltp": 2545.8,
-      "pct": -0.16,
-      "diff": 0.0,
-      "rfac": 0.02,
-      "sector": "OTHERS",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "ATHERENERG",
-      "ltp": 2197.6,
-      "pct": -0.34,
-      "diff": 0.0,
-      "rfac": 0.05,
-      "sector": "OTHERS",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "AUROPHARMA",
-      "ltp": 1948.0,
-      "pct": 0.45,
-      "diff": 0.0,
-      "rfac": 0.04,
-      "sector": "PHARMA",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "BANDHANBNK",
-      "ltp": 152.19,
-      "pct": -0.43,
-      "diff": 0.0,
-      "rfac": 0.05,
-      "sector": "PVT BANK",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "BDL",
-      "ltp": 1140.3,
-      "pct": 0.06,
-      "diff": 0.0,
-      "rfac": 0.03,
-      "sector": "CAP GOODS",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "BLUESTARCO",
-      "ltp": 1689.6,
-      "pct": 0.0,
-      "diff": 0.0,
-      "rfac": 0.0,
-      "sector": "CAP GOODS",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "BRITANNIA",
-      "ltp": 4849.0,
-      "pct": 0.25,
-      "diff": 0.0,
-      "rfac": 0.02,
-      "sector": "FMCG",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "CAMS",
-      "ltp": 743.0,
-      "pct": -0.1,
-      "diff": 0.0,
-      "rfac": 0.01,
-      "sector": "OTHERS",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "CGPOWER",
-      "ltp": 803.0,
-      "pct": -0.04,
-      "diff": 0.0,
-      "rfac": 0.01,
+      "sym": "ADANIPOWER",
+      "ltp": 186.72,
+      "pct": -0.06,
+      "diff": 0.06,
+      "rfac": 0.18,
       "sector": "ENERGY",
       "sgn": "BEAR"
     },
     {
-      "sym": "CHOLAFIN",
-      "ltp": 1743.0,
-      "pct": 0.0,
-      "diff": 0.0,
-      "rfac": 0.01,
+      "sym": "BSE",
+      "ltp": 4296.5,
+      "pct": 0.2,
+      "diff": 0.06,
+      "rfac": 0.42,
       "sector": "FIN SERVICE",
       "sgn": "BULL"
     },
     {
-      "sym": "COFORGE",
-      "ltp": 2324.9,
-      "pct": 0.69,
-      "diff": 0.0,
-      "rfac": 0.06,
-      "sector": "IT",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "COLPAL",
-      "ltp": 1685.0,
-      "pct": 0.0,
-      "diff": 0.0,
-      "rfac": 0.0,
-      "sector": "FMCG",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "COROMANDEL",
-      "ltp": 2050.6,
-      "pct": -0.7,
-      "diff": 0.0,
-      "rfac": 0.05,
-      "sector": "OTHERS",
+      "sym": "BAJFINANCE",
+      "ltp": 1084.0,
+      "pct": -0.09,
+      "diff": 0.09,
+      "rfac": 0.31,
+      "sector": "FIN SERVICE",
       "sgn": "BEAR"
     },
     {
-      "sym": "CUB",
-      "ltp": 197.26,
-      "pct": 2.21,
-      "diff": 0.0,
-      "rfac": 0.23,
-      "sector": "OTHERS",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "CUMMINSIND",
-      "ltp": 4331.2,
-      "pct": 0.0,
-      "diff": 0.0,
-      "rfac": 0.0,
+      "sym": "VOLTAS",
+      "ltp": 1185.2,
+      "pct": 0.76,
+      "diff": 0.11,
+      "rfac": 0.32,
       "sector": "CAP GOODS",
       "sgn": "BULL"
     },
     {
-      "sym": "DIVISLAB",
-      "ltp": 12604.0,
-      "pct": 0.03,
-      "diff": 0.0,
-      "rfac": 0.01,
-      "sector": "PHARMA",
+      "sym": "ADANIENSOL",
+      "ltp": 1276.5,
+      "pct": 0.54,
+      "diff": 0.13,
+      "rfac": 2.25,
+      "sector": "ENERGY",
       "sgn": "BULL"
     },
     {
-      "sym": "DMART",
-      "ltp": 3529.9,
-      "pct": -0.28,
-      "diff": 0.0,
-      "rfac": 0.02,
-      "sector": "OTHERS",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "FEDERALBNK",
-      "ltp": 337.65,
-      "pct": 0.25,
-      "diff": 0.0,
-      "rfac": 0.02,
-      "sector": "PVT BANK",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "FORTIS",
-      "ltp": 889.8,
-      "pct": -0.44,
-      "diff": 0.0,
-      "rfac": 0.03,
-      "sector": "PHARMA",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "GLENMARK",
-      "ltp": 3289.0,
-      "pct": -0.03,
-      "diff": 0.0,
-      "rfac": 0.01,
-      "sector": "PHARMA",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "GODREJCP",
-      "ltp": 877.35,
-      "pct": 0.15,
-      "diff": 0.0,
-      "rfac": 0.01,
-      "sector": "FMCG",
-      "sgn": "BULL"
-    }
-  ],
-  "low_level": [
-    {
-      "sym": "360ONE",
-      "ltp": 1262.1,
-      "pct": -0.46,
-      "diff": 0.0,
-      "rfac": 0.03,
+      "sym": "BAJAJFINSV",
+      "ltp": 1833.8,
+      "pct": -0.07,
+      "diff": 0.16,
+      "rfac": 0.29,
       "sector": "FIN SERVICE",
       "sgn": "BEAR"
     },
     {
-      "sym": "ACUTAAS",
-      "ltp": 4357.8,
-      "pct": 0.04,
-      "diff": 0.0,
-      "rfac": 0.03,
+      "sym": "PAYTM",
+      "ltp": 1637.1,
+      "pct": -0.36,
+      "diff": 0.18,
+      "rfac": 0.19,
       "sector": "OTHERS",
-      "sgn": "BULL"
+      "sgn": "BEAR"
     },
     {
-      "sym": "ALKEM",
-      "ltp": 5290.0,
-      "pct": 0.37,
-      "diff": 0.0,
-      "rfac": 0.02,
-      "sector": "PHARMA",
-      "sgn": "BULL"
+      "sym": "SHRIRAMFIN",
+      "ltp": 882.35,
+      "pct": -0.18,
+      "diff": 0.21,
+      "rfac": 0.35,
+      "sector": "FIN SERVICE",
+      "sgn": "BEAR"
     },
     {
-      "sym": "AMBER",
-      "ltp": 6435.5,
-      "pct": 0.16,
-      "diff": 0.0,
-      "rfac": 0.02,
-      "sector": "OTHERS",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "ANANDRATHI",
-      "ltp": 2500.2,
-      "pct": -0.39,
-      "diff": 0.0,
-      "rfac": 0.03,
+      "sym": "SUPREMEIND",
+      "ltp": 2967.1,
+      "pct": -0.1,
+      "diff": 0.23,
+      "rfac": 0.38,
       "sector": "OTHERS",
       "sgn": "BEAR"
     },
     {
       "sym": "APOLLOHOSP",
-      "ltp": 9609.5,
-      "pct": 0.14,
-      "diff": 0.0,
-      "rfac": 0.02,
+      "ltp": 9611.5,
+      "pct": 0.16,
+      "diff": 0.24,
+      "rfac": 0.36,
       "sector": "PHARMA",
       "sgn": "BULL"
     },
     {
-      "sym": "ASHOKLEY",
-      "ltp": 143.9,
-      "pct": -0.1,
-      "diff": 0.0,
-      "rfac": 0.02,
-      "sector": "AUTO",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "ASTRAL",
-      "ltp": 1199.0,
-      "pct": -0.28,
-      "diff": 0.0,
-      "rfac": 0.02,
-      "sector": "OTHERS",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "BHARATFORG",
-      "ltp": 1881.0,
-      "pct": 0.05,
-      "diff": 0.0,
-      "rfac": 0.01,
-      "sector": "AUTO",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "BHARTIARTL",
-      "ltp": 2015.9,
-      "pct": -0.05,
-      "diff": 0.0,
-      "rfac": 0.11,
-      "sector": "OTHERS",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "BLUESTARCO",
-      "ltp": 1689.6,
-      "pct": 0.0,
-      "diff": 0.0,
-      "rfac": 0.0,
-      "sector": "CAP GOODS",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "CGPOWER",
-      "ltp": 803.0,
-      "pct": -0.04,
-      "diff": 0.0,
-      "rfac": 0.01,
+      "sym": "POWERGRID",
+      "ltp": 266.4,
+      "pct": -0.11,
+      "diff": 0.24,
+      "rfac": 0.17,
       "sector": "ENERGY",
       "sgn": "BEAR"
     },
     {
-      "sym": "CHOLAFIN",
-      "ltp": 1743.0,
-      "pct": 0.0,
-      "diff": 0.0,
-      "rfac": 0.01,
-      "sector": "FIN SERVICE",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "COALINDIA",
-      "ltp": 385.65,
-      "pct": -0.32,
-      "diff": 0.0,
-      "rfac": 0.03,
-      "sector": "ENERGY",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "COLPAL",
-      "ltp": 1685.0,
-      "pct": 0.0,
-      "diff": 0.0,
-      "rfac": 0.0,
-      "sector": "FMCG",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "COROMANDEL",
-      "ltp": 2050.6,
-      "pct": -0.7,
-      "diff": 0.0,
-      "rfac": 0.05,
-      "sector": "OTHERS",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "CUMMINSIND",
-      "ltp": 4331.2,
-      "pct": 0.0,
-      "diff": 0.0,
-      "rfac": 0.0,
-      "sector": "CAP GOODS",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "DABUR",
-      "ltp": 387.0,
-      "pct": -0.06,
-      "diff": 0.0,
-      "rfac": 0.0,
-      "sector": "FMCG",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "DATAPATTNS",
-      "ltp": 5180.0,
-      "pct": -0.21,
-      "diff": 0.0,
-      "rfac": 0.03,
-      "sector": "OTHERS",
+      "sym": "VEDL",
+      "ltp": 224.8,
+      "pct": -0.2,
+      "diff": 0.24,
+      "rfac": 0.47,
+      "sector": "METAL",
       "sgn": "BEAR"
     },
     {
       "sym": "DIVISLAB",
-      "ltp": 12604.0,
-      "pct": 0.03,
-      "diff": 0.0,
-      "rfac": 0.01,
+      "ltp": 12649.0,
+      "pct": 0.39,
+      "diff": 0.26,
+      "rfac": 0.19,
       "sector": "PHARMA",
       "sgn": "BULL"
     },
     {
-      "sym": "DLF",
-      "ltp": 787.65,
-      "pct": -0.44,
-      "diff": 0.0,
-      "rfac": 0.03,
-      "sector": "REALTY",
-      "sgn": "BEAR"
-    },
-    {
       "sym": "ENRIN",
-      "ltp": 3445.0,
-      "pct": -0.48,
-      "diff": 0.0,
-      "rfac": 0.04,
+      "ltp": 3442.4,
+      "pct": -0.56,
+      "diff": 0.26,
+      "rfac": 0.13,
       "sector": "ENERGY",
       "sgn": "BEAR"
     },
     {
-      "sym": "FORTIS",
-      "ltp": 889.8,
-      "pct": -0.44,
-      "diff": 0.0,
-      "rfac": 0.03,
-      "sector": "PHARMA",
+      "sym": "LT",
+      "ltp": 4295.1,
+      "pct": 0.12,
+      "diff": 0.26,
+      "rfac": 0.29,
+      "sector": "CAP GOODS",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "360ONE",
+      "ltp": 1265.1,
+      "pct": -0.22,
+      "diff": 0.27,
+      "rfac": 0.13,
+      "sector": "FIN SERVICE",
       "sgn": "BEAR"
+    },
+    {
+      "sym": "JINDALSTEL",
+      "ltp": 1088.8,
+      "pct": -0.32,
+      "diff": 0.27,
+      "rfac": 0.28,
+      "sector": "METAL",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "WAAREEENER",
+      "ltp": 2003.3,
+      "pct": 0.16,
+      "diff": 0.28,
+      "rfac": 1.92,
+      "sector": "ENERGY",
+      "sgn": "BULL"
     },
     {
       "sym": "GLENMARK",
-      "ltp": 3289.0,
-      "pct": -0.03,
+      "ltp": 3299.4,
+      "pct": 0.29,
+      "diff": 0.29,
+      "rfac": 0.45,
+      "sector": "PHARMA",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "KEI",
+      "ltp": 3689.6,
+      "pct": -0.2,
+      "diff": 0.29,
+      "rfac": 0.29,
+      "sector": "CAP GOODS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "ASIANPAINT",
+      "ltp": 2540.6,
+      "pct": -0.37,
+      "diff": 0.32,
+      "rfac": 0.31,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "PIDILITIND",
+      "ltp": 1595.7,
+      "pct": -0.18,
+      "diff": 0.32,
+      "rfac": 0.15,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "PETRONET",
+      "ltp": 333.45,
+      "pct": 0.29,
+      "diff": 0.33,
+      "rfac": 0.2,
+      "sector": "ENERGY",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "HYUNDAI",
+      "ltp": 1863.6,
+      "pct": -0.19,
+      "diff": 0.34,
+      "rfac": 0.21,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    }
+  ],
+  "low_level": [
+    {
+      "sym": "DLF",
+      "ltp": 784.65,
+      "pct": -0.82,
       "diff": 0.0,
-      "rfac": 0.01,
+      "rfac": 0.23,
+      "sector": "REALTY",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "HDFCBANK",
+      "ltp": 865.0,
+      "pct": -0.4,
+      "diff": 0.0,
+      "rfac": 0.49,
+      "sector": "PVT BANK",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "IOC",
+      "ltp": 142.85,
+      "pct": -0.8,
+      "diff": 0.0,
+      "rfac": 0.37,
+      "sector": "ENERGY",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "JIOFIN",
+      "ltp": 203.75,
+      "pct": -0.37,
+      "diff": 0.0,
+      "rfac": 0.8,
+      "sector": "FIN SERVICE",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "KFINTECH",
+      "ltp": 994.0,
+      "pct": -1.0,
+      "diff": 0.0,
+      "rfac": 0.28,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "MOTHERSON",
+      "ltp": 163.69,
+      "pct": -0.67,
+      "diff": 0.0,
+      "rfac": 0.26,
+      "sector": "AUTO",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "MOTILALOFS",
+      "ltp": 1301.0,
+      "pct": -0.61,
+      "diff": 0.0,
+      "rfac": 0.23,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "NBCC",
+      "ltp": 71.17,
+      "pct": -0.97,
+      "diff": 0.0,
+      "rfac": 0.37,
+      "sector": "REALTY",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "OFSS",
+      "ltp": 9482.0,
+      "pct": -0.45,
+      "diff": 0.0,
+      "rfac": 0.54,
+      "sector": "IT",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "OIL",
+      "ltp": 420.8,
+      "pct": -1.1,
+      "diff": 0.0,
+      "rfac": 0.32,
+      "sector": "ENERGY",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "ONGC",
+      "ltp": 215.18,
+      "pct": -0.78,
+      "diff": 0.0,
+      "rfac": 0.37,
+      "sector": "ENERGY",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "SAGILITY",
+      "ltp": 43.13,
+      "pct": -0.25,
+      "diff": 0.0,
+      "rfac": 0.32,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "SONACOMS",
+      "ltp": 979.15,
+      "pct": -0.59,
+      "diff": 0.0,
+      "rfac": 0.33,
+      "sector": "AUTO",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "GMRAIRPORT",
+      "ltp": 92.23,
+      "pct": -0.97,
+      "diff": 0.01,
+      "rfac": 0.26,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "ICICIBANK",
+      "ltp": 1623.5,
+      "pct": -0.06,
+      "diff": 0.01,
+      "rfac": 0.37,
+      "sector": "PVT BANK",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "JUBLFOOD",
+      "ltp": 423.4,
+      "pct": -1.53,
+      "diff": 0.01,
+      "rfac": 0.41,
+      "sector": "FMCG",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "SYRMA",
+      "ltp": 1659.2,
+      "pct": -0.23,
+      "diff": 0.01,
+      "rfac": 0.52,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "BHARTIARTL",
+      "ltp": 2007.8,
+      "pct": -0.45,
+      "diff": 0.02,
+      "rfac": 0.55,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "BPCL",
+      "ltp": 293.35,
+      "pct": -1.23,
+      "diff": 0.02,
+      "rfac": 0.4,
+      "sector": "ENERGY",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "MAXHEALTH",
+      "ltp": 1126.0,
+      "pct": -0.92,
+      "diff": 0.02,
+      "rfac": 0.25,
       "sector": "PHARMA",
       "sgn": "BEAR"
     },
     {
-      "sym": "GODFRYPHLP",
-      "ltp": 1620.0,
-      "pct": -0.61,
-      "diff": 0.0,
-      "rfac": 0.04,
+      "sym": "SUNPHARMA",
+      "ltp": 2153.0,
+      "pct": -0.32,
+      "diff": 0.02,
+      "rfac": 0.33,
+      "sector": "PHARMA",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "TATACONSUM",
+      "ltp": 1142.5,
+      "pct": -1.07,
+      "diff": 0.02,
+      "rfac": 0.28,
+      "sector": "FMCG",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "UPL",
+      "ltp": 496.3,
+      "pct": -0.44,
+      "diff": 0.02,
+      "rfac": 0.3,
       "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "ALKEM",
+      "ltp": 5244.0,
+      "pct": -0.5,
+      "diff": 0.03,
+      "rfac": 0.33,
+      "sector": "PHARMA",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "BANKBARODA",
+      "ltp": 287.35,
+      "pct": -0.55,
+      "diff": 0.03,
+      "rfac": 0.4,
+      "sector": "PSU BANK",
       "sgn": "BEAR"
     }
   ],
   "top_gainers": [
     {
-      "sym": "CUB",
-      "ltp": 197.26,
-      "pct": 2.21,
-      "rfac": 0.23,
-      "sector": "OTHERS",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "TATAELXSI",
-      "ltp": 3863.9,
-      "pct": 1.68,
-      "rfac": 0.12,
-      "sector": "IT",
-      "sgn": "BULL"
-    },
-    {
       "sym": "LAURUSLABS",
-      "ltp": 2726.6,
-      "pct": 1.34,
-      "rfac": 0.32,
+      "ltp": 2798.0,
+      "pct": 3.99,
+      "rfac": 1.86,
       "sector": "PHARMA",
       "sgn": "BULL"
     },
     {
-      "sym": "SYRMA",
-      "ltp": 1685.2,
-      "pct": 1.33,
-      "rfac": 0.13,
+      "sym": "CUB",
+      "ltp": 198.4,
+      "pct": 2.8,
+      "rfac": 2.03,
+      "sector": "OTHERS",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "PGEL",
+      "ltp": 550.05,
+      "pct": 1.59,
+      "rfac": 0.9,
       "sector": "OTHERS",
       "sgn": "BULL"
     },
     {
       "sym": "KALYANKJIL",
-      "ltp": 693.35,
-      "pct": 1.32,
-      "rfac": 0.14,
+      "ltp": 691.45,
+      "pct": 1.04,
+      "rfac": 0.61,
       "sector": "OTHERS",
       "sgn": "BULL"
     },
     {
-      "sym": "HCLTECH",
-      "ltp": 1469.6,
-      "pct": 1.23,
-      "rfac": 0.15,
-      "sector": "IT",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "LTM",
-      "ltp": 4228.7,
-      "pct": 1.0,
-      "rfac": 0.09,
+      "sym": "FORCEMOT",
+      "ltp": 26220.0,
+      "pct": 0.96,
+      "rfac": 0.72,
       "sector": "OTHERS",
       "sgn": "BULL"
     },
     {
-      "sym": "PERSISTENT",
-      "ltp": 6390.0,
-      "pct": 0.95,
-      "rfac": 0.1,
-      "sector": "IT",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "LUPIN",
-      "ltp": 2186.6,
-      "pct": 0.83,
-      "rfac": 0.47,
-      "sector": "PHARMA",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "KPITTECH",
-      "ltp": 566.2,
-      "pct": 0.79,
-      "rfac": 0.06,
-      "sector": "IT",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "INFY",
-      "ltp": 1123.1,
-      "pct": 0.73,
-      "rfac": 0.09,
-      "sector": "IT",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "COFORGE",
-      "ltp": 2324.9,
-      "pct": 0.69,
-      "rfac": 0.06,
-      "sector": "IT",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "APARINDS",
-      "ltp": 15737.0,
-      "pct": 0.65,
-      "rfac": 0.06,
-      "sector": "ENERGY",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "ADANIENT",
-      "ltp": 2280.0,
-      "pct": 0.63,
-      "rfac": 0.17,
-      "sector": "METAL",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "UNITDSPR",
-      "ltp": 1411.3,
-      "pct": 0.61,
-      "rfac": 0.04,
-      "sector": "FMCG",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "ICICIGI",
-      "ltp": 1647.0,
-      "pct": 0.55,
-      "rfac": 0.04,
-      "sector": "FIN SERVICE",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "WIPRO",
-      "ltp": 190.62,
-      "pct": 0.54,
-      "rfac": 0.08,
-      "sector": "IT",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "ADANIPORTS",
-      "ltp": 1825.9,
-      "pct": 0.53,
-      "rfac": 0.18,
-      "sector": "OTHERS",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "MPHASIS",
-      "ltp": 2430.3,
-      "pct": 0.51,
-      "rfac": 0.05,
-      "sector": "IT",
+      "sym": "INDIANB",
+      "ltp": 881.65,
+      "pct": 0.88,
+      "rfac": 0.72,
+      "sector": "PSU BANK",
       "sgn": "BULL"
     },
     {
       "sym": "AUROPHARMA",
-      "ltp": 1948.0,
-      "pct": 0.45,
-      "rfac": 0.04,
+      "ltp": 1956.2,
+      "pct": 0.88,
+      "rfac": 0.49,
       "sector": "PHARMA",
       "sgn": "BULL"
     },
     {
-      "sym": "HAVELLS",
-      "ltp": 1056.7,
-      "pct": 0.45,
-      "rfac": 0.04,
+      "sym": "VOLTAS",
+      "ltp": 1185.2,
+      "pct": 0.76,
+      "rfac": 0.32,
       "sector": "CAP GOODS",
       "sgn": "BULL"
     },
     {
-      "sym": "TECHM",
-      "ltp": 956.7,
-      "pct": 0.44,
-      "rfac": 0.05,
-      "sector": "IT",
+      "sym": "LODHA",
+      "ltp": 1256.8,
+      "pct": 0.54,
+      "rfac": 0.68,
+      "sector": "REALTY",
       "sgn": "BULL"
     },
     {
-      "sym": "SAGILITY",
-      "ltp": 43.43,
-      "pct": 0.44,
-      "rfac": 0.03,
+      "sym": "ADANIENSOL",
+      "ltp": 1276.5,
+      "pct": 0.54,
+      "rfac": 2.25,
+      "sector": "ENERGY",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "TITAN",
+      "ltp": 4764.0,
+      "pct": 0.46,
+      "rfac": 0.36,
       "sector": "OTHERS",
       "sgn": "BULL"
     },
     {
-      "sym": "LICHSGFIN",
-      "ltp": 551.9,
-      "pct": 0.44,
-      "rfac": 0.03,
+      "sym": "PREMIERENE",
+      "ltp": 696.05,
+      "pct": 0.41,
+      "rfac": 1.03,
+      "sector": "ENERGY",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "BLUESTARCO",
+      "ltp": 1696.3,
+      "pct": 0.4,
+      "rfac": 0.28,
+      "sector": "CAP GOODS",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "M&M",
+      "ltp": 3498.2,
+      "pct": 0.39,
+      "rfac": 0.49,
+      "sector": "AUTO",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "DIVISLAB",
+      "ltp": 12649.0,
+      "pct": 0.39,
+      "rfac": 0.19,
+      "sector": "PHARMA",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "DATAPATTNS",
+      "ltp": 5209.6,
+      "pct": 0.36,
+      "rfac": 0.61,
+      "sector": "OTHERS",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "ADANIENT",
+      "ltp": 2272.9,
+      "pct": 0.31,
+      "rfac": 1.37,
+      "sector": "METAL",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "ABB",
+      "ltp": 7558.0,
+      "pct": 0.31,
+      "rfac": 0.32,
+      "sector": "ENERGY",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "GLENMARK",
+      "ltp": 3299.4,
+      "pct": 0.29,
+      "rfac": 0.45,
+      "sector": "PHARMA",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "PETRONET",
+      "ltp": 333.45,
+      "pct": 0.29,
+      "rfac": 0.2,
+      "sector": "ENERGY",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "LTM",
+      "ltp": 4196.0,
+      "pct": 0.21,
+      "rfac": 0.81,
+      "sector": "OTHERS",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "BSE",
+      "ltp": 4296.5,
+      "pct": 0.2,
+      "rfac": 0.42,
       "sector": "FIN SERVICE",
       "sgn": "BULL"
     },
     {
-      "sym": "CIPLA",
-      "ltp": 1531.6,
-      "pct": 0.39,
-      "rfac": 0.03,
+      "sym": "BANKINDIA",
+      "ltp": 161.09,
+      "pct": 0.18,
+      "rfac": 0.43,
+      "sector": "PSU BANK",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "WAAREEENER",
+      "ltp": 2003.3,
+      "pct": 0.16,
+      "rfac": 1.92,
+      "sector": "ENERGY",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "APOLLOHOSP",
+      "ltp": 9611.5,
+      "pct": 0.16,
+      "rfac": 0.36,
       "sector": "PHARMA",
       "sgn": "BULL"
     }
@@ -785,2199 +1544,931 @@
   "top_losers": [
     {
       "sym": "GAIL",
-      "ltp": 180.55,
-      "pct": -3.19,
-      "rfac": 0.25,
+      "ltp": 181.04,
+      "pct": -2.93,
+      "rfac": 0.67,
       "sector": "ENERGY",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "NATIONALUM",
-      "ltp": 296.85,
-      "pct": -1.72,
-      "rfac": 0.12,
-      "sector": "METAL",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "AUBANK",
-      "ltp": 940.8,
-      "pct": -1.37,
-      "rfac": 0.15,
-      "sector": "OTHERS",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "ADANIENSOL",
-      "ltp": 1253.0,
-      "pct": -1.32,
-      "rfac": 0.83,
-      "sector": "ENERGY",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "CROMPTON",
-      "ltp": 223.82,
-      "pct": -1.18,
-      "rfac": 0.13,
-      "sector": "CAP GOODS",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "VEDL",
-      "ltp": 222.62,
-      "pct": -1.17,
-      "rfac": 0.13,
-      "sector": "METAL",
       "sgn": "BEAR"
     },
     {
       "sym": "VMM",
-      "ltp": 84.38,
-      "pct": -1.04,
-      "rfac": 0.12,
+      "ltp": 83.24,
+      "pct": -2.38,
+      "rfac": 0.93,
       "sector": "FMCG",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "ADANIGREEN",
-      "ltp": 1084.7,
-      "pct": -0.91,
-      "rfac": 0.09,
-      "sector": "ENERGY",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "SWIGGY",
-      "ltp": 211.13,
-      "pct": -0.87,
-      "rfac": 0.07,
-      "sector": "FMCG",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "SHRIRAMFIN",
-      "ltp": 876.25,
-      "pct": -0.87,
-      "rfac": 0.08,
-      "sector": "FIN SERVICE",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "PFC",
-      "ltp": 305.95,
-      "pct": -0.79,
-      "rfac": 0.12,
-      "sector": "FIN SERVICE",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "ETERNAL",
-      "ltp": 398.25,
-      "pct": -0.78,
-      "rfac": 0.15,
-      "sector": "FMCG",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "OIL",
-      "ltp": 422.2,
-      "pct": -0.78,
-      "rfac": 0.06,
-      "sector": "ENERGY",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "SUZLON",
-      "ltp": 31.75,
-      "pct": -0.72,
-      "rfac": 0.12,
-      "sector": "ENERGY",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "COROMANDEL",
-      "ltp": 2050.6,
-      "pct": -0.7,
-      "rfac": 0.05,
-      "sector": "OTHERS",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "ABCAPITAL",
-      "ltp": 403.2,
-      "pct": -0.68,
-      "rfac": 0.06,
-      "sector": "FIN SERVICE",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "UNIONBANK",
-      "ltp": 193.8,
-      "pct": -0.67,
-      "rfac": 0.07,
-      "sector": "PSU BANK",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "HINDZINC",
-      "ltp": 532.95,
-      "pct": -0.66,
-      "rfac": 0.05,
-      "sector": "METAL",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "ONGC",
-      "ltp": 215.48,
-      "pct": -0.64,
-      "rfac": 0.07,
-      "sector": "ENERGY",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "PNB",
-      "ltp": 140.32,
-      "pct": -0.64,
-      "rfac": 0.06,
-      "sector": "PSU BANK",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "NBCC",
-      "ltp": 71.42,
-      "pct": -0.63,
-      "rfac": 0.05,
-      "sector": "REALTY",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "PHOENIXLTD",
-      "ltp": 2223.4,
-      "pct": -0.61,
-      "rfac": 0.05,
-      "sector": "REALTY",
       "sgn": "BEAR"
     },
     {
       "sym": "GODFRYPHLP",
-      "ltp": 1620.0,
-      "pct": -0.61,
-      "rfac": 0.04,
+      "ltp": 1599.0,
+      "pct": -1.9,
+      "rfac": 0.46,
       "sector": "OTHERS",
       "sgn": "BEAR"
     },
     {
-      "sym": "GMRAIRPORT",
-      "ltp": 92.57,
-      "pct": -0.6,
-      "rfac": 0.05,
+      "sym": "JUBLFOOD",
+      "ltp": 423.4,
+      "pct": -1.53,
+      "rfac": 0.41,
+      "sector": "FMCG",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "SWIGGY",
+      "ltp": 209.81,
+      "pct": -1.49,
+      "rfac": 0.43,
+      "sector": "FMCG",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "ACUTAAS",
+      "ltp": 4292.6,
+      "pct": -1.46,
+      "rfac": 0.7,
       "sector": "OTHERS",
       "sgn": "BEAR"
     },
     {
-      "sym": "KFINTECH",
-      "ltp": 998.0,
-      "pct": -0.6,
-      "rfac": 0.05,
+      "sym": "PFC",
+      "ltp": 304.3,
+      "pct": -1.33,
+      "rfac": 0.78,
+      "sector": "FIN SERVICE",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "AUBANK",
+      "ltp": 941.5,
+      "pct": -1.3,
+      "rfac": 0.75,
       "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "DMART",
+      "ltp": 3494.8,
+      "pct": -1.27,
+      "rfac": 0.37,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "RVNL",
+      "ltp": 179.65,
+      "pct": -1.24,
+      "rfac": 0.77,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "BPCL",
+      "ltp": 293.35,
+      "pct": -1.23,
+      "rfac": 0.4,
+      "sector": "ENERGY",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "OIL",
+      "ltp": 420.8,
+      "pct": -1.1,
+      "rfac": 0.32,
+      "sector": "ENERGY",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "BANDHANBNK",
+      "ltp": 151.17,
+      "pct": -1.1,
+      "rfac": 0.51,
+      "sector": "PVT BANK",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "MAZDOCK",
+      "ltp": 1883.2,
+      "pct": -1.09,
+      "rfac": 0.52,
+      "sector": "CAP GOODS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "IRFC",
+      "ltp": 75.55,
+      "pct": -1.09,
+      "rfac": 0.65,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "TATACONSUM",
+      "ltp": 1142.5,
+      "pct": -1.07,
+      "rfac": 0.28,
+      "sector": "FMCG",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "HINDZINC",
+      "ltp": 530.75,
+      "pct": -1.07,
+      "rfac": 0.36,
+      "sector": "METAL",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "FORTIS",
+      "ltp": 884.3,
+      "pct": -1.06,
+      "rfac": 0.3,
+      "sector": "PHARMA",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "COCHINSHIP",
+      "ltp": 1078.1,
+      "pct": -1.05,
+      "rfac": 0.68,
+      "sector": "CAP GOODS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "COROMANDEL",
+      "ltp": 2043.5,
+      "pct": -1.04,
+      "rfac": 0.4,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "JSWENERGY",
+      "ltp": 480.8,
+      "pct": -1.04,
+      "rfac": 0.22,
+      "sector": "ENERGY",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "MAHABANK",
+      "ltp": 86.93,
+      "pct": -1.04,
+      "rfac": 0.81,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "LUPIN",
+      "ltp": 2146.6,
+      "pct": -1.02,
+      "rfac": 2.13,
+      "sector": "PHARMA",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "SHREECEM",
+      "ltp": 22220.0,
+      "pct": -1.0,
+      "rfac": 0.57,
+      "sector": "CEMENT",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "BDL",
+      "ltp": 1128.2,
+      "pct": -1.0,
+      "rfac": 0.44,
+      "sector": "CAP GOODS",
       "sgn": "BEAR"
     }
   ],
   "high_power": [
     {
+      "sym": "LAURUSLABS",
+      "ltp": 2798.0,
+      "pct": 3.99,
+      "to_cr": 191.12,
+      "rfac": 1.86,
+      "sector": "PHARMA",
+      "sgn": "BULL"
+    },
+    {
       "sym": "ADANIENSOL",
-      "ltp": 1253.0,
-      "pct": -1.32,
-      "to_cr": 42.26,
-      "rfac": 0.83,
+      "ltp": 1276.5,
+      "pct": 0.54,
+      "to_cr": 168.66,
+      "rfac": 2.25,
       "sector": "ENERGY",
-      "sgn": "BEAR"
+      "sgn": "BULL"
     },
     {
       "sym": "HDFCBANK",
-      "ltp": 868.5,
-      "pct": 0.01,
-      "to_cr": 36.04,
-      "rfac": 0.1,
+      "ltp": 865.0,
+      "pct": -0.4,
+      "to_cr": 133.59,
+      "rfac": 0.49,
       "sector": "PVT BANK",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "LAURUSLABS",
-      "ltp": 2726.6,
-      "pct": 1.34,
-      "to_cr": 26.75,
-      "rfac": 0.32,
-      "sector": "PHARMA",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "ICICIBANK",
-      "ltp": 1626.0,
-      "pct": 0.1,
-      "to_cr": 23.09,
-      "rfac": 0.08,
-      "sector": "PVT BANK",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "ETERNAL",
-      "ltp": 398.25,
-      "pct": -0.78,
-      "to_cr": 16.92,
-      "rfac": 0.15,
-      "sector": "FMCG",
       "sgn": "BEAR"
-    },
-    {
-      "sym": "BHARTIARTL",
-      "ltp": 2015.9,
-      "pct": -0.05,
-      "to_cr": 16.75,
-      "rfac": 0.11,
-      "sector": "OTHERS",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "RELIANCE",
-      "ltp": 1230.7,
-      "pct": -0.39,
-      "to_cr": 14.06,
-      "rfac": 0.06,
-      "sector": "ENERGY",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "LUPIN",
-      "ltp": 2186.6,
-      "pct": 0.83,
-      "to_cr": 12.89,
-      "rfac": 0.47,
-      "sector": "PHARMA",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "ADANIPORTS",
-      "ltp": 1825.9,
-      "pct": 0.53,
-      "to_cr": 12.46,
-      "rfac": 0.18,
-      "sector": "OTHERS",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "INFY",
-      "ltp": 1123.1,
-      "pct": 0.73,
-      "to_cr": 10.32,
-      "rfac": 0.09,
-      "sector": "IT",
-      "sgn": "BULL"
     },
     {
       "sym": "ADANIENT",
-      "ltp": 2280.0,
-      "pct": 0.63,
-      "to_cr": 8.77,
-      "rfac": 0.17,
+      "ltp": 2272.9,
+      "pct": 0.31,
+      "to_cr": 88.53,
+      "rfac": 1.37,
       "sector": "METAL",
       "sgn": "BULL"
     },
     {
-      "sym": "HAL",
-      "ltp": 5777.0,
-      "pct": 0.25,
-      "to_cr": 8.55,
-      "rfac": 0.11,
-      "sector": "CAP GOODS",
+      "sym": "LUPIN",
+      "ltp": 2146.6,
+      "pct": -1.02,
+      "to_cr": 87.37,
+      "rfac": 2.13,
+      "sector": "PHARMA",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "INFY",
+      "ltp": 1115.0,
+      "pct": 0.0,
+      "to_cr": 81.53,
+      "rfac": 0.54,
+      "sector": "IT",
       "sgn": "BULL"
     },
     {
-      "sym": "KALYANKJIL",
-      "ltp": 693.35,
-      "pct": 1.32,
-      "to_cr": 7.7,
-      "rfac": 0.14,
+      "sym": "HAL",
+      "ltp": 5762.0,
+      "pct": -0.01,
+      "to_cr": 77.38,
+      "rfac": 0.91,
+      "sector": "CAP GOODS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "ETERNAL",
+      "ltp": 397.85,
+      "pct": -0.88,
+      "to_cr": 74.57,
+      "rfac": 0.73,
+      "sector": "FMCG",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "ICICIBANK",
+      "ltp": 1623.5,
+      "pct": -0.06,
+      "to_cr": 72.35,
+      "rfac": 0.37,
+      "sector": "PVT BANK",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "BHARTIARTL",
+      "ltp": 2007.8,
+      "pct": -0.45,
+      "to_cr": 64.95,
+      "rfac": 0.55,
       "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "BSE",
+      "ltp": 4296.5,
+      "pct": 0.2,
+      "to_cr": 62.1,
+      "rfac": 0.42,
+      "sector": "FIN SERVICE",
       "sgn": "BULL"
     },
     {
       "sym": "HCLTECH",
-      "ltp": 1469.6,
-      "pct": 1.23,
-      "to_cr": 7.52,
-      "rfac": 0.15,
+      "ltp": 1449.1,
+      "pct": -0.18,
+      "to_cr": 55.96,
+      "rfac": 0.78,
       "sector": "IT",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "BAJFINANCE",
-      "ltp": 1080.2,
-      "pct": -0.44,
-      "to_cr": 6.95,
-      "rfac": 0.08,
-      "sector": "FIN SERVICE",
       "sgn": "BEAR"
     },
     {
       "sym": "SBIN",
-      "ltp": 1078.6,
-      "pct": -0.41,
-      "to_cr": 6.43,
-      "rfac": 0.06,
+      "ltp": 1080.3,
+      "pct": -0.25,
+      "to_cr": 55.44,
+      "rfac": 0.43,
       "sector": "PSU BANK",
       "sgn": "BEAR"
     },
     {
-      "sym": "TCS",
-      "ltp": 2522.1,
-      "pct": 0.33,
-      "to_cr": 6.0,
-      "rfac": 0.06,
-      "sector": "IT",
+      "sym": "CUB",
+      "ltp": 198.4,
+      "pct": 2.8,
+      "to_cr": 53.77,
+      "rfac": 2.03,
+      "sector": "OTHERS",
       "sgn": "BULL"
     },
     {
-      "sym": "COFORGE",
-      "ltp": 2324.9,
-      "pct": 0.69,
-      "to_cr": 4.47,
-      "rfac": 0.06,
-      "sector": "IT",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "BSE",
-      "ltp": 4284.7,
-      "pct": -0.08,
-      "to_cr": 4.33,
-      "rfac": 0.02,
-      "sector": "FIN SERVICE",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "LT",
-      "ltp": 4292.0,
-      "pct": 0.05,
-      "to_cr": 3.91,
-      "rfac": 0.04,
-      "sector": "CAP GOODS",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "SHRIRAMFIN",
-      "ltp": 876.25,
-      "pct": -0.87,
-      "to_cr": 3.66,
-      "rfac": 0.08,
-      "sector": "FIN SERVICE",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "MCX",
-      "ltp": 4066.7,
-      "pct": 0.31,
-      "to_cr": 3.54,
-      "rfac": 0.04,
-      "sector": "FIN SERVICE",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "WAAREEENER",
-      "ltp": 1995.5,
-      "pct": -0.22,
-      "to_cr": 3.46,
-      "rfac": 0.24,
+      "sym": "RELIANCE",
+      "ltp": 1227.9,
+      "pct": -0.62,
+      "to_cr": 47.57,
+      "rfac": 0.33,
       "sector": "ENERGY",
       "sgn": "BEAR"
     },
     {
-      "sym": "JIOFIN",
-      "ltp": 204.12,
-      "pct": -0.19,
-      "to_cr": 3.35,
-      "rfac": 0.13,
-      "sector": "FIN SERVICE",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "AXISBANK",
-      "ltp": 1396.6,
-      "pct": 0.29,
-      "to_cr": 3.01,
-      "rfac": 0.03,
-      "sector": "PVT BANK",
+      "sym": "KALYANKJIL",
+      "ltp": 691.45,
+      "pct": 1.04,
+      "to_cr": 47.55,
+      "rfac": 0.61,
+      "sector": "OTHERS",
       "sgn": "BULL"
     },
     {
+      "sym": "COFORGE",
+      "ltp": 2295.0,
+      "pct": -0.61,
+      "to_cr": 46.68,
+      "rfac": 0.47,
+      "sector": "IT",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "TCS",
+      "ltp": 2508.2,
+      "pct": -0.22,
+      "to_cr": 45.09,
+      "rfac": 0.48,
+      "sector": "IT",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "WAAREEENER",
+      "ltp": 2003.3,
+      "pct": 0.16,
+      "to_cr": 43.32,
+      "rfac": 1.92,
+      "sector": "ENERGY",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "ADANIPORTS",
+      "ltp": 1811.3,
+      "pct": -0.27,
+      "to_cr": 42.03,
+      "rfac": 0.51,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "DATAPATTNS",
+      "ltp": 5209.6,
+      "pct": 0.36,
+      "to_cr": 39.8,
+      "rfac": 0.61,
+      "sector": "OTHERS",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "AXISBANK",
+      "ltp": 1391.1,
+      "pct": -0.1,
+      "to_cr": 37.59,
+      "rfac": 0.39,
+      "sector": "PVT BANK",
+      "sgn": "BEAR"
+    },
+    {
       "sym": "M&M",
-      "ltp": 3469.5,
-      "pct": -0.43,
-      "to_cr": 2.82,
-      "rfac": 0.05,
+      "ltp": 3498.2,
+      "pct": 0.39,
+      "to_cr": 36.12,
+      "rfac": 0.49,
       "sector": "AUTO",
-      "sgn": "BEAR"
+      "sgn": "BULL"
     },
     {
-      "sym": "BEL",
-      "ltp": 425.75,
-      "pct": -0.09,
-      "to_cr": 2.77,
-      "rfac": 0.04,
-      "sector": "CAP GOODS",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "PERSISTENT",
-      "ltp": 6390.0,
-      "pct": 0.95,
-      "to_cr": 2.58,
-      "rfac": 0.1,
+      "sym": "TATAELXSI",
+      "ltp": 3803.7,
+      "pct": 0.1,
+      "to_cr": 32.54,
+      "rfac": 0.93,
       "sector": "IT",
       "sgn": "BULL"
     },
     {
       "sym": "SWIGGY",
-      "ltp": 211.13,
-      "pct": -0.87,
-      "to_cr": 2.55,
-      "rfac": 0.07,
+      "ltp": 209.81,
+      "pct": -1.49,
+      "to_cr": 32.43,
+      "rfac": 0.43,
       "sector": "FMCG",
       "sgn": "BEAR"
     },
     {
-      "sym": "ADANIGREEN",
-      "ltp": 1084.7,
-      "pct": -0.91,
-      "to_cr": 2.55,
-      "rfac": 0.09,
-      "sector": "ENERGY",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "BOSCHLTD",
-      "ltp": 56585.0,
-      "pct": -0.03,
-      "to_cr": 2.48,
-      "rfac": 0.07,
-      "sector": "AUTO",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "VEDL",
-      "ltp": 222.62,
-      "pct": -1.17,
-      "to_cr": 2.32,
-      "rfac": 0.13,
-      "sector": "METAL",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "GAIL",
-      "ltp": 180.55,
-      "pct": -3.19,
-      "to_cr": 2.32,
-      "rfac": 0.25,
-      "sector": "ENERGY",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "AUBANK",
-      "ltp": 940.8,
-      "pct": -1.37,
-      "to_cr": 2.31,
-      "rfac": 0.15,
-      "sector": "OTHERS",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "TATASTEEL",
-      "ltp": 160.42,
-      "pct": -0.3,
-      "to_cr": 2.3,
-      "rfac": 0.04,
-      "sector": "METAL",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "PFC",
-      "ltp": 305.95,
-      "pct": -0.79,
-      "to_cr": 2.29,
-      "rfac": 0.12,
-      "sector": "FIN SERVICE",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "CUB",
-      "ltp": 197.26,
-      "pct": 2.21,
-      "to_cr": 2.15,
-      "rfac": 0.23,
-      "sector": "OTHERS",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "SUZLON",
-      "ltp": 31.75,
-      "pct": -0.72,
-      "to_cr": 1.98,
-      "rfac": 0.12,
-      "sector": "ENERGY",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "BANKINDIA",
-      "ltp": 159.99,
-      "pct": -0.5,
-      "to_cr": 1.96,
-      "rfac": 0.08,
-      "sector": "PSU BANK",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "IDEA",
-      "ltp": 10.97,
-      "pct": 0.0,
-      "to_cr": 1.93,
-      "rfac": 0.05,
+      "sym": "FORCEMOT",
+      "ltp": 26220.0,
+      "pct": 0.96,
+      "to_cr": 27.67,
+      "rfac": 0.72,
       "sector": "OTHERS",
       "sgn": "BULL"
     },
     {
       "sym": "MAHABANK",
-      "ltp": 87.66,
-      "pct": -0.2,
-      "to_cr": 1.91,
-      "rfac": 0.05,
+      "ltp": 86.93,
+      "pct": -1.04,
+      "to_cr": 27.5,
+      "rfac": 0.81,
       "sector": "OTHERS",
       "sgn": "BEAR"
     },
     {
-      "sym": "WIPRO",
-      "ltp": 190.62,
-      "pct": 0.54,
-      "to_cr": 1.88,
-      "rfac": 0.08,
-      "sector": "IT",
-      "sgn": "BULL"
+      "sym": "MCX",
+      "ltp": 4045.0,
+      "pct": -0.23,
+      "to_cr": 27.12,
+      "rfac": 0.31,
+      "sector": "FIN SERVICE",
+      "sgn": "BEAR"
     },
     {
-      "sym": "UNIONBANK",
-      "ltp": 193.8,
-      "pct": -0.67,
-      "to_cr": 1.82,
-      "rfac": 0.07,
-      "sector": "PSU BANK",
+      "sym": "KOTAKBANK",
+      "ltp": 517.3,
+      "pct": -0.9,
+      "to_cr": 23.8,
+      "rfac": 0.4,
+      "sector": "PVT BANK",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "SHRIRAMFIN",
+      "ltp": 882.35,
+      "pct": -0.18,
+      "to_cr": 22.62,
+      "rfac": 0.35,
+      "sector": "FIN SERVICE",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "APLAPOLLO",
+      "ltp": 1627.3,
+      "pct": -0.74,
+      "to_cr": 21.31,
+      "rfac": 0.2,
+      "sector": "METAL",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "ADANIGREEN",
+      "ltp": 1090.9,
+      "pct": -0.35,
+      "to_cr": 20.04,
+      "rfac": 0.47,
+      "sector": "ENERGY",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "JIOFIN",
+      "ltp": 203.75,
+      "pct": -0.37,
+      "to_cr": 20.02,
+      "rfac": 0.8,
+      "sector": "FIN SERVICE",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "BEL",
+      "ltp": 425.25,
+      "pct": -0.21,
+      "to_cr": 19.96,
+      "rfac": 0.42,
+      "sector": "CAP GOODS",
       "sgn": "BEAR"
     },
     {
       "sym": "TECHM",
-      "ltp": 956.7,
-      "pct": 0.44,
-      "to_cr": 1.79,
-      "rfac": 0.05,
+      "ltp": 947.9,
+      "pct": -0.48,
+      "to_cr": 19.54,
+      "rfac": 0.42,
       "sector": "IT",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "DRREDDY",
-      "ltp": 1330.8,
-      "pct": 0.29,
-      "to_cr": 1.78,
-      "rfac": 0.06,
-      "sector": "PHARMA",
-      "sgn": "BULL"
-    },
-    {
-      "sym": "PNB",
-      "ltp": 140.32,
-      "pct": -0.64,
-      "to_cr": 1.78,
-      "rfac": 0.06,
-      "sector": "PSU BANK",
       "sgn": "BEAR"
     },
     {
-      "sym": "BANKBARODA",
-      "ltp": 288.05,
-      "pct": -0.31,
-      "to_cr": 1.75,
-      "rfac": 0.05,
-      "sector": "PSU BANK",
-      "sgn": "BEAR"
-    },
-    {
-      "sym": "SYRMA",
-      "ltp": 1685.2,
-      "pct": 1.33,
-      "to_cr": 1.69,
-      "rfac": 0.13,
+      "sym": "LTM",
+      "ltp": 4196.0,
+      "pct": 0.21,
+      "to_cr": 19.02,
+      "rfac": 0.81,
       "sector": "OTHERS",
       "sgn": "BULL"
     },
     {
-      "sym": "APLAPOLLO",
-      "ltp": 1640.0,
+      "sym": "BAJFINANCE",
+      "ltp": 1084.0,
+      "pct": -0.09,
+      "to_cr": 18.94,
+      "rfac": 0.31,
+      "sector": "FIN SERVICE",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "INDIGO",
+      "ltp": 5529.0,
+      "pct": -0.29,
+      "to_cr": 18.26,
+      "rfac": 0.45,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "YESBANK",
+      "ltp": 18.4,
+      "pct": -0.38,
+      "to_cr": 18.11,
+      "rfac": 0.81,
+      "sector": "PVT BANK",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "BOSCHLTD",
+      "ltp": 56310.0,
+      "pct": -0.51,
+      "to_cr": 17.55,
+      "rfac": 0.57,
+      "sector": "AUTO",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "LODHA",
+      "ltp": 1256.8,
+      "pct": 0.54,
+      "to_cr": 17.06,
+      "rfac": 0.68,
+      "sector": "REALTY",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "AUBANK",
+      "ltp": 941.5,
+      "pct": -1.3,
+      "to_cr": 16.71,
+      "rfac": 0.75,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "PERSISTENT",
+      "ltp": 6314.5,
+      "pct": -0.24,
+      "to_cr": 16.53,
+      "rfac": 0.49,
+      "sector": "IT",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "LT",
+      "ltp": 4295.1,
+      "pct": 0.12,
+      "to_cr": 16.19,
+      "rfac": 0.29,
+      "sector": "CAP GOODS",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "PFC",
+      "ltp": 304.3,
+      "pct": -1.33,
+      "to_cr": 15.74,
+      "rfac": 0.78,
+      "sector": "FIN SERVICE",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "IDEA",
+      "ltp": 10.92,
+      "pct": -0.46,
+      "to_cr": 15.69,
+      "rfac": 0.48,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "HINDALCO",
+      "ltp": 920.25,
       "pct": 0.03,
-      "to_cr": 1.65,
-      "rfac": 0.01,
+      "to_cr": 15.63,
+      "rfac": 0.31,
       "sector": "METAL",
       "sgn": "BULL"
     },
     {
-      "sym": "KOTAKBANK",
-      "ltp": 520.4,
-      "pct": -0.31,
-      "to_cr": 1.64,
-      "rfac": 0.03,
-      "sector": "PVT BANK",
+      "sym": "POWERINDIA",
+      "ltp": 31585.0,
+      "pct": -0.86,
+      "to_cr": 15.34,
+      "rfac": 0.43,
+      "sector": "ENERGY",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "TITAN",
+      "ltp": 4764.0,
+      "pct": 0.46,
+      "to_cr": 15.01,
+      "rfac": 0.36,
+      "sector": "OTHERS",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "CANBK",
+      "ltp": 123.42,
+      "pct": -0.6,
+      "to_cr": 14.0,
+      "rfac": 0.46,
+      "sector": "PSU BANK",
       "sgn": "BEAR"
     }
   ],
-  "momentum_spike": [],
-  "sector_scope": [
+  "momentum_spike": [
     {
-      "sector": "IT",
-      "count": 12,
-      "up": 11,
-      "down": 1,
-      "up_pct": 91.7,
-      "avg_pct": 0.68,
-      "avg_rfac": 0.07,
-      "score": 0.72,
-      "stocks": [
-        {
-          "sym": "HCLTECH",
-          "pre_c": 1451.7,
-          "ltp": 1469.6,
-          "pct": 1.23,
-          "rfac": 0.15,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "TATAELXSI",
-          "pre_c": 3800.0,
-          "ltp": 3863.9,
-          "pct": 1.68,
-          "rfac": 0.12,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "PERSISTENT",
-          "pre_c": 6330.0,
-          "ltp": 6390.0,
-          "pct": 0.95,
-          "rfac": 0.1,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "INFY",
-          "pre_c": 1115.0,
-          "ltp": 1123.1,
-          "pct": 0.73,
-          "rfac": 0.09,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "WIPRO",
-          "pre_c": 189.6,
-          "ltp": 190.62,
-          "pct": 0.54,
-          "rfac": 0.08,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "COFORGE",
-          "pre_c": 2309.0,
-          "ltp": 2324.9,
-          "pct": 0.69,
-          "rfac": 0.06,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "KPITTECH",
-          "pre_c": 561.75,
-          "ltp": 566.2,
-          "pct": 0.79,
-          "rfac": 0.06,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "TCS",
-          "pre_c": 2513.7,
-          "ltp": 2522.1,
-          "pct": 0.33,
-          "rfac": 0.06,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "OFSS",
-          "pre_c": 9525.0,
-          "ltp": 9558.5,
-          "pct": 0.35,
-          "rfac": 0.06,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "MPHASIS",
-          "pre_c": 2417.9,
-          "ltp": 2430.3,
-          "pct": 0.51,
-          "rfac": 0.05,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "TECHM",
-          "pre_c": 952.5,
-          "ltp": 956.7,
-          "pct": 0.44,
-          "rfac": 0.05,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "KAYNES",
-          "pre_c": 2632.0,
-          "ltp": 2628.9,
-          "pct": -0.12,
-          "rfac": 0.01,
-          "sgn": "BEAR"
-        }
-      ]
-    },
-    {
-      "sector": "ENERGY",
-      "count": 29,
-      "up": 6,
-      "down": 23,
-      "up_pct": 20.7,
-      "avg_pct": -0.41,
-      "avg_rfac": 0.09,
-      "score": -0.68,
-      "stocks": [
-        {
-          "sym": "ADANIENSOL",
-          "pre_c": 1269.7,
-          "ltp": 1253.0,
-          "pct": -1.32,
-          "rfac": 0.83,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "GAIL",
-          "pre_c": 186.5,
-          "ltp": 180.55,
-          "pct": -3.19,
-          "rfac": 0.25,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "WAAREEENER",
-          "pre_c": 2000.0,
-          "ltp": 1995.5,
-          "pct": -0.22,
-          "rfac": 0.24,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "SUZLON",
-          "pre_c": 31.98,
-          "ltp": 31.75,
-          "pct": -0.72,
-          "rfac": 0.12,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "PREMIERENE",
-          "pre_c": 693.2,
-          "ltp": 694.7,
-          "pct": 0.22,
-          "rfac": 0.11,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "ADANIGREEN",
-          "pre_c": 1094.7,
-          "ltp": 1084.7,
-          "pct": -0.91,
-          "rfac": 0.09,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "ONGC",
-          "pre_c": 216.87,
-          "ltp": 215.48,
-          "pct": -0.64,
-          "rfac": 0.07,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "APARINDS",
-          "pre_c": 15635.0,
-          "ltp": 15737.0,
-          "pct": 0.65,
-          "rfac": 0.06,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "RELIANCE",
-          "pre_c": 1235.5,
-          "ltp": 1230.7,
-          "pct": -0.39,
-          "rfac": 0.06,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "OIL",
-          "pre_c": 425.5,
-          "ltp": 422.2,
-          "pct": -0.78,
-          "rfac": 0.06,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "IOC",
-          "pre_c": 144.0,
-          "ltp": 143.77,
-          "pct": -0.16,
-          "rfac": 0.05,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "GVT&D",
-          "pre_c": 4245.5,
-          "ltp": 4261.6,
-          "pct": 0.38,
-          "rfac": 0.05,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "BPCL",
-          "pre_c": 297.0,
-          "ltp": 295.55,
-          "pct": -0.49,
-          "rfac": 0.05,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "TATAPOWER",
-          "pre_c": 324.4,
-          "ltp": 322.65,
-          "pct": -0.54,
-          "rfac": 0.05,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "NTPC",
-          "pre_c": 319.05,
-          "ltp": 317.4,
-          "pct": -0.52,
-          "rfac": 0.05,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "BHEL",
-          "pre_c": 452.4,
-          "ltp": 450.2,
-          "pct": -0.49,
-          "rfac": 0.04,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "POWERINDIA",
-          "pre_c": 31860.0,
-          "ltp": 31980.0,
-          "pct": 0.38,
-          "rfac": 0.04,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "ENRIN",
-          "pre_c": 3461.7,
-          "ltp": 3445.0,
-          "pct": -0.48,
-          "rfac": 0.04,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "SIEMENS",
-          "pre_c": 3799.6,
-          "ltp": 3781.6,
-          "pct": -0.47,
-          "rfac": 0.04,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "JSWENERGY",
-          "pre_c": 485.85,
-          "ltp": 482.95,
-          "pct": -0.6,
-          "rfac": 0.04,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "COALINDIA",
-          "pre_c": 386.9,
-          "ltp": 385.65,
-          "pct": -0.32,
-          "rfac": 0.03,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "ADANIPOWER",
-          "pre_c": 186.83,
-          "ltp": 186.22,
-          "pct": -0.33,
-          "rfac": 0.03,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "HINDPETRO",
-          "pre_c": 390.25,
-          "ltp": 389.05,
-          "pct": -0.31,
-          "rfac": 0.03,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "POWERGRID",
-          "pre_c": 266.7,
-          "ltp": 265.85,
-          "pct": -0.32,
-          "rfac": 0.03,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "INOXWIND",
-          "pre_c": 48.35,
-          "ltp": 48.22,
-          "pct": -0.27,
-          "rfac": 0.02,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "NHPC",
-          "pre_c": 75.64,
-          "ltp": 75.52,
-          "pct": -0.16,
-          "rfac": 0.02,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "ABB",
-          "pre_c": 7535.0,
-          "ltp": 7541.5,
-          "pct": 0.09,
-          "rfac": 0.01,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "CGPOWER",
-          "pre_c": 803.3,
-          "ltp": 803.0,
-          "pct": -0.04,
-          "rfac": 0.01,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "PETRONET",
-          "pre_c": 332.5,
-          "ltp": 332.7,
-          "pct": 0.06,
-          "rfac": 0.01,
-          "sgn": "BULL"
-        }
-      ]
-    },
-    {
-      "sector": "PSU BANK",
-      "count": 7,
-      "up": 1,
-      "down": 6,
-      "up_pct": 14.3,
-      "avg_pct": -0.42,
-      "avg_rfac": 0.06,
-      "score": -0.42,
-      "stocks": [
-        {
-          "sym": "BANKINDIA",
-          "pre_c": 160.8,
-          "ltp": 159.99,
-          "pct": -0.5,
-          "rfac": 0.08,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "UNIONBANK",
-          "pre_c": 195.11,
-          "ltp": 193.8,
-          "pct": -0.67,
-          "rfac": 0.07,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "CANBK",
-          "pre_c": 124.17,
-          "ltp": 123.5,
-          "pct": -0.54,
-          "rfac": 0.06,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "PNB",
-          "pre_c": 141.22,
-          "ltp": 140.32,
-          "pct": -0.64,
-          "rfac": 0.06,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "SBIN",
-          "pre_c": 1083.0,
-          "ltp": 1078.6,
-          "pct": -0.41,
-          "rfac": 0.06,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "BANKBARODA",
-          "pre_c": 288.95,
-          "ltp": 288.05,
-          "pct": -0.31,
-          "rfac": 0.05,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "INDIANB",
-          "pre_c": 873.95,
-          "ltp": 875.0,
-          "pct": 0.12,
-          "rfac": 0.03,
-          "sgn": "BULL"
-        }
-      ]
-    },
-    {
+      "sym": "LUPIN",
+      "ltp": 2146.6,
+      "pct": -1.02,
+      "vol5m": 31.0,
+      "rfac": 2.13,
       "sector": "PHARMA",
-      "count": 16,
-      "up": 8,
-      "down": 8,
-      "up_pct": 50.0,
-      "avg_pct": 0.15,
-      "avg_rfac": 0.07,
-      "score": 0.38,
-      "stocks": [
-        {
-          "sym": "LUPIN",
-          "pre_c": 2168.7,
-          "ltp": 2186.6,
-          "pct": 0.83,
-          "rfac": 0.47,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "LAURUSLABS",
-          "pre_c": 2690.6,
-          "ltp": 2726.6,
-          "pct": 1.34,
-          "rfac": 0.32,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "DRREDDY",
-          "pre_c": 1327.0,
-          "ltp": 1330.8,
-          "pct": 0.29,
-          "rfac": 0.06,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "AUROPHARMA",
-          "pre_c": 1939.2,
-          "ltp": 1948.0,
-          "pct": 0.45,
-          "rfac": 0.04,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "BIOCON",
-          "pre_c": 434.8,
-          "ltp": 433.8,
-          "pct": -0.23,
-          "rfac": 0.04,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "CIPLA",
-          "pre_c": 1525.6,
-          "ltp": 1531.6,
-          "pct": 0.39,
-          "rfac": 0.03,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "FORTIS",
-          "pre_c": 893.75,
-          "ltp": 889.8,
-          "pct": -0.44,
-          "rfac": 0.03,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "ALKEM",
-          "pre_c": 5270.5,
-          "ltp": 5290.0,
-          "pct": 0.37,
-          "rfac": 0.02,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "APOLLOHOSP",
-          "pre_c": 9596.0,
-          "ltp": 9609.5,
-          "pct": 0.14,
-          "rfac": 0.02,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "MAXHEALTH",
-          "pre_c": 1136.5,
-          "ltp": 1134.8,
-          "pct": -0.15,
-          "rfac": 0.02,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "ZYDUSLIFE",
-          "pre_c": 1330.0,
-          "ltp": 1326.5,
-          "pct": -0.26,
-          "rfac": 0.02,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "SUNPHARMA",
-          "pre_c": 2160.0,
-          "ltp": 2156.0,
-          "pct": -0.19,
-          "rfac": 0.02,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "GLENMARK",
-          "pre_c": 3290.0,
-          "ltp": 3289.0,
-          "pct": -0.03,
-          "rfac": 0.01,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "DIVISLAB",
-          "pre_c": 12600.0,
-          "ltp": 12604.0,
-          "pct": 0.03,
-          "rfac": 0.01,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "MANKIND",
-          "pre_c": 2796.6,
-          "ltp": 2793.3,
-          "pct": -0.12,
-          "rfac": 0.01,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "TORNTPHARM",
-          "pre_c": 5124.5,
-          "ltp": 5120.0,
-          "pct": -0.09,
-          "rfac": 0.01,
-          "sgn": "BEAR"
-        }
-      ]
+      "sgn": "BEAR"
     },
     {
-      "sector": "REALTY",
-      "count": 7,
-      "up": 0,
-      "down": 7,
-      "up_pct": 0.0,
-      "avg_pct": -0.38,
-      "avg_rfac": 0.03,
-      "score": -0.38,
-      "stocks": [
-        {
-          "sym": "PHOENIXLTD",
-          "pre_c": 2237.0,
-          "ltp": 2223.4,
-          "pct": -0.61,
-          "rfac": 0.05,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "NBCC",
-          "pre_c": 71.87,
-          "ltp": 71.42,
-          "pct": -0.63,
-          "rfac": 0.05,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "GODREJPROP",
-          "pre_c": 1815.0,
-          "ltp": 1806.9,
-          "pct": -0.45,
-          "rfac": 0.03,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "PRESTIGE",
-          "pre_c": 1644.2,
-          "ltp": 1638.0,
-          "pct": -0.38,
-          "rfac": 0.03,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "DLF",
-          "pre_c": 791.1,
-          "ltp": 787.65,
-          "pct": -0.44,
-          "rfac": 0.03,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "OBEROIRLTY",
-          "pre_c": 1803.0,
-          "ltp": 1800.1,
-          "pct": -0.16,
-          "rfac": 0.02,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "LODHA",
-          "pre_c": 1250.0,
-          "ltp": 1249.7,
-          "pct": -0.02,
-          "rfac": 0.01,
-          "sgn": "BEAR"
-        }
-      ]
+      "sym": "CUB",
+      "ltp": 198.4,
+      "pct": 2.8,
+      "vol5m": 15.2,
+      "rfac": 2.03,
+      "sector": "OTHERS",
+      "sgn": "BULL"
     },
     {
+      "sym": "WAAREEENER",
+      "ltp": 2003.3,
+      "pct": 0.16,
+      "vol5m": 14.7,
+      "rfac": 1.92,
+      "sector": "ENERGY",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "ADANIENSOL",
+      "ltp": 1276.5,
+      "pct": 0.54,
+      "vol5m": 13.4,
+      "rfac": 2.25,
+      "sector": "ENERGY",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "PREMIERENE",
+      "ltp": 696.05,
+      "pct": 0.41,
+      "vol5m": 9.9,
+      "rfac": 1.03,
+      "sector": "ENERGY",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "ADANIENT",
+      "ltp": 2272.9,
+      "pct": 0.31,
+      "vol5m": 6.5,
+      "rfac": 1.37,
       "sector": "METAL",
-      "count": 11,
-      "up": 4,
-      "down": 7,
-      "up_pct": 36.4,
-      "avg_pct": -0.36,
-      "avg_rfac": 0.06,
-      "score": -0.35,
-      "stocks": [
-        {
-          "sym": "ADANIENT",
-          "pre_c": 2265.8,
-          "ltp": 2280.0,
-          "pct": 0.63,
-          "rfac": 0.17,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "VEDL",
-          "pre_c": 225.25,
-          "ltp": 222.62,
-          "pct": -1.17,
-          "rfac": 0.13,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "NATIONALUM",
-          "pre_c": 302.05,
-          "ltp": 296.85,
-          "pct": -1.72,
-          "rfac": 0.12,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "HINDZINC",
-          "pre_c": 536.5,
-          "ltp": 532.95,
-          "pct": -0.66,
-          "rfac": 0.05,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "NMDC",
-          "pre_c": 65.8,
-          "ltp": 65.54,
-          "pct": -0.4,
-          "rfac": 0.05,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "TATASTEEL",
-          "pre_c": 160.91,
-          "ltp": 160.42,
-          "pct": -0.3,
-          "rfac": 0.04,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "SAIL",
-          "pre_c": 153.94,
-          "ltp": 153.55,
-          "pct": -0.25,
-          "rfac": 0.03,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "JINDALSTEL",
-          "pre_c": 1092.3,
-          "ltp": 1088.8,
-          "pct": -0.32,
-          "rfac": 0.03,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "HINDALCO",
-          "pre_c": 920.0,
-          "ltp": 920.75,
-          "pct": 0.08,
-          "rfac": 0.02,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "JSWSTEEL",
-          "pre_c": 1300.5,
-          "ltp": 1302.2,
-          "pct": 0.13,
-          "rfac": 0.02,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "APLAPOLLO",
-          "pre_c": 1639.5,
-          "ltp": 1640.0,
-          "pct": 0.03,
-          "rfac": 0.01,
-          "sgn": "BULL"
-        }
-      ]
+      "sgn": "BULL"
     },
     {
-      "sector": "BANK",
-      "count": 17,
-      "up": 5,
-      "down": 12,
-      "up_pct": 29.4,
-      "avg_pct": -0.25,
-      "avg_rfac": 0.05,
-      "score": -0.25,
-      "stocks": [
-        {
-          "sym": "HDFCBANK",
-          "pre_c": 868.45,
-          "ltp": 868.5,
-          "pct": 0.01,
-          "rfac": 0.1,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "ICICIBANK",
-          "pre_c": 1624.4,
-          "ltp": 1626.0,
-          "pct": 0.1,
-          "rfac": 0.08,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "YESBANK",
-          "pre_c": 18.47,
-          "ltp": 18.4,
-          "pct": -0.38,
-          "rfac": 0.08,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "BANKINDIA",
-          "pre_c": 160.8,
-          "ltp": 159.99,
-          "pct": -0.5,
-          "rfac": 0.08,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "UNIONBANK",
-          "pre_c": 195.11,
-          "ltp": 193.8,
-          "pct": -0.67,
-          "rfac": 0.07,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "CANBK",
-          "pre_c": 124.17,
-          "ltp": 123.5,
-          "pct": -0.54,
-          "rfac": 0.06,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "PNB",
-          "pre_c": 141.22,
-          "ltp": 140.32,
-          "pct": -0.64,
-          "rfac": 0.06,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "SBIN",
-          "pre_c": 1083.0,
-          "ltp": 1078.6,
-          "pct": -0.41,
-          "rfac": 0.06,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "BANDHANBNK",
-          "pre_c": 152.85,
-          "ltp": 152.19,
-          "pct": -0.43,
-          "rfac": 0.05,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "BANKBARODA",
-          "pre_c": 288.95,
-          "ltp": 288.05,
-          "pct": -0.31,
-          "rfac": 0.05,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "RBLBANK",
-          "pre_c": 408.45,
-          "ltp": 406.2,
-          "pct": -0.55,
-          "rfac": 0.04,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "AXISBANK",
-          "pre_c": 1392.5,
-          "ltp": 1396.6,
-          "pct": 0.29,
-          "rfac": 0.03,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "KOTAKBANK",
-          "pre_c": 522.0,
-          "ltp": 520.4,
-          "pct": -0.31,
-          "rfac": 0.03,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "INDIANB",
-          "pre_c": 873.95,
-          "ltp": 875.0,
-          "pct": 0.12,
-          "rfac": 0.03,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "IDFCFIRSTB",
-          "pre_c": 80.25,
-          "ltp": 80.11,
-          "pct": -0.17,
-          "rfac": 0.02,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "FEDERALBNK",
-          "pre_c": 336.8,
-          "ltp": 337.65,
-          "pct": 0.25,
-          "rfac": 0.02,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "INDUSINDBK",
-          "pre_c": 995.65,
-          "ltp": 994.85,
-          "pct": -0.08,
-          "rfac": 0.0,
-          "sgn": "BEAR"
-        }
-      ]
+      "sym": "LAURUSLABS",
+      "ltp": 2798.0,
+      "pct": 3.99,
+      "vol5m": 6.1,
+      "rfac": 1.86,
+      "sector": "PHARMA",
+      "sgn": "BULL"
     },
+    {
+      "sym": "PGEL",
+      "ltp": 550.05,
+      "pct": 1.59,
+      "vol5m": 5.9,
+      "rfac": 0.9,
+      "sector": "OTHERS",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "AMBUJACEM",
+      "ltp": 323.55,
+      "pct": -0.22,
+      "vol5m": 5.9,
+      "rfac": 0.7,
+      "sector": "CEMENT",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "VMM",
+      "ltp": 83.24,
+      "pct": -2.38,
+      "vol5m": 5.1,
+      "rfac": 0.93,
+      "sector": "FMCG",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "SUZLON",
+      "ltp": 31.74,
+      "pct": -0.75,
+      "vol5m": 5.0,
+      "rfac": 0.71,
+      "sector": "ENERGY",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "INDIANB",
+      "ltp": 881.65,
+      "pct": 0.88,
+      "vol5m": 4.8,
+      "rfac": 0.72,
+      "sector": "PSU BANK",
+      "sgn": "BULL"
+    },
+    {
+      "sym": "IRFC",
+      "ltp": 75.55,
+      "pct": -1.09,
+      "vol5m": 4.5,
+      "rfac": 0.65,
+      "sector": "OTHERS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "CROMPTON",
+      "ltp": 224.38,
+      "pct": -0.94,
+      "vol5m": 4.0,
+      "rfac": 0.62,
+      "sector": "CAP GOODS",
+      "sgn": "BEAR"
+    },
+    {
+      "sym": "SHREECEM",
+      "ltp": 22220.0,
+      "pct": -1.0,
+      "vol5m": 4.0,
+      "rfac": 0.57,
+      "sector": "CEMENT",
+      "sgn": "BEAR"
+    }
+  ],
+  "sector_scope": [
     {
       "sector": "FMCG",
       "count": 16,
-      "up": 7,
-      "down": 9,
-      "up_pct": 43.8,
-      "avg_pct": -0.18,
-      "avg_rfac": 0.04,
-      "score": -0.2,
+      "up": 3,
+      "down": 13,
+      "up_pct": 18.8,
+      "avg_pct": -0.66,
+      "avg_rfac": 0.36,
+      "score": -0.91,
       "stocks": [
-        {
-          "sym": "ETERNAL",
-          "pre_c": 401.4,
-          "ltp": 398.25,
-          "pct": -0.78,
-          "rfac": 0.15,
-          "sgn": "BEAR"
-        },
         {
           "sym": "VMM",
           "pre_c": 85.27,
-          "ltp": 84.38,
-          "pct": -1.04,
-          "rfac": 0.12,
+          "ltp": 83.24,
+          "pct": -2.38,
+          "rfac": 0.93,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "ETERNAL",
+          "pre_c": 401.4,
+          "ltp": 397.85,
+          "pct": -0.88,
+          "rfac": 0.73,
           "sgn": "BEAR"
         },
         {
           "sym": "SWIGGY",
           "pre_c": 212.99,
-          "ltp": 211.13,
-          "pct": -0.87,
-          "rfac": 0.07,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "UNITDSPR",
-          "pre_c": 1402.8,
-          "ltp": 1411.3,
-          "pct": 0.61,
-          "rfac": 0.04,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "VBL",
-          "pre_c": 428.0,
-          "ltp": 426.05,
-          "pct": -0.46,
-          "rfac": 0.04,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "HINDUNILVR",
-          "pre_c": 2175.3,
-          "ltp": 2165.7,
-          "pct": -0.44,
-          "rfac": 0.03,
+          "ltp": 209.81,
+          "pct": -1.49,
+          "rfac": 0.43,
           "sgn": "BEAR"
         },
         {
           "sym": "PATANJALI",
           "pre_c": 306.0,
-          "ltp": 306.35,
-          "pct": 0.11,
-          "rfac": 0.03,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "ITC",
-          "pre_c": 301.0,
-          "ltp": 301.7,
-          "pct": 0.23,
-          "rfac": 0.03,
-          "sgn": "BULL"
+          "ltp": 305.75,
+          "pct": -0.08,
+          "rfac": 0.41,
+          "sgn": "BEAR"
         },
         {
           "sym": "JUBLFOOD",
           "pre_c": 430.0,
-          "ltp": 428.25,
-          "pct": -0.41,
-          "rfac": 0.03,
+          "ltp": 423.4,
+          "pct": -1.53,
+          "rfac": 0.41,
           "sgn": "BEAR"
         },
         {
-          "sym": "TATACONSUM",
-          "pre_c": 1154.9,
-          "ltp": 1150.6,
-          "pct": -0.37,
-          "rfac": 0.03,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "BRITANNIA",
-          "pre_c": 4837.0,
-          "ltp": 4849.0,
-          "pct": 0.25,
-          "rfac": 0.02,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "NESTLEIND",
-          "pre_c": 1310.0,
-          "ltp": 1311.0,
-          "pct": 0.08,
-          "rfac": 0.02,
+          "sym": "VBL",
+          "pre_c": 428.0,
+          "ltp": 428.6,
+          "pct": 0.14,
+          "rfac": 0.38,
           "sgn": "BULL"
         },
         {
           "sym": "MARICO",
           "pre_c": 950.0,
-          "ltp": 952.0,
-          "pct": 0.21,
-          "rfac": 0.02,
+          "ltp": 944.65,
+          "pct": -0.56,
+          "rfac": 0.37,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "NESTLEIND",
+          "pre_c": 1310.0,
+          "ltp": 1306.5,
+          "pct": -0.27,
+          "rfac": 0.34,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "ITC",
+          "pre_c": 301.0,
+          "ltp": 301.1,
+          "pct": 0.03,
+          "rfac": 0.28,
           "sgn": "BULL"
         },
         {
-          "sym": "GODREJCP",
-          "pre_c": 876.0,
-          "ltp": 877.35,
-          "pct": 0.15,
-          "rfac": 0.01,
-          "sgn": "BULL"
+          "sym": "TATACONSUM",
+          "pre_c": 1154.9,
+          "ltp": 1142.5,
+          "pct": -1.07,
+          "rfac": 0.28,
+          "sgn": "BEAR"
         },
         {
           "sym": "COLPAL",
           "pre_c": 1685.0,
-          "ltp": 1685.0,
-          "pct": 0.0,
-          "rfac": 0.0,
+          "ltp": 1679.6,
+          "pct": -0.32,
+          "rfac": 0.26,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "GODREJCP",
+          "pre_c": 876.0,
+          "ltp": 872.0,
+          "pct": -0.46,
+          "rfac": 0.22,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "HINDUNILVR",
+          "pre_c": 2175.3,
+          "ltp": 2153.7,
+          "pct": -0.99,
+          "rfac": 0.22,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "UNITDSPR",
+          "pre_c": 1402.8,
+          "ltp": 1403.3,
+          "pct": 0.04,
+          "rfac": 0.21,
           "sgn": "BULL"
         },
         {
           "sym": "DABUR",
           "pre_c": 387.25,
-          "ltp": 387.0,
-          "pct": -0.06,
-          "rfac": 0.0,
-          "sgn": "BEAR"
-        }
-      ]
-    },
-    {
-      "sector": "FIN SERVICE",
-      "count": 21,
-      "up": 5,
-      "down": 16,
-      "up_pct": 23.8,
-      "avg_pct": -0.16,
-      "avg_rfac": 0.04,
-      "score": -0.17,
-      "stocks": [
-        {
-          "sym": "JIOFIN",
-          "pre_c": 204.5,
-          "ltp": 204.12,
-          "pct": -0.19,
-          "rfac": 0.13,
+          "ltp": 385.2,
+          "pct": -0.53,
+          "rfac": 0.16,
           "sgn": "BEAR"
         },
         {
-          "sym": "PFC",
-          "pre_c": 308.4,
-          "ltp": 305.95,
-          "pct": -0.79,
-          "rfac": 0.12,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "BAJFINANCE",
-          "pre_c": 1085.0,
-          "ltp": 1080.2,
-          "pct": -0.44,
-          "rfac": 0.08,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "SHRIRAMFIN",
-          "pre_c": 883.9,
-          "ltp": 876.25,
-          "pct": -0.87,
-          "rfac": 0.08,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "ABCAPITAL",
-          "pre_c": 405.95,
-          "ltp": 403.2,
-          "pct": -0.68,
-          "rfac": 0.06,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "ICICIGI",
-          "pre_c": 1638.0,
-          "ltp": 1647.0,
-          "pct": 0.55,
-          "rfac": 0.04,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "MCX",
-          "pre_c": 4054.2,
-          "ltp": 4066.7,
-          "pct": 0.31,
-          "rfac": 0.04,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "360ONE",
-          "pre_c": 1267.9,
-          "ltp": 1262.1,
-          "pct": -0.46,
-          "rfac": 0.03,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "CDSL",
-          "pre_c": 1403.6,
-          "ltp": 1399.4,
-          "pct": -0.3,
-          "rfac": 0.03,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "LICHSGFIN",
-          "pre_c": 549.5,
-          "ltp": 551.9,
-          "pct": 0.44,
-          "rfac": 0.03,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "MUTHOOTFIN",
-          "pre_c": 2463.7,
-          "ltp": 2451.4,
-          "pct": -0.5,
-          "rfac": 0.03,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "SBILIFE",
-          "pre_c": 1791.2,
-          "ltp": 1786.1,
-          "pct": -0.28,
-          "rfac": 0.03,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "BSE",
-          "pre_c": 4288.0,
-          "ltp": 4284.7,
-          "pct": -0.08,
-          "rfac": 0.02,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "HDFCLIFE",
-          "pre_c": 590.3,
-          "ltp": 591.85,
-          "pct": 0.26,
-          "rfac": 0.02,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "MANAPPURAM",
-          "pre_c": 246.9,
-          "ltp": 246.85,
-          "pct": -0.02,
-          "rfac": 0.02,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "BAJAJFINSV",
-          "pre_c": 1835.0,
-          "ltp": 1832.0,
-          "pct": -0.16,
-          "rfac": 0.01,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "CHOLAFIN",
-          "pre_c": 1743.0,
-          "ltp": 1743.0,
-          "pct": 0.0,
-          "rfac": 0.01,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "ANGELONE",
-          "pre_c": 397.4,
-          "ltp": 397.15,
-          "pct": -0.06,
-          "rfac": 0.01,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "LTF",
-          "pre_c": 263.95,
-          "ltp": 264.0,
-          "pct": 0.02,
-          "rfac": 0.01,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "RECLTD",
-          "pre_c": 279.35,
-          "ltp": 279.3,
-          "pct": -0.02,
-          "rfac": 0.01,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "PNBHOUSING",
-          "pre_c": 1089.0,
-          "ltp": 1087.0,
-          "pct": -0.18,
-          "rfac": 0.01,
-          "sgn": "BEAR"
-        }
-      ]
-    },
-    {
-      "sector": "AUTO",
-      "count": 14,
-      "up": 3,
-      "down": 11,
-      "up_pct": 21.4,
-      "avg_pct": -0.16,
-      "avg_rfac": 0.03,
-      "score": -0.16,
-      "stocks": [
-        {
-          "sym": "BOSCHLTD",
-          "pre_c": 56600.0,
-          "ltp": 56585.0,
-          "pct": -0.03,
+          "sym": "BRITANNIA",
+          "pre_c": 4837.0,
+          "ltp": 4824.8,
+          "pct": -0.25,
           "rfac": 0.07,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "M&M",
-          "pre_c": 3484.6,
-          "ltp": 3469.5,
-          "pct": -0.43,
-          "rfac": 0.05,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "TMPV",
-          "pre_c": 251.15,
-          "ltp": 250.3,
-          "pct": -0.34,
-          "rfac": 0.05,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "MARUTI",
-          "pre_c": 13639.0,
-          "ltp": 13587.0,
-          "pct": -0.38,
-          "rfac": 0.04,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "UNOMINDA",
-          "pre_c": 1339.2,
-          "ltp": 1334.7,
-          "pct": -0.34,
-          "rfac": 0.04,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "HEROMOTOCO",
-          "pre_c": 5314.0,
-          "ltp": 5287.5,
-          "pct": -0.5,
-          "rfac": 0.03,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "MOTHERSON",
-          "pre_c": 164.79,
-          "ltp": 164.28,
-          "pct": -0.31,
-          "rfac": 0.03,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "EICHERMOT",
-          "pre_c": 8363.0,
-          "ltp": 8395.5,
-          "pct": 0.39,
-          "rfac": 0.03,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "SONACOMS",
-          "pre_c": 985.0,
-          "ltp": 982.3,
-          "pct": -0.27,
-          "rfac": 0.03,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "ASHOKLEY",
-          "pre_c": 144.05,
-          "ltp": 143.9,
-          "pct": -0.1,
-          "rfac": 0.02,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "BHARATFORG",
-          "pre_c": 1880.0,
-          "ltp": 1881.0,
-          "pct": 0.05,
-          "rfac": 0.01,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "BAJAJ-AUTO",
-          "pre_c": 10380.0,
-          "ltp": 10375.0,
-          "pct": -0.05,
-          "rfac": 0.01,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "TIINDIA",
-          "pre_c": 2062.4,
-          "ltp": 2062.4,
-          "pct": 0.0,
-          "rfac": 0.01,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "TVSMOTOR",
-          "pre_c": 4258.0,
-          "ltp": 4260.5,
-          "pct": 0.06,
-          "rfac": 0.01,
-          "sgn": "BULL"
-        }
-      ]
-    },
-    {
-      "sector": "CAP GOODS",
-      "count": 15,
-      "up": 6,
-      "down": 9,
-      "up_pct": 40.0,
-      "avg_pct": -0.12,
-      "avg_rfac": 0.04,
-      "score": -0.14,
-      "stocks": [
-        {
-          "sym": "CROMPTON",
-          "pre_c": 226.5,
-          "ltp": 223.82,
-          "pct": -1.18,
-          "rfac": 0.13,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "HAL",
-          "pre_c": 5762.5,
-          "ltp": 5777.0,
-          "pct": 0.25,
-          "rfac": 0.11,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "MAZDOCK",
-          "pre_c": 1904.0,
-          "ltp": 1900.8,
-          "pct": -0.17,
-          "rfac": 0.06,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "HAVELLS",
-          "pre_c": 1052.0,
-          "ltp": 1056.7,
-          "pct": 0.45,
-          "rfac": 0.04,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "DIXON",
-          "pre_c": 12740.0,
-          "ltp": 12705.0,
-          "pct": -0.27,
-          "rfac": 0.04,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "LT",
-          "pre_c": 4290.0,
-          "ltp": 4292.0,
-          "pct": 0.05,
-          "rfac": 0.04,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "VOLTAS",
-          "pre_c": 1176.3,
-          "ltp": 1170.8,
-          "pct": -0.47,
-          "rfac": 0.04,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "BEL",
-          "pre_c": 426.15,
-          "ltp": 425.75,
-          "pct": -0.09,
-          "rfac": 0.04,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "COCHINSHIP",
-          "pre_c": 1089.5,
-          "ltp": 1087.0,
-          "pct": -0.23,
-          "rfac": 0.03,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "BDL",
-          "pre_c": 1139.6,
-          "ltp": 1140.3,
-          "pct": 0.06,
-          "rfac": 0.03,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "POLYCAB",
-          "pre_c": 7350.0,
-          "ltp": 7340.0,
-          "pct": -0.14,
-          "rfac": 0.02,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "SOLARINDS",
-          "pre_c": 19910.0,
-          "ltp": 19900.0,
-          "pct": -0.05,
-          "rfac": 0.02,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "KEI",
-          "pre_c": 3697.0,
-          "ltp": 3698.0,
-          "pct": 0.03,
-          "rfac": 0.01,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "CUMMINSIND",
-          "pre_c": 4331.1,
-          "ltp": 4331.2,
-          "pct": 0.0,
-          "rfac": 0.0,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "BLUESTARCO",
-          "pre_c": 1689.6,
-          "ltp": 1689.6,
-          "pct": 0.0,
-          "rfac": 0.0,
-          "sgn": "BULL"
-        }
-      ]
-    },
-    {
-      "sector": "PVT BANK",
-      "count": 10,
-      "up": 4,
-      "down": 6,
-      "up_pct": 40.0,
-      "avg_pct": -0.13,
-      "avg_rfac": 0.04,
-      "score": -0.13,
-      "stocks": [
-        {
-          "sym": "HDFCBANK",
-          "pre_c": 868.45,
-          "ltp": 868.5,
-          "pct": 0.01,
-          "rfac": 0.1,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "ICICIBANK",
-          "pre_c": 1624.4,
-          "ltp": 1626.0,
-          "pct": 0.1,
-          "rfac": 0.08,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "YESBANK",
-          "pre_c": 18.47,
-          "ltp": 18.4,
-          "pct": -0.38,
-          "rfac": 0.08,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "BANDHANBNK",
-          "pre_c": 152.85,
-          "ltp": 152.19,
-          "pct": -0.43,
-          "rfac": 0.05,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "RBLBANK",
-          "pre_c": 408.45,
-          "ltp": 406.2,
-          "pct": -0.55,
-          "rfac": 0.04,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "AXISBANK",
-          "pre_c": 1392.5,
-          "ltp": 1396.6,
-          "pct": 0.29,
-          "rfac": 0.03,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "KOTAKBANK",
-          "pre_c": 522.0,
-          "ltp": 520.4,
-          "pct": -0.31,
-          "rfac": 0.03,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "IDFCFIRSTB",
-          "pre_c": 80.25,
-          "ltp": 80.11,
-          "pct": -0.17,
-          "rfac": 0.02,
-          "sgn": "BEAR"
-        },
-        {
-          "sym": "FEDERALBNK",
-          "pre_c": 336.8,
-          "ltp": 337.65,
-          "pct": 0.25,
-          "rfac": 0.02,
-          "sgn": "BULL"
-        },
-        {
-          "sym": "INDUSINDBK",
-          "pre_c": 995.65,
-          "ltp": 994.85,
-          "pct": -0.08,
-          "rfac": 0.0,
           "sgn": "BEAR"
         }
       ]
@@ -2985,43 +2476,1447 @@
     {
       "sector": "CEMENT",
       "count": 4,
-      "up": 2,
-      "down": 2,
-      "up_pct": 50.0,
-      "avg_pct": -0.01,
-      "avg_rfac": 0.04,
-      "score": -0.01,
+      "up": 0,
+      "down": 4,
+      "up_pct": 0.0,
+      "avg_pct": -0.63,
+      "avg_rfac": 0.49,
+      "score": -0.6,
       "stocks": [
-        {
-          "sym": "ULTRACEMCO",
-          "pre_c": 11790.0,
-          "ltp": 11732.0,
-          "pct": -0.49,
-          "rfac": 0.06,
-          "sgn": "BEAR"
-        },
         {
           "sym": "AMBUJACEM",
           "pre_c": 324.25,
-          "ltp": 325.1,
-          "pct": 0.26,
-          "rfac": 0.05,
-          "sgn": "BULL"
+          "ltp": 323.55,
+          "pct": -0.22,
+          "rfac": 0.7,
+          "sgn": "BEAR"
         },
         {
           "sym": "SHREECEM",
           "pre_c": 22445.0,
-          "ltp": 22500.0,
-          "pct": 0.25,
-          "rfac": 0.02,
-          "sgn": "BULL"
+          "ltp": 22220.0,
+          "pct": -1.0,
+          "rfac": 0.57,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "ULTRACEMCO",
+          "pre_c": 11790.0,
+          "ltp": 11711.0,
+          "pct": -0.67,
+          "rfac": 0.4,
+          "sgn": "BEAR"
         },
         {
           "sym": "GRASIM",
           "pre_c": 3109.8,
-          "ltp": 3108.6,
+          "ltp": 3090.4,
+          "pct": -0.62,
+          "rfac": 0.28,
+          "sgn": "BEAR"
+        }
+      ]
+    },
+    {
+      "sector": "PHARMA",
+      "count": 16,
+      "up": 6,
+      "down": 10,
+      "up_pct": 37.5,
+      "avg_pct": 0.01,
+      "avg_rfac": 0.54,
+      "score": 0.53,
+      "stocks": [
+        {
+          "sym": "LUPIN",
+          "pre_c": 2168.7,
+          "ltp": 2146.6,
+          "pct": -1.02,
+          "rfac": 2.13,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "LAURUSLABS",
+          "pre_c": 2690.6,
+          "ltp": 2798.0,
+          "pct": 3.99,
+          "rfac": 1.86,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "BIOCON",
+          "pre_c": 434.8,
+          "ltp": 433.5,
+          "pct": -0.3,
+          "rfac": 0.5,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "AUROPHARMA",
+          "pre_c": 1939.2,
+          "ltp": 1956.2,
+          "pct": 0.88,
+          "rfac": 0.49,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "GLENMARK",
+          "pre_c": 3290.0,
+          "ltp": 3299.4,
+          "pct": 0.29,
+          "rfac": 0.45,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "CIPLA",
+          "pre_c": 1525.6,
+          "ltp": 1527.3,
+          "pct": 0.11,
+          "rfac": 0.39,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "DRREDDY",
+          "pre_c": 1327.0,
+          "ltp": 1326.0,
+          "pct": -0.08,
+          "rfac": 0.37,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "APOLLOHOSP",
+          "pre_c": 9596.0,
+          "ltp": 9611.5,
+          "pct": 0.16,
+          "rfac": 0.36,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "TORNTPHARM",
+          "pre_c": 5124.5,
+          "ltp": 5089.5,
+          "pct": -0.68,
+          "rfac": 0.36,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "ALKEM",
+          "pre_c": 5270.5,
+          "ltp": 5244.0,
+          "pct": -0.5,
+          "rfac": 0.33,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "SUNPHARMA",
+          "pre_c": 2160.0,
+          "ltp": 2153.0,
+          "pct": -0.32,
+          "rfac": 0.33,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "FORTIS",
+          "pre_c": 893.75,
+          "ltp": 884.3,
+          "pct": -1.06,
+          "rfac": 0.3,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "MAXHEALTH",
+          "pre_c": 1136.5,
+          "ltp": 1126.0,
+          "pct": -0.92,
+          "rfac": 0.25,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "MANKIND",
+          "pre_c": 2796.6,
+          "ltp": 2789.7,
+          "pct": -0.25,
+          "rfac": 0.22,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "DIVISLAB",
+          "pre_c": 12600.0,
+          "ltp": 12649.0,
+          "pct": 0.39,
+          "rfac": 0.19,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "ZYDUSLIFE",
+          "pre_c": 1330.0,
+          "ltp": 1322.0,
+          "pct": -0.6,
+          "rfac": 0.18,
+          "sgn": "BEAR"
+        }
+      ]
+    },
+    {
+      "sector": "FIN SERVICE",
+      "count": 21,
+      "up": 3,
+      "down": 18,
+      "up_pct": 14.3,
+      "avg_pct": -0.37,
+      "avg_rfac": 0.34,
+      "score": -0.45,
+      "stocks": [
+        {
+          "sym": "JIOFIN",
+          "pre_c": 204.5,
+          "ltp": 203.75,
+          "pct": -0.37,
+          "rfac": 0.8,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "PFC",
+          "pre_c": 308.4,
+          "ltp": 304.3,
+          "pct": -1.33,
+          "rfac": 0.78,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "SBILIFE",
+          "pre_c": 1791.2,
+          "ltp": 1781.5,
+          "pct": -0.54,
+          "rfac": 0.62,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "RECLTD",
+          "pre_c": 279.35,
+          "ltp": 277.6,
+          "pct": -0.63,
+          "rfac": 0.56,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "CHOLAFIN",
+          "pre_c": 1743.0,
+          "ltp": 1733.2,
+          "pct": -0.56,
+          "rfac": 0.51,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "BSE",
+          "pre_c": 4288.0,
+          "ltp": 4296.5,
+          "pct": 0.2,
+          "rfac": 0.42,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "SHRIRAMFIN",
+          "pre_c": 883.9,
+          "ltp": 882.35,
+          "pct": -0.18,
+          "rfac": 0.35,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "MCX",
+          "pre_c": 4054.2,
+          "ltp": 4045.0,
+          "pct": -0.23,
+          "rfac": 0.31,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "BAJFINANCE",
+          "pre_c": 1085.0,
+          "ltp": 1084.0,
+          "pct": -0.09,
+          "rfac": 0.31,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "PNBHOUSING",
+          "pre_c": 1089.0,
+          "ltp": 1084.7,
+          "pct": -0.39,
+          "rfac": 0.3,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "BAJAJFINSV",
+          "pre_c": 1835.0,
+          "ltp": 1833.8,
+          "pct": -0.07,
+          "rfac": 0.29,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "CDSL",
+          "pre_c": 1403.6,
+          "ltp": 1395.7,
+          "pct": -0.56,
+          "rfac": 0.26,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "LICHSGFIN",
+          "pre_c": 549.5,
+          "ltp": 549.9,
+          "pct": 0.07,
+          "rfac": 0.24,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "ABCAPITAL",
+          "pre_c": 405.95,
+          "ltp": 403.3,
+          "pct": -0.65,
+          "rfac": 0.23,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "HDFCLIFE",
+          "pre_c": 590.3,
+          "ltp": 589.5,
+          "pct": -0.14,
+          "rfac": 0.23,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "MANAPPURAM",
+          "pre_c": 246.9,
+          "ltp": 244.85,
+          "pct": -0.83,
+          "rfac": 0.23,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "LTF",
+          "pre_c": 263.95,
+          "ltp": 262.6,
+          "pct": -0.51,
+          "rfac": 0.23,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "ANGELONE",
+          "pre_c": 397.4,
+          "ltp": 397.35,
+          "pct": -0.01,
+          "rfac": 0.16,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "MUTHOOTFIN",
+          "pre_c": 2463.7,
+          "ltp": 2445.4,
+          "pct": -0.74,
+          "rfac": 0.16,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "360ONE",
+          "pre_c": 1267.9,
+          "ltp": 1265.1,
+          "pct": -0.22,
+          "rfac": 0.13,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "ICICIGI",
+          "pre_c": 1638.0,
+          "ltp": 1639.7,
+          "pct": 0.1,
+          "rfac": 0.1,
+          "sgn": "BULL"
+        }
+      ]
+    },
+    {
+      "sector": "CAP GOODS",
+      "count": 15,
+      "up": 3,
+      "down": 12,
+      "up_pct": 20.0,
+      "avg_pct": -0.32,
+      "avg_rfac": 0.42,
+      "score": -0.41,
+      "stocks": [
+        {
+          "sym": "HAL",
+          "pre_c": 5762.5,
+          "ltp": 5762.0,
+          "pct": -0.01,
+          "rfac": 0.91,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "COCHINSHIP",
+          "pre_c": 1089.5,
+          "ltp": 1078.1,
+          "pct": -1.05,
+          "rfac": 0.68,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "CROMPTON",
+          "pre_c": 226.5,
+          "ltp": 224.38,
+          "pct": -0.94,
+          "rfac": 0.62,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "SOLARINDS",
+          "pre_c": 19910.0,
+          "ltp": 19815.0,
+          "pct": -0.48,
+          "rfac": 0.57,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "MAZDOCK",
+          "pre_c": 1904.0,
+          "ltp": 1883.2,
+          "pct": -1.09,
+          "rfac": 0.52,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "BDL",
+          "pre_c": 1139.6,
+          "ltp": 1128.2,
+          "pct": -1.0,
+          "rfac": 0.44,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "BEL",
+          "pre_c": 426.15,
+          "ltp": 425.25,
+          "pct": -0.21,
+          "rfac": 0.42,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "VOLTAS",
+          "pre_c": 1176.3,
+          "ltp": 1185.2,
+          "pct": 0.76,
+          "rfac": 0.32,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "KEI",
+          "pre_c": 3697.0,
+          "ltp": 3689.6,
+          "pct": -0.2,
+          "rfac": 0.29,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "POLYCAB",
+          "pre_c": 7350.0,
+          "ltp": 7323.0,
+          "pct": -0.37,
+          "rfac": 0.29,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "LT",
+          "pre_c": 4290.0,
+          "ltp": 4295.1,
+          "pct": 0.12,
+          "rfac": 0.29,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "BLUESTARCO",
+          "pre_c": 1689.6,
+          "ltp": 1696.3,
+          "pct": 0.4,
+          "rfac": 0.28,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "CUMMINSIND",
+          "pre_c": 4331.1,
+          "ltp": 4327.1,
+          "pct": -0.09,
+          "rfac": 0.27,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "DIXON",
+          "pre_c": 12740.0,
+          "ltp": 12709.0,
+          "pct": -0.24,
+          "rfac": 0.24,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "HAVELLS",
+          "pre_c": 1052.0,
+          "ltp": 1048.0,
+          "pct": -0.38,
+          "rfac": 0.16,
+          "sgn": "BEAR"
+        }
+      ]
+    },
+    {
+      "sector": "PVT BANK",
+      "count": 10,
+      "up": 1,
+      "down": 9,
+      "up_pct": 10.0,
+      "avg_pct": -0.37,
+      "avg_rfac": 0.41,
+      "score": -0.41,
+      "stocks": [
+        {
+          "sym": "YESBANK",
+          "pre_c": 18.47,
+          "ltp": 18.4,
+          "pct": -0.38,
+          "rfac": 0.81,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "BANDHANBNK",
+          "pre_c": 152.85,
+          "ltp": 151.17,
+          "pct": -1.1,
+          "rfac": 0.51,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "HDFCBANK",
+          "pre_c": 868.45,
+          "ltp": 865.0,
+          "pct": -0.4,
+          "rfac": 0.49,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "KOTAKBANK",
+          "pre_c": 522.0,
+          "ltp": 517.3,
+          "pct": -0.9,
+          "rfac": 0.4,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "AXISBANK",
+          "pre_c": 1392.5,
+          "ltp": 1391.1,
+          "pct": -0.1,
+          "rfac": 0.39,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "ICICIBANK",
+          "pre_c": 1624.4,
+          "ltp": 1623.5,
+          "pct": -0.06,
+          "rfac": 0.37,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "FEDERALBNK",
+          "pre_c": 336.8,
+          "ltp": 336.9,
+          "pct": 0.03,
+          "rfac": 0.32,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "INDUSINDBK",
+          "pre_c": 995.65,
+          "ltp": 992.5,
+          "pct": -0.32,
+          "rfac": 0.31,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "RBLBANK",
+          "pre_c": 408.45,
+          "ltp": 406.55,
+          "pct": -0.47,
+          "rfac": 0.27,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "IDFCFIRSTB",
+          "pre_c": 80.25,
+          "ltp": 80.24,
+          "pct": -0.01,
+          "rfac": 0.26,
+          "sgn": "BEAR"
+        }
+      ]
+    },
+    {
+      "sector": "ENERGY",
+      "count": 29,
+      "up": 5,
+      "down": 24,
+      "up_pct": 17.2,
+      "avg_pct": -0.54,
+      "avg_rfac": 0.5,
+      "score": -0.36,
+      "stocks": [
+        {
+          "sym": "ADANIENSOL",
+          "pre_c": 1269.7,
+          "ltp": 1276.5,
+          "pct": 0.54,
+          "rfac": 2.25,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "WAAREEENER",
+          "pre_c": 2000.0,
+          "ltp": 2003.3,
+          "pct": 0.16,
+          "rfac": 1.92,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "PREMIERENE",
+          "pre_c": 693.2,
+          "ltp": 696.05,
+          "pct": 0.41,
+          "rfac": 1.03,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "SUZLON",
+          "pre_c": 31.98,
+          "ltp": 31.74,
+          "pct": -0.75,
+          "rfac": 0.71,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "GAIL",
+          "pre_c": 186.5,
+          "ltp": 181.04,
+          "pct": -2.93,
+          "rfac": 0.67,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "INOXWIND",
+          "pre_c": 48.35,
+          "ltp": 47.93,
+          "pct": -0.87,
+          "rfac": 0.6,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "APARINDS",
+          "pre_c": 15635.0,
+          "ltp": 15530.0,
+          "pct": -0.67,
+          "rfac": 0.54,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "ADANIGREEN",
+          "pre_c": 1094.7,
+          "ltp": 1090.9,
+          "pct": -0.35,
+          "rfac": 0.47,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "POWERINDIA",
+          "pre_c": 31860.0,
+          "ltp": 31585.0,
+          "pct": -0.86,
+          "rfac": 0.43,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "BPCL",
+          "pre_c": 297.0,
+          "ltp": 293.35,
+          "pct": -1.23,
+          "rfac": 0.4,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "SIEMENS",
+          "pre_c": 3799.6,
+          "ltp": 3785.3,
+          "pct": -0.38,
+          "rfac": 0.4,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "IOC",
+          "pre_c": 144.0,
+          "ltp": 142.85,
+          "pct": -0.8,
+          "rfac": 0.37,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "ONGC",
+          "pre_c": 216.87,
+          "ltp": 215.18,
+          "pct": -0.78,
+          "rfac": 0.37,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "BHEL",
+          "pre_c": 452.4,
+          "ltp": 448.8,
+          "pct": -0.8,
+          "rfac": 0.35,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "GVT&D",
+          "pre_c": 4245.5,
+          "ltp": 4225.0,
+          "pct": -0.48,
+          "rfac": 0.35,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "RELIANCE",
+          "pre_c": 1235.5,
+          "ltp": 1227.9,
+          "pct": -0.62,
+          "rfac": 0.33,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "ABB",
+          "pre_c": 7535.0,
+          "ltp": 7558.0,
+          "pct": 0.31,
+          "rfac": 0.32,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "OIL",
+          "pre_c": 425.5,
+          "ltp": 420.8,
+          "pct": -1.1,
+          "rfac": 0.32,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "CGPOWER",
+          "pre_c": 803.3,
+          "ltp": 799.25,
+          "pct": -0.5,
+          "rfac": 0.31,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "TATAPOWER",
+          "pre_c": 324.4,
+          "ltp": 322.65,
+          "pct": -0.54,
+          "rfac": 0.31,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "NHPC",
+          "pre_c": 75.64,
+          "ltp": 75.57,
+          "pct": -0.09,
+          "rfac": 0.3,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "HINDPETRO",
+          "pre_c": 390.25,
+          "ltp": 387.25,
+          "pct": -0.77,
+          "rfac": 0.28,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "NTPC",
+          "pre_c": 319.05,
+          "ltp": 317.4,
+          "pct": -0.52,
+          "rfac": 0.25,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "JSWENERGY",
+          "pre_c": 485.85,
+          "ltp": 480.8,
+          "pct": -1.04,
+          "rfac": 0.22,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "PETRONET",
+          "pre_c": 332.5,
+          "ltp": 333.45,
+          "pct": 0.29,
+          "rfac": 0.2,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "COALINDIA",
+          "pre_c": 386.9,
+          "ltp": 384.8,
+          "pct": -0.54,
+          "rfac": 0.18,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "ADANIPOWER",
+          "pre_c": 186.83,
+          "ltp": 186.72,
+          "pct": -0.06,
+          "rfac": 0.18,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "POWERGRID",
+          "pre_c": 266.7,
+          "ltp": 266.4,
+          "pct": -0.11,
+          "rfac": 0.17,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "ENRIN",
+          "pre_c": 3461.7,
+          "ltp": 3442.4,
+          "pct": -0.56,
+          "rfac": 0.13,
+          "sgn": "BEAR"
+        }
+      ]
+    },
+    {
+      "sector": "AUTO",
+      "count": 14,
+      "up": 2,
+      "down": 12,
+      "up_pct": 14.3,
+      "avg_pct": -0.34,
+      "avg_rfac": 0.31,
+      "score": -0.33,
+      "stocks": [
+        {
+          "sym": "BOSCHLTD",
+          "pre_c": 56600.0,
+          "ltp": 56310.0,
+          "pct": -0.51,
+          "rfac": 0.57,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "M&M",
+          "pre_c": 3484.6,
+          "ltp": 3498.2,
+          "pct": 0.39,
+          "rfac": 0.49,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "TMPV",
+          "pre_c": 251.15,
+          "ltp": 249.45,
+          "pct": -0.68,
+          "rfac": 0.4,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "SONACOMS",
+          "pre_c": 985.0,
+          "ltp": 979.15,
+          "pct": -0.59,
+          "rfac": 0.33,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "UNOMINDA",
+          "pre_c": 1339.2,
+          "ltp": 1333.0,
+          "pct": -0.46,
+          "rfac": 0.32,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "TIINDIA",
+          "pre_c": 2062.4,
+          "ltp": 2056.4,
+          "pct": -0.29,
+          "rfac": 0.31,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "ASHOKLEY",
+          "pre_c": 144.05,
+          "ltp": 144.04,
+          "pct": -0.01,
+          "rfac": 0.28,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "BAJAJ-AUTO",
+          "pre_c": 10380.0,
+          "ltp": 10324.0,
+          "pct": -0.54,
+          "rfac": 0.28,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "MARUTI",
+          "pre_c": 13639.0,
+          "ltp": 13598.0,
+          "pct": -0.3,
+          "rfac": 0.28,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "TVSMOTOR",
+          "pre_c": 4258.0,
+          "ltp": 4260.0,
+          "pct": 0.05,
+          "rfac": 0.27,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "HEROMOTOCO",
+          "pre_c": 5314.0,
+          "ltp": 5278.0,
+          "pct": -0.68,
+          "rfac": 0.26,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "MOTHERSON",
+          "pre_c": 164.79,
+          "ltp": 163.69,
+          "pct": -0.67,
+          "rfac": 0.26,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "EICHERMOT",
+          "pre_c": 8363.0,
+          "ltp": 8337.5,
+          "pct": -0.3,
+          "rfac": 0.23,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "BHARATFORG",
+          "pre_c": 1880.0,
+          "ltp": 1878.0,
+          "pct": -0.11,
+          "rfac": 0.09,
+          "sgn": "BEAR"
+        }
+      ]
+    },
+    {
+      "sector": "IT",
+      "count": 12,
+      "up": 1,
+      "down": 11,
+      "up_pct": 8.3,
+      "avg_pct": -0.34,
+      "avg_rfac": 0.55,
+      "score": -0.27,
+      "stocks": [
+        {
+          "sym": "TATAELXSI",
+          "pre_c": 3800.0,
+          "ltp": 3803.7,
+          "pct": 0.1,
+          "rfac": 0.93,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "HCLTECH",
+          "pre_c": 1451.7,
+          "ltp": 1449.1,
+          "pct": -0.18,
+          "rfac": 0.78,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "KPITTECH",
+          "pre_c": 561.75,
+          "ltp": 561.7,
+          "pct": -0.01,
+          "rfac": 0.76,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "INFY",
+          "pre_c": 1115.0,
+          "ltp": 1115.0,
+          "pct": 0.0,
+          "rfac": 0.54,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "OFSS",
+          "pre_c": 9525.0,
+          "ltp": 9482.0,
+          "pct": -0.45,
+          "rfac": 0.54,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "PERSISTENT",
+          "pre_c": 6330.0,
+          "ltp": 6314.5,
+          "pct": -0.24,
+          "rfac": 0.49,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "TCS",
+          "pre_c": 2513.7,
+          "ltp": 2508.2,
+          "pct": -0.22,
+          "rfac": 0.48,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "COFORGE",
+          "pre_c": 2309.0,
+          "ltp": 2295.0,
+          "pct": -0.61,
+          "rfac": 0.47,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "MPHASIS",
+          "pre_c": 2417.9,
+          "ltp": 2394.3,
+          "pct": -0.98,
+          "rfac": 0.46,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "WIPRO",
+          "pre_c": 189.6,
+          "ltp": 189.45,
+          "pct": -0.08,
+          "rfac": 0.43,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "TECHM",
+          "pre_c": 952.5,
+          "ltp": 947.9,
+          "pct": -0.48,
+          "rfac": 0.42,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "KAYNES",
+          "pre_c": 2632.0,
+          "ltp": 2607.5,
+          "pct": -0.93,
+          "rfac": 0.28,
+          "sgn": "BEAR"
+        }
+      ]
+    },
+    {
+      "sector": "BANK",
+      "count": 17,
+      "up": 3,
+      "down": 14,
+      "up_pct": 17.6,
+      "avg_pct": -0.29,
+      "avg_rfac": 0.43,
+      "score": -0.26,
+      "stocks": [
+        {
+          "sym": "YESBANK",
+          "pre_c": 18.47,
+          "ltp": 18.4,
+          "pct": -0.38,
+          "rfac": 0.81,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "INDIANB",
+          "pre_c": 873.95,
+          "ltp": 881.65,
+          "pct": 0.88,
+          "rfac": 0.72,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "BANDHANBNK",
+          "pre_c": 152.85,
+          "ltp": 151.17,
+          "pct": -1.1,
+          "rfac": 0.51,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "HDFCBANK",
+          "pre_c": 868.45,
+          "ltp": 865.0,
+          "pct": -0.4,
+          "rfac": 0.49,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "CANBK",
+          "pre_c": 124.17,
+          "ltp": 123.42,
+          "pct": -0.6,
+          "rfac": 0.46,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "UNIONBANK",
+          "pre_c": 195.11,
+          "ltp": 194.08,
+          "pct": -0.53,
+          "rfac": 0.44,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "SBIN",
+          "pre_c": 1083.0,
+          "ltp": 1080.3,
+          "pct": -0.25,
+          "rfac": 0.43,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "BANKINDIA",
+          "pre_c": 160.8,
+          "ltp": 161.09,
+          "pct": 0.18,
+          "rfac": 0.43,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "KOTAKBANK",
+          "pre_c": 522.0,
+          "ltp": 517.3,
+          "pct": -0.9,
+          "rfac": 0.4,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "BANKBARODA",
+          "pre_c": 288.95,
+          "ltp": 287.35,
+          "pct": -0.55,
+          "rfac": 0.4,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "AXISBANK",
+          "pre_c": 1392.5,
+          "ltp": 1391.1,
+          "pct": -0.1,
+          "rfac": 0.39,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "ICICIBANK",
+          "pre_c": 1624.4,
+          "ltp": 1623.5,
+          "pct": -0.06,
+          "rfac": 0.37,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "FEDERALBNK",
+          "pre_c": 336.8,
+          "ltp": 336.9,
+          "pct": 0.03,
+          "rfac": 0.32,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "PNB",
+          "pre_c": 141.22,
+          "ltp": 140.72,
+          "pct": -0.35,
+          "rfac": 0.32,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "INDUSINDBK",
+          "pre_c": 995.65,
+          "ltp": 992.5,
+          "pct": -0.32,
+          "rfac": 0.31,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "RBLBANK",
+          "pre_c": 408.45,
+          "ltp": 406.55,
+          "pct": -0.47,
+          "rfac": 0.27,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "IDFCFIRSTB",
+          "pre_c": 80.25,
+          "ltp": 80.24,
+          "pct": -0.01,
+          "rfac": 0.26,
+          "sgn": "BEAR"
+        }
+      ]
+    },
+    {
+      "sector": "REALTY",
+      "count": 7,
+      "up": 1,
+      "down": 6,
+      "up_pct": 14.3,
+      "avg_pct": -0.39,
+      "avg_rfac": 0.34,
+      "score": -0.24,
+      "stocks": [
+        {
+          "sym": "LODHA",
+          "pre_c": 1250.0,
+          "ltp": 1256.8,
+          "pct": 0.54,
+          "rfac": 0.68,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "NBCC",
+          "pre_c": 71.87,
+          "ltp": 71.17,
+          "pct": -0.97,
+          "rfac": 0.37,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "GODREJPROP",
+          "pre_c": 1815.0,
+          "ltp": 1811.3,
+          "pct": -0.2,
+          "rfac": 0.32,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "PHOENIXLTD",
+          "pre_c": 2237.0,
+          "ltp": 2227.1,
+          "pct": -0.44,
+          "rfac": 0.32,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "PRESTIGE",
+          "pre_c": 1644.2,
+          "ltp": 1636.0,
+          "pct": -0.5,
+          "rfac": 0.29,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "DLF",
+          "pre_c": 791.1,
+          "ltp": 784.65,
+          "pct": -0.82,
+          "rfac": 0.23,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "OBEROIRLTY",
+          "pre_c": 1803.0,
+          "ltp": 1797.4,
+          "pct": -0.31,
+          "rfac": 0.16,
+          "sgn": "BEAR"
+        }
+      ]
+    },
+    {
+      "sector": "METAL",
+      "count": 11,
+      "up": 2,
+      "down": 9,
+      "up_pct": 18.2,
+      "avg_pct": -0.38,
+      "avg_rfac": 0.41,
+      "score": -0.22,
+      "stocks": [
+        {
+          "sym": "ADANIENT",
+          "pre_c": 2265.8,
+          "ltp": 2272.9,
+          "pct": 0.31,
+          "rfac": 1.37,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "VEDL",
+          "pre_c": 225.25,
+          "ltp": 224.8,
+          "pct": -0.2,
+          "rfac": 0.47,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "NMDC",
+          "pre_c": 65.8,
+          "ltp": 65.4,
+          "pct": -0.61,
+          "rfac": 0.4,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "HINDZINC",
+          "pre_c": 536.5,
+          "ltp": 530.75,
+          "pct": -1.07,
+          "rfac": 0.36,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "NATIONALUM",
+          "pre_c": 302.05,
+          "ltp": 299.1,
+          "pct": -0.98,
+          "rfac": 0.33,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "HINDALCO",
+          "pre_c": 920.0,
+          "ltp": 920.25,
+          "pct": 0.03,
+          "rfac": 0.31,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "JSWSTEEL",
+          "pre_c": 1300.5,
+          "ltp": 1297.5,
+          "pct": -0.23,
+          "rfac": 0.29,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "JINDALSTEL",
+          "pre_c": 1092.3,
+          "ltp": 1088.8,
+          "pct": -0.32,
+          "rfac": 0.28,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "TATASTEEL",
+          "pre_c": 160.91,
+          "ltp": 160.85,
           "pct": -0.04,
-          "rfac": 0.01,
+          "rfac": 0.25,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "SAIL",
+          "pre_c": 153.94,
+          "ltp": 153.5,
+          "pct": -0.29,
+          "rfac": 0.22,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "APLAPOLLO",
+          "pre_c": 1639.5,
+          "ltp": 1627.3,
+          "pct": -0.74,
+          "rfac": 0.2,
+          "sgn": "BEAR"
+        }
+      ]
+    },
+    {
+      "sector": "PSU BANK",
+      "count": 7,
+      "up": 2,
+      "down": 5,
+      "up_pct": 28.6,
+      "avg_pct": -0.18,
+      "avg_rfac": 0.46,
+      "score": -0.08,
+      "stocks": [
+        {
+          "sym": "INDIANB",
+          "pre_c": 873.95,
+          "ltp": 881.65,
+          "pct": 0.88,
+          "rfac": 0.72,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "CANBK",
+          "pre_c": 124.17,
+          "ltp": 123.42,
+          "pct": -0.6,
+          "rfac": 0.46,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "UNIONBANK",
+          "pre_c": 195.11,
+          "ltp": 194.08,
+          "pct": -0.53,
+          "rfac": 0.44,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "SBIN",
+          "pre_c": 1083.0,
+          "ltp": 1080.3,
+          "pct": -0.25,
+          "rfac": 0.43,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "BANKINDIA",
+          "pre_c": 160.8,
+          "ltp": 161.09,
+          "pct": 0.18,
+          "rfac": 0.43,
+          "sgn": "BULL"
+        },
+        {
+          "sym": "BANKBARODA",
+          "pre_c": 288.95,
+          "ltp": 287.35,
+          "pct": -0.55,
+          "rfac": 0.4,
+          "sgn": "BEAR"
+        },
+        {
+          "sym": "PNB",
+          "pre_c": 141.22,
+          "ltp": 140.72,
+          "pct": -0.35,
+          "rfac": 0.32,
           "sgn": "BEAR"
         }
       ]
@@ -3029,9 +3924,9 @@
   ],
   "regime": {
     "label": "CHOPPY",
-    "breadth_pct": 35.5,
-    "adv": 75,
-    "dec": 136,
+    "breadth_pct": 17.1,
+    "adv": 37,
+    "dec": 180,
     "beacon_bull_pct": 50.0
   }
 }
