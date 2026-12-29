@@ -327,8 +327,32 @@
   function clampView() {
     if (!activeStock) return;
     const n = (activeStock.candles || []).length;
-    viewCount = Math.max(12, Math.min(n, Math.round(viewCount)));
-    viewStart = Math.max(0, Math.min(Math.max(0, n - viewCount), Math.round(viewStart)));
+    if (n <= 0) return;
+    viewCount = Math.max(8, Math.min(n, viewCount));
+    viewStart = Math.max(0, Math.min(Math.max(0, n - viewCount), viewStart));
+  }
+
+  let rafPending = false;
+  function scheduleDraw() {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(() => {
+      rafPending = false;
+      drawFullChart();
+    });
+  }
+
+  function zoomAt(factor, anchorFrac) {
+    if (!activeStock) return;
+    const n = (activeStock.candles || []).length;
+    if (n <= 0) return;
+    const oldCount = viewCount;
+    const newCount = Math.max(8, Math.min(n, oldCount * factor));
+    const anchorCandle = viewStart + oldCount * anchorFrac;
+    viewCount = newCount;
+    viewStart = anchorCandle - newCount * anchorFrac;
+    clampView();
+    scheduleDraw();
   }
 
   function drawFullChart() {
@@ -337,7 +361,10 @@
     const all = s.candles || [];
     if (!all.length) return;
     clampView();
-    const bars = all.slice(viewStart, viewStart + viewCount);
+    const startI = Math.floor(viewStart);
+    const endI = Math.min(all.length, Math.ceil(viewStart + viewCount));
+    const bars = all.slice(startI, endI);
+    if (!bars.length) return;
 
     const c = $("fsChart");
     const dpr = window.devicePixelRatio || 1;
@@ -362,7 +389,7 @@
     const padP = (hi - lo) * 0.08 || hi * 0.002;
     lo -= padP; hi += padP;
 
-    const xOf = i => padL + ((i + 0.5) / bars.length) * cw;
+    const xOf = i => padL + (((startI + i + 0.5 - viewStart) / viewCount) * cw);
     const yOf = p => padT + (1 - (p - lo) / Math.max(0.01, hi - lo)) * ch;
 
     // 70% Value Area subtle band
@@ -381,8 +408,7 @@
         if (ob.top < lo || ob.bot > hi) return;
         const yT = Math.max(padT, yOf(ob.top));
         const yB = Math.min(padT + ch, yOf(ob.bot));
-        const startRel = Math.max(0, ob.i - viewStart);
-        const xStart = ob.i < viewStart ? padL : xOf(startRel);
+        const xStart = Math.max(padL, padL + ((ob.i - viewStart) / viewCount) * cw);
         const alpha = ob.invalidated ? 0.07 : 0.16;
         ctx.fillStyle = ob.bull ? `rgba(25,229,140,${alpha})` : `rgba(255,69,103,${alpha})`;
         ctx.fillRect(xStart, yT, plotRight - xStart, Math.max(3, yB - yT));
@@ -459,7 +485,7 @@
 
     // Volume mini bars along bottom of candle pane
     const maxV = Math.max(...bars.map(b => b[5]), 1);
-    const bw = Math.max(3, (cw / bars.length) * 0.68);
+    const bw = Math.max(2.5, Math.min(24, (cw / viewCount) * 0.68));
     bars.forEach((b, i) => {
       const vh = (b[5] / maxV) * (ch * 0.14);
       ctx.fillStyle = b[4] >= b[1] ? "rgba(25,229,140,.20)" : "rgba(255,69,103,.20)";
@@ -568,92 +594,153 @@
     activeStock = null;
   }
 
-  // Pointer & Touch Interactions on Full-Screen Chart
+  // Professional TradingView-Style Anchored Zoom, Pan & Crosshair Engine
   const chartEl = $("fsChart");
+  let pinchStart = null;
+  let lastTapAt = 0;
+  let crosshairPinned = false;
+
+  function plotWidth(rect) {
+    const vpOffset = (layers.vp && activeStock && activeStock.profile && activeStock.profile.length) ? (rect.width < 480 ? 42 : 68) : 0;
+    return Math.max(80, rect.width - 6 - 58 - vpOffset);
+  }
+
   function idxFromClientX(clientX) {
     if (!activeStock) return null;
     const rect = chartEl.getBoundingClientRect();
-    const x = clientX - rect.left;
-    const vpOffset = (layers.vp && activeStock.profile && activeStock.profile.length) ? (rect.width < 480 ? 42 : 68) : 0;
-    const cw = rect.width - 6 - 58 - vpOffset;
-    const rel = (x - 6) / Math.max(1, cw);
-    return Math.max(0, Math.min(viewCount - 1, Math.floor(rel * viewCount)));
+    const cw = plotWidth(rect);
+    const startI = Math.floor(viewStart);
+    const endI = Math.min((activeStock.candles || []).length, Math.ceil(viewStart + viewCount));
+    const visLen = endI - startI;
+    const rel = (clientX - rect.left - 6) / cw;
+    const absIdx = Math.floor(viewStart + rel * viewCount);
+    return Math.max(0, Math.min(visLen - 1, absIdx - startI));
   }
 
+  function fracFromClientX(clientX) {
+    const rect = chartEl.getBoundingClientRect();
+    const cw = plotWidth(rect);
+    return Math.max(0, Math.min(1, (clientX - rect.left - 6) / cw));
+  }
+
+  // Mouse: Drag = Smooth Pan, Hover = Crosshair, Wheel = Cursor-Anchored Zoom
   chartEl.addEventListener("mousemove", e => {
     if (!activeStock) return;
     const rect = chartEl.getBoundingClientRect();
     hoverY = e.clientY - rect.top;
     if (dragState && dragState.mouse) {
+      const cw = plotWidth(rect);
       const dx = e.clientX - dragState.x;
-      const shift = Math.round(-(dx / Math.max(1, rect.width - 68)) * viewCount);
-      viewStart = dragState.start + shift;
-      drawFullChart();
+      viewStart = dragState.start - (dx / cw) * viewCount;
+      clampView();
+      hoverIdx = null;
+      scheduleDraw();
       return;
     }
     hoverIdx = idxFromClientX(e.clientX);
-    drawFullChart();
+    scheduleDraw();
   });
-  chartEl.addEventListener("mousedown", e => { dragState = { mouse: true, x: e.clientX, start: viewStart }; });
-  window.addEventListener("mouseup", () => { dragState = null; });
-  chartEl.addEventListener("mouseleave", () => { if (!dragState) { hoverIdx = null; hoverY = null; drawFullChart(); } });
+  chartEl.addEventListener("mousedown", e => {
+    dragState = { mouse: true, x: e.clientX, start: viewStart };
+    chartEl.style.cursor = "grabbing";
+  });
+  window.addEventListener("mouseup", () => {
+    dragState = null;
+    chartEl.style.cursor = "crosshair";
+  });
+  chartEl.addEventListener("mouseleave", () => {
+    if (!dragState && !crosshairPinned) { hoverIdx = null; hoverY = null; scheduleDraw(); }
+  });
 
   chartEl.addEventListener("wheel", e => {
     if (!activeStock) return;
     e.preventDefault();
-    const delta = e.deltaY > 0 ? 1.18 : 0.84;
-    const oldCount = viewCount;
-    viewCount = Math.round(viewCount * delta);
-    clampView();
-    viewStart += Math.round((oldCount - viewCount) / 2);
-    drawFullChart();
+    const factor = e.deltaY > 0 ? 1.16 : 0.86;
+    zoomAt(factor, fracFromClientX(e.clientX));
   }, { passive: false });
 
+  // Touch: 2-Finger Anchored Pinch Zoom, 1-Finger Smooth Pan, Tap = Crosshair, Double-Tap = Reset
   chartEl.addEventListener("touchstart", e => {
     if (!activeStock) return;
     if (e.touches.length === 2) {
-      pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      const t0 = e.touches[0], t1 = e.touches[1];
+      pinchStart = {
+        dist: Math.max(10, Math.hypot(t0.clientX - t1.clientX, t0.clientY - t1.clientY)),
+        midFrac: fracFromClientX((t0.clientX + t1.clientX) / 2),
+        start: viewStart,
+        count: viewCount,
+      };
       dragState = null;
+      hoverIdx = null;
     } else if (e.touches.length === 1) {
-      const rect = chartEl.getBoundingClientRect();
-      dragState = { x: e.touches[0].clientX, y: e.touches[0].clientY, start: viewStart, moved: false };
-      hoverIdx = idxFromClientX(e.touches[0].clientX);
-      hoverY = e.touches[0].clientY - rect.top;
-      drawFullChart();
+      const now = Date.now();
+      if (now - lastTapAt < 280) {
+        // Double-tap toggles full-day vs crisp 36-bar zoom
+        const n = (activeStock.candles || []).length;
+        if (viewCount < n - 2) { viewCount = n; viewStart = 0; }
+        else { viewCount = Math.min(n, 36); viewStart = Math.max(0, n - viewCount); }
+        hoverIdx = null; crosshairPinned = false;
+        scheduleDraw();
+        lastTapAt = 0;
+        return;
+      }
+      lastTapAt = now;
+      dragState = {
+        x: e.touches[0].clientX,
+        y: e.touches[0].clientY,
+        start: viewStart,
+        moved: false,
+      };
     }
   }, { passive: true });
 
   chartEl.addEventListener("touchmove", e => {
     if (!activeStock) return;
     e.preventDefault();
-    if (e.touches.length === 2 && pinchDist) {
-      const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-      const ratio = pinchDist / Math.max(1, d);
-      const oldC = viewCount;
-      viewCount = Math.round(viewCount * ratio);
+    if (e.touches.length === 2 && pinchStart) {
+      const t0 = e.touches[0], t1 = e.touches[1];
+      const d = Math.max(10, Math.hypot(t0.clientX - t1.clientX, t0.clientY - t1.clientY));
+      const n = (activeStock.candles || []).length;
+      const ratio = pinchStart.dist / d;
+      const newCount = Math.max(8, Math.min(n, pinchStart.count * ratio));
+      const anchorCandle = pinchStart.start + pinchStart.count * pinchStart.midFrac;
+      viewCount = newCount;
+      viewStart = anchorCandle - newCount * pinchStart.midFrac;
       clampView();
-      viewStart += Math.round((oldC - viewCount) / 2);
-      pinchDist = d;
-      drawFullChart();
+      scheduleDraw();
     } else if (e.touches.length === 1 && dragState) {
       const rect = chartEl.getBoundingClientRect();
       const dx = e.touches[0].clientX - dragState.x;
-      if (Math.abs(dx) > 10 && viewCount < (activeStock.candles || []).length) {
+      if (Math.abs(dx) > 4 || dragState.moved) {
         dragState.moved = true;
-        viewStart = dragState.start + Math.round(-(dx / Math.max(1, rect.width - 68)) * viewCount);
+        crosshairPinned = false;
+        hoverIdx = null;
+        const cw = plotWidth(rect);
+        viewStart = dragState.start - (dx / cw) * viewCount;
+        clampView();
+        scheduleDraw();
       }
-      hoverIdx = idxFromClientX(e.touches[0].clientX);
-      hoverY = e.touches[0].clientY - rect.top;
-      drawFullChart();
     }
   }, { passive: false });
 
-  chartEl.addEventListener("touchend", () => { dragState = null; pinchDist = null; });
-  window.addEventListener("resize", () => { if (activeStock) drawFullChart(); });
+  chartEl.addEventListener("touchend", e => {
+    if (dragState && !dragState.moved && activeStock) {
+      // Single tap pins/moves crosshair cleanly
+      const rect = chartEl.getBoundingClientRect();
+      hoverIdx = idxFromClientX(dragState.x);
+      hoverY = dragState.y - rect.top;
+      crosshairPinned = true;
+      scheduleDraw();
+    }
+    if (e.touches.length < 2) pinchStart = null;
+    if (e.touches.length === 0) dragState = null;
+  });
 
-  $("btnZoomIn").onclick = () => { if (!activeStock) return; const o = viewCount; viewCount = Math.round(viewCount * 0.72); clampView(); viewStart += Math.round((o - viewCount) / 2); drawFullChart(); };
-  $("btnZoomOut").onclick = () => { if (!activeStock) return; const o = viewCount; viewCount = Math.round(viewCount * 1.38); clampView(); viewStart += Math.round((o - viewCount) / 2); drawFullChart(); };
-  $("btnReset").onclick = () => { if (!activeStock) return; const n = (activeStock.candles || []).length; viewCount = n; viewStart = 0; hoverIdx = null; hoverY = null; drawFullChart(); };
+  window.addEventListener("resize", () => { if (activeStock) scheduleDraw(); });
+
+  $("btnZoomIn").onclick = () => zoomAt(0.75, 0.85);
+  $("btnZoomOut").onclick = () => zoomAt(1.33, 0.85);
+  $("btnReset").onclick = () => { if (!activeStock) return; const n = (activeStock.candles || []).length; viewCount = n; viewStart = 0; hoverIdx = null; hoverY = null; crosshairPinned = false; scheduleDraw(); };
   $("fsClose").onclick = closeFullScreen;
 
   document.querySelectorAll("[data-layer]").forEach(btn => {
