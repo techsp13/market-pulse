@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Order Flow &amp; Order Block Terminal</title>
+<style>
+  :root {
+    --bg: #05080f;
+    --panel: #0c1220;
+    --panel2: #111a2e;
+    --line: rgba(148,163,184,.16);
+    --txt: #eef3fa;
+    --muted: #8ea0b8;
+    --bull: #19e58c;
+    --bull-bg: rgba(25,229,140,.12);
+    --bear: #ff4567;
+    --bear-bg: rgba(255,69,103,.12);
+    --vwap: #38bdf8;
+    --poc: #f59e0b;
+    --accent: #6366f1;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--txt); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+  a { color: inherit; text-decoration: none; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(5,8,15,.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 12px;
+  }
+  .tb-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; letter-spacing: -.01em; }
+  .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--bull); box-shadow: 0 0 10px var(--bull); }
+  .nav-pill {
+    font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+  }
+  .nav-pill.active { color: var(--txt); border-color: var(--bull); background: var(--bull-bg); }
+  .meta-line { font-size: 11px; color: var(--muted); margin-top: 6px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+  .controls { display: flex; gap: 6px; margin-top: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .controls::-webkit-scrollbar { display: none; }
+  .pill, select, input.search {
+    background: var(--panel); color: var(--txt); border: 1px solid var(--line);
+    border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+  }
+  .pill.on { background: var(--panel2); border-color: var(--vwap); color: #fff; }
+  .pill.bull.on { border-color: var(--bull); background: var(--bull-bg); color: var(--bull); }
+  .pill.bear.on { border-color: var(--bear); background: var(--bear-bg); color: var(--bear); }
+  input.search { width: 110px; outline: none; }
+
+  .funnel {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+    padding: 10px 12px;
+  }
+  .fstep {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 8px 6px; text-align: center;
+  }
+  .fstep .n { font-size: 16px; font-weight: 800; line-height: 1.1; }
+  .fstep .l { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-top: 2px; }
+  .fstep.ok .n { color: var(--bull); }
+
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+    gap: 10px; padding: 0 12px 28px;
+  }
+  .card {
+    background: linear-gradient(180deg, var(--panel2), var(--panel));
+    border: 1px solid var(--line); border-radius: 12px; padding: 11px;
+    cursor: pointer; transition: border-color .15s, transform .15s;
+  }
+  .card:active { transform: scale(.99); }
+  .card.bull { border-left: 3px solid var(--bull); }
+  .card.bear { border-left: 3px solid var(--bear); }
+
+  .ch { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .sym { font-size: 15px; font-weight: 800; letter-spacing: .01em; }
+  .sec { font-size: 10px; color: var(--muted); }
+  .px { text-align: right; font-variant-numeric: tabular-nums; }
+  .ltp { font-size: 14px; font-weight: 700; }
+  .pct { font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 5px; display: inline-block; margin-top: 2px; }
+  .pct.bull { color: var(--bull); background: var(--bull-bg); }
+  .pct.bear { color: var(--bear); background: var(--bear-bg); }
+
+  .vp-wrap { margin: 8px 0; position: relative; background: rgba(0,0,0,.28); border: 1px solid var(--line); border-radius: 8px; padding: 4px; }
+  canvas.vp { width: 100%; height: 92px; display: block; }
+
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; font-size: 10px; }
+  .m { background: rgba(255,255,255,.03); border-radius: 6px; padding: 4px 5px; text-align: center; }
+  .m .k { color: var(--muted); font-size: 9px; }
+  .m .v { font-weight: 700; margin-top: 1px; font-variant-numeric: tabular-nums; }
+
+  .sigs { display: flex; align-items: center; justify-content: space-between; margin-top: 7px; gap: 6px; }
+  .dots { display: flex; gap: 4px; }
+  .dot {
+    font-size: 9px; font-weight: 800; padding: 2px 5px; border-radius: 4px;
+    border: 1px solid var(--line); color: var(--muted);
+  }
+  .dot.on { color: #04120b; background: var(--bull); border-color: var(--bull); }
+  .dot.on.bear { color: #190509; background: var(--bear); border-color: var(--bear); }
+  .ob-badge { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 5px; background: rgba(245,158,11,.14); color: var(--poc); border: 1px solid rgba(245,158,11,.35); }
+
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,.78); z-index: 90;
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: 100%; max-width: 720px; max-height: 92vh; overflow-y: auto;
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 16px 16px 0 0; padding: 14px;
+  }
+  .mh { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .mclose { background: var(--panel2); color: var(--txt); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-weight: 700; cursor: pointer; }
+  canvas.detail { width: 100%; height: 260px; display: block; background: #060a14; border: 1px solid var(--line); border-radius: 10px; }
+  canvas.cvd { width: 100%; height: 68px; display: block; background: #060a14; border: 1px solid var(--line); border-radius: 8px; margin-top: 8px; }
+
+  .depth-bar { height: 10px; border-radius: 999px; overflow: hidden; display: flex; background: var(--bear); margin: 6px 0; }
+  .depth-buy { background: var(--bull); height: 100%; }
+  .ob-tbl { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 10px; }
+  .ob-tbl th, .ob-tbl td { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; font-variant-numeric: tabular-nums; }
+  .ob-tbl th { color: var(--muted); font-size: 10px; text-transform: uppercase; }
+  .legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 10px; color: var(--muted); margin-top: 6px; }
+  .legend i { display: inline-block; width: 10px; height: 3px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+  .empty { text-align: center; color: var(--muted); padding: 40px 16px; }
+
+  @media (min-width: 760px) {
+    .modal-bg { align-items: center; padding: 18px; }
+    .modal { border-radius: 16px; }
+    .grid { grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="tb-row">
+    <div class="brand"><span class="brand-dot"></span> Order Flow &amp; OB</div>
+    <div style="display:flex;gap:6px">
+      <a class="nav-pill" href="index.html">Market Pulse</a>
+      <a class="nav-pill active" href="orderblock.html">Order Block</a>
+    </div>
+  </div>
+  <div class="meta-line">
+    <span id="metaTime">Loading AngelOne SmartAPI feed...</span>
+    <span id="metaSrc">5m + 5-lvl Depth</span>
+  </div>
+  <div class="controls">
+    <input class="search" id="searchBox" placeholder="Search symbol..." />
+    <button class="pill on" data-side="ALL">All</button>
+    <button class="pill bull" data-side="BULL">Bullish</button>
+    <button class="pill bear" data-side="BEAR">Bearish</button>
+    <select id="sectorSel"><option value="ALL">All Sectors</option></select>
+    <select id="sortSel">
+      <option value="SETUP">Sort: Setup Score</option>
+      <option value="GAIN">Sort: Max Move%</option>
+      <option value="FLOW">Sort: Flow Score</option>
+      <option value="BOOK">Sort: Book Imb</option>
+    </select>
+    <button class="pill" id="refreshBtn">↻ Refresh</button>
+  </div>
+</header>
+
+<section class="funnel" id="funnelBar">
+  <div class="fstep"><div class="n" id="fUniv">-</div><div class="l">F&amp;O</div></div>
+  <div class="fstep"><div class="n" id="fVwap">-</div><div class="l">VWAP</div></div>
+  <div class="fstep"><div class="n" id="fPoc">-</div><div class="l">POC</div></div>
+  <div class="fstep"><div class="n" id="fFlow">-</div><div class="l">Buy/CVD</div></div>
+  <div class="fstep ok"><div class="n" id="fOb">-</div><div class="l">OB Ready</div></div>
+</section>
+
+<main class="grid" id="grid">
+  <div class="empty">Loading Volume-at-Price &amp; Order Block charts...</div>
+</main>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="mh">
+      <div>
+        <div id="mTitle" style="font-size:17px;font-weight:800">-</div>
+        <div id="mSub" style="font-size:11px;color:var(--muted)">-</div>
+      </div>
+      <button class="mclose" id="mClose">✕</button>
+    </div>
+    <canvas class="detail" id="mChart"></canvas>
+    <div class="legend">
+      <span><i style="background:var(--vwap)"></i>VWAP</span>
+      <span><i style="background:var(--poc)"></i>POC</span>
+      <span><i style="background:var(--bull)"></i>Bull OB Zone</span>
+      <span><i style="background:var(--bear)"></i>Bear OB Zone</span>
+    </div>
+    <canvas class="cvd" id="mCvd"></canvas>
+    <div style="margin-top:10px">
+      <div style="display:flex;justify-content:space-between;font-size:11px">
+        <span id="mBidTxt" style="color:var(--bull);font-weight:700">Bid 50%</span>
+        <span style="color:var(--muted)">5-Level Book Imbalance</span>
+        <span id="mAskTxt" style="color:var(--bear);font-weight:700">Ask 50%</span>
+      </div>
+      <div class="depth-bar"><div class="depth-buy" id="mDepthBuy" style="width:50%"></div></div>
+    </div>
+    <table class="ob-tbl">
+      <thead><tr><th>Side</th><th>OB Zone (₹)</th><th>Str</th><th>Time</th><th>Status</th></tr></thead>
+      <tbody id="mObRows"></tbody>
+    </table>
+    <div style="font-size:10px;color:var(--muted);margin-top:8px">
+      Note: Buy% &amp; CVD use 5m candle bar-delta proxy on AngelOne SmartAPI; Book Imbalance uses live 5-level NSE order depth.
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  let DATA = null;
+  let filterSide = "ALL";
+  let filterSec = "ALL";
+  let sortMode = "SETUP";
+  let searchTxt = "";
+
+  const $ = id => document.getElementById(id);
+
+  function fmtCvd(v) {
+    const a = Math.abs(v);
+    if (a >= 1e7) return (v/1e7).toFixed(1) + "Cr";
+    if (a >= 1e5) return (v/1e5).toFixed(1) + "L";
+    if (a >= 1e3) return (v/1e3).toFixed(1) + "K";
+    return String(v);
+  }
+
+  function drawProfile(canvas, s) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.clientWidth || 270;
+    const h = canvas.clientHeight || 92;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, w, h);
+
+    const prof = s.profile || [];
+    if (!prof.length) return;
+    const lo = s.day_lo, hi = s.day_hi;
+    const yOf = p => h - 6 - ((p - lo) / Math.max(0.01, hi - lo)) * (h - 12);
+
+    // 70% Value Area band
+    const yVah = yOf(s.vah), yVal = yOf(s.val);
+    ctx.fillStyle = "rgba(99,102,241,.10)";
+    ctx.fillRect(0, yVah, w, Math.max(1, yVal - yVah));
+
+    // Order Block zone
+    if (s.ob && !s.ob.invalidated) {
+      const yT = yOf(s.ob.top), yB = yOf(s.ob.bot);
+      ctx.fillStyle = s.ob.bull ? "rgba(25,229,140,.22)" : "rgba(255,69,103,.22)";
+      ctx.fillRect(0, yT, w, Math.max(3, yB - yT));
+      ctx.strokeStyle = s.ob.bull ? "#19e58c" : "#ff4567";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(0, yT, w, Math.max(3, yB - yT));
+    }
+
+    // Buy/Sell volume profile horizontal bars
+    const bh = Math.max(2, (h - 12) / prof.length - 0.8);
+    prof.forEach(bin => {
+      const [mid, buyF, sellF] = bin;
+      const y = yOf(mid) - bh / 2;
+      const bw = buyF * (w - 46);
+      const sw = sellF * (w - 46);
+      ctx.fillStyle = "rgba(25,229,140,.65)";
+      ctx.fillRect(2, y, bw, bh);
+      ctx.fillStyle = "rgba(255,69,103,.62)";
+      ctx.fillRect(2 + bw, y, sw, bh);
+    });
+
+    // POC line
+    const yPoc = yOf(s.poc);
+    ctx.strokeStyle = "#f59e0b";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(0, yPoc); ctx.lineTo(w, yPoc); ctx.stroke();
+
+    // VWAP dashed
+    const yVw = yOf(s.vwap);
+    ctx.strokeStyle = "#38bdf8";
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(0, yVw); ctx.lineTo(w, yVw); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // LTP dot & label
+    const yLtp = yOf(s.ltp);
+    ctx.fillStyle = s.side === "BULL" ? "#19e58c" : "#ff4567";
+    ctx.beginPath(); ctx.arc(w - 42, yLtp, 3.2, 0, Math.PI * 2); ctx.fill();
+    ctx.font = "700 9px monospace";
+    ctx.fillStyle = "#eef3fa";
+    ctx.fillText("₹" + s.ltp, w - 37, Math.max(10, Math.min(h - 4, yLtp + 3)));
+    ctx.fillStyle = "#f59e0b";
+    ctx.fillText("POC", 4, Math.max(10, yPoc - 2));
+  }
+
+  function drawDetail(s) {
+    const c = $("mChart");
+    const dpr = window.devicePixelRatio || 1;
+    const w = c.clientWidth || 640;
+    const h = c.clientHeight || 260;
+    c.width = w * dpr; c.height = h * dpr;
+    const ctx = c.getContext("2d");
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, w, h);
+
+    const bars = s.candles || [];
+    if (!bars.length) return;
+    const lo = Math.min(...bars.map(b => b[3])) * 0.999;
+    const hi = Math.max(...bars.map(b => b[2])) * 1.001;
+    const padR = 56, padT = 12, padB = 20;
+    const cw = w - padR - 6, ch = h - padT - padB;
+    const xOf = i => 4 + (i / Math.max(1, bars.length - 1)) * (cw - 8);
+    const yOf = p => padT + (1 - (p - lo) / Math.max(0.01, hi - lo)) * ch;
+
+    // OB overlays
+    (s.obs || []).forEach(ob => {
+      const yT = yOf(ob.top), yB = yOf(ob.bot);
+      ctx.fillStyle = ob.bull ? "rgba(25,229,140,.15)" : "rgba(255,69,103,.15)";
+      ctx.fillRect(4, yT, cw, Math.max(3, yB - yT));
+      ctx.strokeStyle = ob.bull ? "#19e58c" : "#ff4567";
+      ctx.lineWidth = 0.8;
+      ctx.strokeRect(4, yT, cw, Math.max(3, yB - yT));
+    });
+
+    // POC & VWAP
+    ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(4, yOf(s.poc)); ctx.lineTo(cw, yOf(s.poc)); ctx.stroke();
+    ctx.strokeStyle = "#38bdf8"; ctx.setLineDash([4, 3]);
+    ctx.beginPath(); ctx.moveTo(4, yOf(s.vwap)); ctx.lineTo(cw, yOf(s.vwap)); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Candles
+    const bw = Math.max(2, (cw / bars.length) * 0.62);
+    bars.forEach((b, i) => {
+      const [, o, hh, ll, cl] = b;
+      const x = xOf(i);
+      const col = cl >= o ? "#19e58c" : "#ff4567";
+      ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x, yOf(hh)); ctx.lineTo(x, yOf(ll)); ctx.stroke();
+      const y1 = yOf(Math.max(o, cl)), y2 = yOf(Math.min(o, cl));
+      ctx.fillRect(x - bw / 2, y1, bw, Math.max(1.5, y2 - y1));
+    });
+
+    // Price axis labels
+    ctx.fillStyle = "#8ea0b8"; ctx.font = "10px monospace";
+    [hi, s.poc, s.vwap, lo].forEach(p => {
+      ctx.fillText(p.toFixed(1), cw + 6, Math.max(10, Math.min(h - padB, yOf(p) + 3)));
+    });
+    ctx.fillText(bars[0][0], 4, h - 5);
+    ctx.fillText(bars[bars.length - 1][0], cw - 34, h - 5);
+
+    // CVD sparkline
+    const cv = $("mCvd");
+    const vw = cv.clientWidth || 640, vh = cv.clientHeight || 68;
+    cv.width = vw * dpr; cv.height = vh * dpr;
+    const cx = cv.getContext("2d"); cx.scale(dpr, dpr);
+    cx.clearRect(0, 0, vw, vh);
+    const cvds = bars.map(b => b[7]);
+    const cMin = Math.min(0, ...cvds), cMax = Math.max(1, ...cvds);
+    const yC = v => 8 + (1 - (v - cMin) / Math.max(1, cMax - cMin)) * (vh - 16);
+    cx.strokeStyle = "rgba(148,163,184,.28)";
+    cx.beginPath(); cx.moveTo(0, yC(0)); cx.lineTo(vw, yC(0)); cx.stroke();
+    cx.strokeStyle = cvds[cvds.length - 1] >= 0 ? "#19e58c" : "#ff4567";
+    cx.lineWidth = 1.6;
+    cx.beginPath();
+    cvds.forEach((v, i) => {
+      const x = 4 + (i / Math.max(1, cvds.length - 1)) * (vw - 8);
+      if (i === 0) cx.moveTo(x, yC(v)); else cx.lineTo(x, yC(v));
+    });
+    cx.stroke();
+    cx.fillStyle = "#8ea0b8"; cx.font = "9px monospace";
+    cx.fillText("CVD (5m proxy): " + fmtCvd(cvds[cvds.length - 1]), 6, 12);
+  }
+
+  function openModal(s) {
+    $("mTitle").textContent = `${s.sym} · ₹${s.ltp.toFixed(2)} (${s.pct >= 0 ? "+" : ""}${s.pct.toFixed(2)}%)`;
+    $("mSub").textContent = `${s.sector} · Flow ${s.flow_score}/5 · Setup ${s.setup_score} · Buy ${s.buy_pct}% · Vol ₹${s.turnover_cr}Cr`;
+    $("mBidTxt").textContent = `Bid ${s.book_imb.toFixed(1)}%`;
+    $("mAskTxt").textContent = `Ask ${(100 - s.book_imb).toFixed(1)}%`;
+    $("mDepthBuy").style.width = `${Math.max(2, Math.min(98, s.book_imb))}%`;
+
+    const rows = (s.obs || []).map(ob => `
+      <tr>
+        <td style="color:${ob.bull ? "var(--bull)" : "var(--bear)"};font-weight:800">${ob.side}</td>
+        <td>₹${ob.bot.toFixed(2)} – ₹${ob.top.toFixed(2)}</td>
+        <td>${ob.str}x</td>
+        <td>${ob.time}</td>
+        <td>${ob.status}</td>
+      </tr>
+    `).join("") || `<tr><td colspan="5" style="color:var(--muted)">No 5m Order Blocks detected yet</td></tr>`;
+    $("mObRows").innerHTML = rows;
+    $("modalBg").classList.add("open");
+    setTimeout(() => drawDetail(s), 20);
+  }
+
+  function render() {
+    if (!DATA || !DATA.stocks) return;
+    $("metaTime").textContent = `Session ${DATA.session_date} · Updated ${DATA.updated_at}`;
+    const f = DATA.funnel || {};
+    $("fUniv").textContent = f.universe ?? "-";
+    $("fVwap").textContent = f.vwap ?? "-";
+    $("fPoc").textContent = f.poc ?? "-";
+    $("fFlow").textContent = f.flow ?? "-";
+    $("fOb").textContent = f.ob_ready ?? "-";
+
+    let list = DATA.stocks.filter(s => {
+      if (filterSide !== "ALL" && s.side !== filterSide) return false;
+      if (filterSec !== "ALL" && s.sector !== filterSec) return false;
+      if (searchTxt && !s.sym.toLowerCase().includes(searchTxt)) return false;
+      return true;
+    });
+    if (sortMode === "GAIN") list.sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct));
+    else if (sortMode === "FLOW") list.sort((a, b) => b.flow_score - a.flow_score || b.setup_score - a.setup_score);
+    else if (sortMode === "BOOK") list.sort((a, b) => Math.abs(b.book_imb - 50) - Math.abs(a.book_imb - 50));
+    else list.sort((a, b) => b.setup_score - a.setup_score);
+
+    const grid = $("grid");
+    if (!list.length) {
+      grid.innerHTML = `<div class="empty">No matching stocks for current filters.</div>`;
+      return;
+    }
+    grid.innerHTML = list.map((s, idx) => {
+      const cls = s.side === "BULL" ? "bull" : "bear";
+      const sg = s.signals || {};
+      const obTxt = s.ob ? `${s.ob.side} OB ₹${s.ob.bot}-${s.ob.top}` : "No OB";
+      return `
+      <div class="card ${cls}" data-idx="${idx}">
+        <div class="ch">
+          <div>
+            <div class="sym">${s.sym}</div>
+            <div class="sec">${s.sector} · Setup ${s.setup_score}</div>
+          </div>
+          <div class="px">
+            <div class="ltp">₹${s.ltp.toFixed(2)}</div>
+            <div class="pct ${cls}">${s.pct >= 0 ? "▲ +" : "▼ "}${s.pct.toFixed(2)}%</div>
+          </div>
+        </div>
+        <div class="vp-wrap"><canvas class="vp" id="vp-${idx}"></canvas></div>
+        <div class="metrics">
+          <div class="m"><div class="k">VWAP</div><div class="v" style="color:var(--vwap)">₹${s.vwap.toFixed(1)}</div></div>
+          <div class="m"><div class="k">POC</div><div class="v" style="color:var(--poc)">₹${s.poc.toFixed(1)}</div></div>
+          <div class="m"><div class="k">BUY%</div><div class="v">${s.buy_pct.toFixed(0)}%</div></div>
+          <div class="m"><div class="k">CVD</div><div class="v" style="color:${s.cvd >= 0 ? "var(--bull)" : "var(--bear)"}">${fmtCvd(s.cvd)}</div></div>
+        </div>
+        <div class="sigs">
+          <div class="dots">
+            <span class="dot ${sg.vwap ? "on " + cls : ""}">V</span>
+            <span class="dot ${sg.poc ? "on " + cls : ""}">P</span>
+            <span class="dot ${sg.buy ? "on " + cls : ""}">B</span>
+            <span class="dot ${sg.cvd ? "on " + cls : ""}">C</span>
+            <span class="dot ${sg.book ? "on " + cls : ""}">D</span>
+          </div>
+          <span class="ob-badge">${obTxt}</span>
+        </div>
+      </div>`;
+    }).join("");
+
+    list.forEach((s, idx) => {
+      const c = document.getElementById("vp-" + idx);
+      if (c) drawProfile(c, s);
+      const card = grid.querySelector(`[data-idx="${idx}"]`);
+      if (card) card.onclick = () => openModal(s);
+    });
+  }
+
+  async function load() {
+    try {
+      const res = await fetch("orderblock_live.json?t=" + Date.now());
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      DATA = await res.json();
+      const sel = $("sectorSel");
+      const cur = sel.value;
+      sel.innerHTML = `<option value="ALL">All Sectors</option>` +
+        (DATA.sectors || []).map(sec => `<option value="${sec}">${sec}</option>`).join("");
+      if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+      render();
+    } catch (e) {
+      $("metaTime").textContent = "Feed unavailable: " + e.message;
+    }
+  }
+
+  document.querySelectorAll("[data-side]").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll("[data-side]").forEach(b => b.classList.remove("on"));
+      btn.classList.add("on");
+      filterSide = btn.dataset.side;
+      render();
+    };
+  });
+  $("sectorSel").onchange = e => { filterSec = e.target.value; render(); };
+  $("sortSel").onchange = e => { sortMode = e.target.value; render(); };
+  $("searchBox").oninput = e => { searchTxt = e.target.value.trim().toLowerCase(); render(); };
+  $("refreshBtn").onclick = load;
+  $("mClose").onclick = () => $("modalBg").classList.remove("open");
+  $("modalBg").onclick = e => { if (e.target === $("modalBg")) $("modalBg").classList.remove("open"); };
+
+  load();
+  setInterval(load, 30000);
+})();
+</script>
+</body>
+</html>
