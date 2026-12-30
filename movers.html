@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" data-tp-page="movers">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
+<title>Market Movers — TradePulse Pro</title>
+<link rel="stylesheet" href="shell.css" />
+<style>
+  :root {
+    --bg: #070b14;
+    --card: #0d1424;
+    --card2: #131c31;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --green: #22c55e;
+    --green-bg: rgba(34,197,94,0.12);
+    --red: #ef4444;
+    --red-bg: rgba(239,68,68,0.12);
+    --blue: #38bdf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 16px 14px 48px; }
+  .pg-head {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; margin-bottom: 12px;
+  }
+  .pg-title { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+  .pg-sub { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+  .controls {
+    display: flex; gap: 7px; flex-wrap: wrap; align-items: center; margin-bottom: 12px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+  }
+  .controls input, .controls select {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 10px; font-size: 12px; outline: none;
+  }
+  .controls input { flex: 1; min-width: 150px; }
+  .controls input:focus, .controls select:focus { border-color: var(--blue); }
+  .btn {
+    padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+    border: 1px solid var(--border); background: var(--card2); color: var(--text); cursor: pointer;
+  }
+  .btn:hover { border-color: #334155; }
+  .btn.primary { background: var(--blue); color: #04101f; border-color: var(--blue); }
+
+  .sec {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden; margin-bottom: 14px;
+  }
+  .sec-hd {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sec-hd h2 { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+  .sec-hd.g h2 { color: var(--green); }
+  .sec-hd.l h2 { color: var(--red); }
+  .tabs {
+    display: inline-flex; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 2px; gap: 2px;
+  }
+  .tab {
+    padding: 5px 11px; border-radius: 6px; font-size: 11px; font-weight: 700;
+    color: var(--muted); background: transparent; border: none; cursor: pointer;
+  }
+  .tab.active { background: var(--card2); color: #f8fafc; }
+  .tbl-wrap { overflow-x: auto; max-height: 520px; overflow-y: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+  thead th {
+    position: sticky; top: 0; z-index: 2;
+    background: #0a1020; color: var(--muted);
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+    padding: 9px 10px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap;
+  }
+  thead th:first-child { text-align: left; }
+  tbody td {
+    padding: 8px 10px; text-align: right; border-bottom: 1px solid rgba(30,41,59,0.5); white-space: nowrap;
+  }
+  tbody td:first-child { text-align: left; font-weight: 700; color: #f8fafc; }
+  tbody tr:hover { background: rgba(255,255,255,0.025); }
+  .chip {
+    display: inline-block; padding: 2px 7px; border-radius: 6px; font-weight: 800; font-size: 11px;
+  }
+  .chip.pos { color: #86efac; background: var(--green-bg); }
+  .chip.neg { color: #fca5a5; background: var(--red-bg); }
+  .pos { color: var(--green); }
+  .neg { color: var(--red); }
+  .tag {
+    font-size: 9px; padding: 1px 5px; border-radius: 4px; margin-left: 5px;
+    background: rgba(56,189,248,0.14); color: var(--blue); font-weight: 700; vertical-align: middle;
+  }
+  .tag.norm { background: rgba(148,163,184,0.14); color: var(--muted); }
+  .foot-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 14px; font-size: 11px; color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+  .empty { padding: 26px; text-align: center; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="pg-head">
+    <div>
+      <div class="pg-title">Market Movers — Top Gainers &amp; Losers</div>
+      <div class="pg-sub" id="metaTxt">Loading real AngelOne SmartAPI NSE quotes...</div>
+    </div>
+    <button class="btn primary" id="refreshBtn">↻ Refresh</button>
+  </div>
+
+  <div class="controls">
+    <input type="text" id="qInput" placeholder="Search symbol (e.g. RELIANCE, LODHA)..." />
+    <select id="exchSel" title="Exchange">
+      <option value="NSE">NSE (Live Feed)</option>
+      <option value="BSE" disabled>BSE (Not connected)</option>
+    </select>
+    <select id="sortSel">
+      <option value="pct">Sort: % Change</option>
+      <option value="vol">Sort: Volume</option>
+    </select>
+    <select id="limSel">
+      <option value="10">Show Top 10</option>
+      <option value="20" selected>Show Top 20</option>
+      <option value="50">Show All (50)</option>
+    </select>
+  </div>
+
+  <!-- Section A: Top Gainers -->
+  <section class="sec">
+    <div class="sec-hd g">
+      <h2>▲ Top Gainers</h2>
+      <div class="tabs" id="gTabs">
+        <button class="tab active" data-cat="fno">F&amp;O Gainers</button>
+        <button class="tab" data-cat="normal">Normal (Non-F&amp;O)</button>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th>Symbol</th><th>LTP</th><th>Prev Close</th><th>Change (₹)</th><th>Change (%)</th><th>Volume</th><th>Day High</th><th>Day Low</th>
+        </tr></thead>
+        <tbody id="gBody"></tbody>
+      </table>
+    </div>
+    <div class="foot-bar"><span id="gCount">-</span><span>Strictly disjoint F&amp;O vs Non-F&amp;O universe</span></div>
+  </section>
+
+  <!-- Section B: Top Losers -->
+  <section class="sec">
+    <div class="sec-hd l">
+      <h2>▼ Top Losers</h2>
+      <div class="tabs" id="lTabs">
+        <button class="tab active" data-cat="fno">F&amp;O Losers</button>
+        <button class="tab" data-cat="normal">Normal (Non-F&amp;O)</button>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th>Symbol</th><th>LTP</th><th>Prev Close</th><th>Change (₹)</th><th>Change (%)</th><th>Volume</th><th>Day High</th><th>Day Low</th>
+        </tr></thead>
+        <tbody id="lBody"></tbody>
+      </table>
+    </div>
+    <div class="foot-bar"><span id="lCount">-</span><span>Source: AngelOne SmartAPI (zero fake data)</span></div>
+  </section>
+</div>
+
+<script>
+let data = null;
+let gCat = "fno", lCat = "fno";
+const fmt = (n) => Number(n || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmtVol = (v) => {
+  v = Number(v || 0);
+  if (v >= 1e7) return (v / 1e7).toFixed(2) + " Cr";
+  if (v >= 1e5) return (v / 1e5).toFixed(2) + " L";
+  if (v >= 1e3) return (v / 1e3).toFixed(1) + "k";
+  return String(v);
+};
+
+function renderTable(rows, bodyId, countId, isGain) {
+  const q = document.getElementById("qInput").value.trim().toUpperCase();
+  const sortBy = document.getElementById("sortSel").value;
+  const lim = Number(document.getElementById("limSel").value) || 20;
+  let list = [...(rows || [])];
+  if (q) list = list.filter(r => r.sym.toUpperCase().includes(q));
+  if (sortBy === "vol") {
+    list.sort((a, b) => (b.vol || 0) - (a.vol || 0));
+  } else {
+    list.sort((a, b) => isGain ? (b.pct - a.pct) : (a.pct - b.pct));
+  }
+  const shown = list.slice(0, lim);
+  const tb = document.getElementById(bodyId);
+  document.getElementById(countId).textContent = `Showing ${shown.length} of ${list.length}`;
+  if (!shown.length) {
+    tb.innerHTML = `<tr><td colspan="8" class="empty">No matching stocks available.</td></tr>`;
+    return;
+  }
+  tb.innerHTML = shown.map(r => {
+    const cls = r.pct >= 0 ? "pos" : "neg";
+    const sign = r.chg >= 0 ? "+" : "";
+    return `<tr>
+      <td>${r.sym}<span class="tag ${r.fno ? "" : "norm"}">${r.fno ? "F&O" : "EQ"}</span></td>
+      <td>₹${fmt(r.ltp)}</td>
+      <td style="color:var(--muted);">₹${fmt(r.prev_close)}</td>
+      <td class="${cls}">${sign}${fmt(r.chg)}</td>
+      <td><span class="chip ${cls}">${sign}${r.pct.toFixed(2)}%</span></td>
+      <td>${fmtVol(r.vol)}</td>
+      <td style="color:var(--muted);">₹${fmt(r.high)}</td>
+      <td style="color:var(--muted);">₹${fmt(r.low)}</td>
+    </tr>`;
+  }).join("");
+}
+
+function renderAll() {
+  if (!data) return;
+  const c = data.counts || {};
+  document.getElementById("metaTxt").textContent =
+    `Updated: ${data.updated_at} · Status: ${data.market_status} · ${data.source} · F&O: ${c.fno_fetched || 0}/${c.fno_universe || 0} · Non-F&O sample: ${c.normal_fetched || 0}/${c.normal_sample || 0}`;
+  renderTable(gCat === "fno" ? data.fno_gainers : data.normal_gainers, "gBody", "gCount", true);
+  renderTable(lCat === "fno" ? data.fno_losers : data.normal_losers, "lBody", "lCount", false);
+}
+
+function loadData() {
+  document.getElementById("metaTxt").textContent = "Refreshing real NSE quotes...";
+  fetch("market_movers_live.json?t=" + Date.now())
+    .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(d => { data = d; renderAll(); })
+    .catch(err => {
+      document.getElementById("metaTxt").textContent = `Error loading market_movers_live.json (${err.message}).`;
+      document.getElementById("gBody").innerHTML = `<tr><td colspan="8" class="empty">Live feed unavailable right now.</td></tr>`;
+      document.getElementById("lBody").innerHTML = `<tr><td colspan="8" class="empty">Live feed unavailable right now.</td></tr>`;
+    });
+}
+
+document.querySelectorAll("#gTabs .tab").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#gTabs .tab").forEach(x => x.classList.remove("active"));
+  b.classList.add("active"); gCat = b.dataset.cat; renderAll();
+}));
+document.querySelectorAll("#lTabs .tab").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#lTabs .tab").forEach(x => x.classList.remove("active"));
+  b.classList.add("active"); lCat = b.dataset.cat; renderAll();
+}));
+document.getElementById("qInput").addEventListener("input", renderAll);
+document.getElementById("sortSel").addEventListener("change", renderAll);
+document.getElementById("limSel").addEventListener("change", renderAll);
+document.getElementById("refreshBtn").addEventListener("click", loadData);
+
+loadData();
+setInterval(() => {
+  if (data && data.market_status === "OPEN") loadData();
+}, 60000);
+</script>
+<script src="shell.js" defer></script>
+</body>
+</html>
