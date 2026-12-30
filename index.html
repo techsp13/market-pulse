@@ -1078,15 +1078,6 @@ function renderMarketPulse() {
       hmFn: r => `R.Fac ${Number(r.rfac).toFixed(2)}`,
       mobCardFn: r => mobCardBase(r, `<div class="mp-mc-metric-single"><div class="mp-mc-lbl">R.Fac</div><div class="mp-mc-val-lg">${Number(r.rfac).toFixed(2)}</div></div>`),
     }),
-    renderScannerCard({
-      id: 'highPow', title: 'High Power Stocks', thumb: THUMB_SVGS.highPow, showSideFilters: false,
-      tip: 'Highest institutional cash turnover (T.O. in Crores) F&O stocks today.',
-      rows: latestData.high_power || [],
-      thead: '<th>SYMBOL</th><th class="center">%</th><th class="right">T.O.</th>',
-      rowFn: r => `<tr>${symCellHtml(r)}<td class="center">${pctChip(r.pct)}</td><td class="right mp-num">${Number(r.to_cr).toFixed(2)}</td></tr>`,
-      hmFn: r => `₹${Number(r.to_cr).toFixed(0)} Cr`,
-      mobCardFn: r => mobCardBase(r, `<div class="mp-mc-metric-single"><div class="mp-mc-lbl">T.O.</div><div class="mp-mc-val-lg">₹${Number(r.to_cr).toFixed(0)}Cr</div></div>`),
-    }),
   ];
   return `${renderRegimeMeterHtml()}<div class="mp-grid-prod-2">${cards.join('')}</div>`;
 }
