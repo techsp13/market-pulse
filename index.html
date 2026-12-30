@@ -622,6 +622,10 @@
 <script>
 let currentPage = 'marketPulse';
 let latestData = null;
+let eqMoversData = { normal_gainers: [], normal_losers: [] };
+fetch('./market_movers_live.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).then(d => {
+  if (d) { eqMoversData = d; if (latestData && typeof renderAll === 'function') renderAll(); }
+}).catch(() => {});
 let livePaused = false;
 const DATA_URL = location.hostname.includes('github.io') ? './market_pulse_live.json' : '/api/data';
 
@@ -1070,13 +1074,31 @@ function renderMarketPulse() {
       mobCardFn: r => mobCardBase(r, `<div class="mp-mc-metric-single"><div class="mp-mc-lbl">R.Fac</div><div class="mp-mc-val-lg">${Number(r.rfac).toFixed(2)}</div></div>`),
     }),
     renderScannerCard({
-      id: 'losers', title: 'Top Losers', thumb: THUMB_SVGS.losers, showSideFilters: false,
+      id: 'losers', title: 'Top Losers (F&O)', thumb: THUMB_SVGS.losers, showSideFilters: false,
       tip: 'Top declining F&O stocks ranked by % drop today alongside R.Fac.',
       rows: latestData.top_losers || [],
       thead: '<th>SYMBOL</th><th class="center">%</th><th class="right">R.FAC</th>',
       rowFn: r => `<tr>${symCellHtml(r)}<td class="center">${pctChip(r.pct)}</td><td class="right mp-num">${Number(r.rfac).toFixed(2)}</td></tr>`,
       hmFn: r => `R.Fac ${Number(r.rfac).toFixed(2)}`,
       mobCardFn: r => mobCardBase(r, `<div class="mp-mc-metric-single"><div class="mp-mc-lbl">R.Fac</div><div class="mp-mc-val-lg">${Number(r.rfac).toFixed(2)}</div></div>`),
+    }),
+    renderScannerCard({
+      id: 'eqGainers', title: 'Equity Top Gainers', thumb: THUMB_SVGS.gainers, showSideFilters: false,
+      tip: 'Top advancing Non-F&O NSE equity stocks (250 liquid universe, zero F&O overlap).',
+      rows: (eqMoversData.normal_gainers || []).map(x => ({ sym: x.sym, ltp: x.ltp, pct: x.pct, vol: x.vol, sgn: 'BULL' })),
+      thead: '<th>SYMBOL</th><th class="center">%</th><th class="right">LTP</th>',
+      rowFn: r => `<tr>${symCellHtml(r)}<td class="center">${pctChip(r.pct)}</td><td class="right mp-num">₹${Number(r.ltp).toFixed(2)}</td></tr>`,
+      hmFn: r => `₹${Number(r.ltp).toFixed(2)}`,
+      mobCardFn: r => mobCardBase(r, `<div class="mp-mc-metric-single"><div class="mp-mc-lbl">LTP</div><div class="mp-mc-val-lg">₹${Number(r.ltp).toFixed(1)}</div></div>`),
+    }),
+    renderScannerCard({
+      id: 'eqLosers', title: 'Equity Top Losers', thumb: THUMB_SVGS.losers, showSideFilters: false,
+      tip: 'Top declining Non-F&O NSE equity stocks (250 liquid universe, zero F&O overlap).',
+      rows: (eqMoversData.normal_losers || []).map(x => ({ sym: x.sym, ltp: x.ltp, pct: x.pct, vol: x.vol, sgn: 'BEAR' })),
+      thead: '<th>SYMBOL</th><th class="center">%</th><th class="right">LTP</th>',
+      rowFn: r => `<tr>${symCellHtml(r)}<td class="center">${pctChip(r.pct)}</td><td class="right mp-num">₹${Number(r.ltp).toFixed(2)}</td></tr>`,
+      hmFn: r => `₹${Number(r.ltp).toFixed(2)}`,
+      mobCardFn: r => mobCardBase(r, `<div class="mp-mc-metric-single"><div class="mp-mc-lbl">LTP</div><div class="mp-mc-val-lg">₹${Number(r.ltp).toFixed(1)}</div></div>`),
     }),
   ];
   return `${renderRegimeMeterHtml()}<div class="mp-grid-prod-2">${cards.join('')}</div>`;
