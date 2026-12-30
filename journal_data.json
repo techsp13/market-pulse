@@ -1,0 +1,48 @@
+{
+  "updated_at": "2026-12-30 17:58:00 IST",
+  "note": "Verified Zerodha EOD records only. Earlier dates not guessed — add from Console P&L export if desired.",
+  "days": [
+    {
+      "date": "2026-12-29",
+      "gross": 3551.25,
+      "charges": 407.50,
+      "net": 3143.75,
+      "orders": 16,
+      "wins": 4,
+      "losses": 4,
+      "regime": "Mixed / Expiry",
+      "note": "Est. charges range Rs.360-455 (midpoint used). Guard bug stopped 25300PE for -Rs.32.50 (fixed).",
+      "trades": [
+        { "sym": "NIFTY26DEC25300PE", "time": "EOD", "pnl": 2925.00, "type": "NFO" },
+        { "sym": "TEGA (#1)", "time": "EOD", "pnl": 1443.00, "type": "NSE" },
+        { "sym": "NIFTY26DEC25250PE", "time": "EOD", "pnl": 490.75, "type": "NFO" },
+        { "sym": "HSCL", "time": "EOD", "pnl": 414.00, "type": "NSE" },
+        { "sym": "NIFTY26DEC25300PE (guard)", "time": "11:32", "pnl": -32.50, "type": "NFO" },
+        { "sym": "INOXWIND", "time": "EOD", "pnl": -90.00, "type": "NSE" },
+        { "sym": "TEGA (#2)", "time": "EOD", "pnl": -585.00, "type": "NSE" },
+        { "sym": "NIFTY26DEC25150PE", "time": "EOD", "pnl": -1046.50, "type": "NFO" }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "gross": 6290.25,
+      "charges": 643.58,
+      "net": 5646.67,
+      "orders": 18,
+      "wins": 4,
+      "losses": 4,
+      "regime": "TRENDING BEAR",
+      "note": "4 NSE (Rs.143.33) + 14 NFO (Rs.500.25). Fixed 10% peak trail captured 3 PE winners; R:R 2.37:1.",
+      "trades": [
+        { "sym": "ABSLAMC", "time": "09:50:46", "pnl": 833.85, "type": "NSE" },
+        { "sym": "NUVOCO", "time": "10:32:25", "pnl": -1518.10, "type": "NSE" },
+        { "sym": "NIFTY2710525400PE", "time": "11:13:02", "pnl": 3675.75, "type": "NFO" },
+        { "sym": "NIFTY2710525200PE", "time": "11:41:38", "pnl": -1579.50, "type": "NFO" },
+        { "sym": "NIFTY2710525150PE", "time": "12:56:58", "pnl": 3211.00, "type": "NFO" },
+        { "sym": "NIFTY2710525050PE", "time": "13:32:22", "pnl": 3152.50, "type": "NFO" },
+        { "sym": "NIFTY2710524950PE", "time": "13:58:49", "pnl": -698.75, "type": "NFO" },
+        { "sym": "NIFTY2710525300CE", "time": "14:50:49", "pnl": -786.50, "type": "NFO" }
+      ]
+    }
+  ]
+}
