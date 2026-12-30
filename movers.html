@@ -97,11 +97,39 @@
   }
   .tag.norm { background: rgba(148,163,184,0.14); color: var(--muted); }
   .foot-bar {
-    display: flex; justify-content: space-between; align-items: center;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
     padding: 8px 14px; font-size: 11px; color: var(--muted);
     border-top: 1px solid var(--border);
   }
   .empty { padding: 26px; text-align: center; color: var(--muted); font-size: 13px; }
+  .m-cards { display: none; padding: 8px; }
+  .m-card {
+    background: var(--card2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 11px; margin-bottom: 7px;
+  }
+  .m-card:last-child { margin-bottom: 0; }
+  .m-row1 { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .m-sym { font-size: 13px; font-weight: 800; color: #f8fafc; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .m-ltp-wrap { display: flex; align-items: center; gap: 7px; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+  .m-ltp { font-size: 13px; font-weight: 700; }
+  .m-row2 {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    margin-top: 7px; padding-top: 7px; border-top: 1px solid rgba(30,41,59,0.65);
+    font-size: 10px; font-variant-numeric: tabular-nums;
+  }
+  .m-stat { display: flex; flex-direction: column; gap: 1px; color: var(--muted); }
+  .m-stat strong { color: var(--text); font-size: 11px; }
+  @media (max-width: 680px) {
+    .wrap { padding: 12px 10px 24px; }
+    .pg-title { font-size: 17px; }
+    .controls { padding: 9px; gap: 6px; }
+    .controls input { flex: 1 1 100%; min-width: 0; }
+    .controls select { flex: 1 1 calc(50% - 4px); min-width: 0; }
+    .tbl-wrap { display: none; }
+    .m-cards { display: block; }
+    .sec-hd { padding: 10px 11px; }
+    .tab { padding: 6px 10px; }
+  }
 </style>
 </head>
 <body>
@@ -148,6 +176,7 @@
         <tbody id="gBody"></tbody>
       </table>
     </div>
+    <div class="m-cards" id="gCards"></div>
     <div class="foot-bar"><span id="gCount">-</span><span>Strictly disjoint F&amp;O vs Non-F&amp;O universe</span></div>
   </section>
 
@@ -168,6 +197,7 @@
         <tbody id="lBody"></tbody>
       </table>
     </div>
+    <div class="m-cards" id="lCards"></div>
     <div class="foot-bar"><span id="lCount">-</span><span>Source: AngelOne SmartAPI (zero fake data)</span></div>
   </section>
 </div>
@@ -184,7 +214,7 @@ const fmtVol = (v) => {
   return String(v);
 };
 
-function renderTable(rows, bodyId, countId, isGain) {
+function renderTable(rows, bodyId, cardsId, countId, isGain) {
   const q = document.getElementById("qInput").value.trim().toUpperCase();
   const sortBy = document.getElementById("sortSel").value;
   const lim = Number(document.getElementById("limSel").value) || 20;
@@ -197,9 +227,11 @@ function renderTable(rows, bodyId, countId, isGain) {
   }
   const shown = list.slice(0, lim);
   const tb = document.getElementById(bodyId);
+  const mc = document.getElementById(cardsId);
   document.getElementById(countId).textContent = `Showing ${shown.length} of ${list.length}`;
   if (!shown.length) {
     tb.innerHTML = `<tr><td colspan="8" class="empty">No matching stocks available.</td></tr>`;
+    mc.innerHTML = `<div class="empty">No matching stocks available.</div>`;
     return;
   }
   tb.innerHTML = shown.map(r => {
@@ -216,6 +248,22 @@ function renderTable(rows, bodyId, countId, isGain) {
       <td style="color:var(--muted);">₹${fmt(r.low)}</td>
     </tr>`;
   }).join("");
+  mc.innerHTML = shown.map(r => {
+    const cls = r.pct >= 0 ? "pos" : "neg";
+    const sign = r.chg >= 0 ? "+" : "";
+    return `<div class="m-card">
+      <div class="m-row1">
+        <div class="m-sym">${r.sym}<span class="tag ${r.fno ? "" : "norm"}">${r.fno ? "F&O" : "EQ"}</span></div>
+        <div class="m-ltp-wrap"><span class="m-ltp">₹${fmt(r.ltp)}</span><span class="chip ${cls}">${sign}${r.pct.toFixed(2)}%</span></div>
+      </div>
+      <div class="m-row2">
+        <div class="m-stat">Prev<strong>₹${fmt(r.prev_close)}</strong></div>
+        <div class="m-stat">Chg<strong class="${cls}">${sign}${fmt(r.chg)}</strong></div>
+        <div class="m-stat">Vol<strong>${fmtVol(r.vol)}</strong></div>
+        <div class="m-stat">H/L<strong>${r.high.toFixed(0)}/${r.low.toFixed(0)}</strong></div>
+      </div>
+    </div>`;
+  }).join("");
 }
 
 function renderAll() {
@@ -223,8 +271,8 @@ function renderAll() {
   const c = data.counts || {};
   document.getElementById("metaTxt").textContent =
     `Updated: ${data.updated_at} · Status: ${data.market_status} · ${data.source} · F&O: ${c.fno_fetched || 0}/${c.fno_universe || 0} · Non-F&O sample: ${c.normal_fetched || 0}/${c.normal_sample || 0}`;
-  renderTable(gCat === "fno" ? data.fno_gainers : data.normal_gainers, "gBody", "gCount", true);
-  renderTable(lCat === "fno" ? data.fno_losers : data.normal_losers, "lBody", "lCount", false);
+  renderTable(gCat === "fno" ? data.fno_gainers : data.normal_gainers, "gBody", "gCards", "gCount", true);
+  renderTable(lCat === "fno" ? data.fno_losers : data.normal_losers, "lBody", "lCards", "lCount", false);
 }
 
 function loadData() {
