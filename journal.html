@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
+<title>Personal Trading Journal — Day-Wise P&L</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --card: #0f172a;
+    --card2: #162036;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --green: #22c55e;
+    --green-bg: rgba(34,197,94,0.14);
+    --red: #ef4444;
+    --red-bg: rgba(239,68,68,0.14);
+    --blue: #38bdf8;
+    --amber: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+    padding: 12px 12px 48px; max-width: 960px; margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+  }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; flex-wrap: wrap; margin-bottom: 12px;
+  }
+  .title { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .nav { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav a {
+    text-decoration: none; color: var(--muted); background: var(--card);
+    border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px;
+    font-size: 12px; font-weight: 600;
+  }
+  .nav a.active { color: var(--blue); border-color: rgba(56,189,248,0.4); }
+  .sub { font-size: 11px; color: var(--muted); margin-bottom: 12px; line-height: 1.4; }
+  .kpis {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px;
+  }
+  @media (min-width: 640px) { .kpis { grid-template-columns: repeat(4, 1fr); } }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px 12px;
+  }
+  .kpi .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .kpi .val { font-size: 19px; font-weight: 700; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .kpi .subv { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .pos { color: var(--green); }
+  .neg { color: var(--red); }
+  .panel {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px; margin-bottom: 12px;
+  }
+  .panel h2 { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 10px; }
+  .cal {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 6px;
+  }
+  .tile {
+    border-radius: 10px; padding: 8px 6px; text-align: center; cursor: pointer;
+    border: 1px solid var(--border); transition: transform .1s ease;
+  }
+  .tile:active { transform: scale(0.97); }
+  .tile.win { background: var(--green-bg); border-color: rgba(34,197,94,0.35); }
+  .tile.loss { background: var(--red-bg); border-color: rgba(239,68,68,0.35); }
+  .tile.sel { outline: 2px solid var(--blue); }
+  .tile .d { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .tile .p { font-size: 12px; font-weight: 700; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .day-card {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 10px; margin-bottom: 8px; overflow: hidden;
+  }
+  .day-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 12px; cursor: pointer; gap: 8px;
+  }
+  .day-head .left { display: flex; flex-direction: column; gap: 2px; }
+  .day-head .dt { font-size: 14px; font-weight: 700; }
+  .day-head .meta { font-size: 11px; color: var(--muted); }
+  .day-head .right { text-align: right; font-variant-numeric: tabular-nums; }
+  .day-head .net { font-size: 15px; font-weight: 700; }
+  .day-head .gc { font-size: 11px; color: var(--muted); }
+  .trades { border-top: 1px solid var(--border); padding: 8px 12px; display: none; }
+  .day-card.open .trades { display: block; }
+  .tr {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 5px 0; border-bottom: 1px solid rgba(30,41,59,0.5); font-size: 12px;
+  }
+  .tr:last-child { border-bottom: none; }
+  .badge {
+    font-size: 10px; padding: 1px 5px; border-radius: 4px;
+    background: rgba(148,163,184,0.14); color: var(--muted); margin-left: 5px;
+  }
+  .note { font-size: 11px; color: var(--amber); margin-top: 6px; line-height: 1.4; }
+  svg { width: 100%; height: 150px; display: block; }
+  .empty { text-align: center; color: var(--muted); padding: 24px; font-size: 13px; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="title">📓 Personal Trading Journal</div>
+    <div class="nav">
+      <a href="index.html">Market Pulse</a>
+      <a href="orderblock.html">Order Flow</a>
+      <a href="journal.html" class="active">Journal</a>
+    </div>
+  </div>
+  <div class="sub" id="updatedTxt">Loading verified Zerodha EOD records...</div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="panel">
+    <h2>Cumulative Net Equity Curve (After Charges)</h2>
+    <div id="chartWrap"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Day-Wise Heatmap (Tap a Day)</h2>
+    <div class="cal" id="cal"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Daily Log & Trade Breakdown</h2>
+    <div id="list"></div>
+  </div>
+
+<script>
+const fmtRs = (n, sign = true) => {
+  const s = sign ? (n >= 0 ? "+" : "-") : (n < 0 ? "-" : "");
+  return `${s}₹${Math.abs(n).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+};
+const fmtShort = (n) => {
+  const s = n >= 0 ? "+" : "-";
+  const a = Math.abs(n);
+  return a >= 1000 ? `${s}₹${(a / 1000).toFixed(2)}k` : `${s}₹${a.toFixed(0)}`;
+};
+
+function render(data) {
+  const days = [...(data.days || [])].sort((a, b) => a.date.localeCompare(b.date));
+  document.getElementById("updatedTxt").textContent =
+    `Updated: ${data.updated_at || "-"} · ${data.note || "Verified records only (100% statutory charges deducted)."}`;
+
+  if (!days.length) {
+    document.getElementById("list").innerHTML = `<div class="empty">No recorded trading days yet.</div>`;
+    return;
+  }
+
+  let totGross = 0, totChg = 0, totNet = 0, winsD = 0, lossD = 0;
+  let allW = [], allL = [];
+  let peak = 0, cum = 0, maxDD = 0;
+  let curWinS = 0, maxWinS = 0, curLossS = 0, maxLossS = 0;
+  const curve = [{ date: "Start", val: 0 }];
+
+  days.forEach(d => {
+    totGross += +d.gross || 0;
+    totChg += +d.charges || 0;
+    totNet += +d.net || 0;
+    cum += +d.net || 0;
+    peak = Math.max(peak, cum);
+    maxDD = Math.min(maxDD, cum - peak);
+    curve.push({ date: d.date, val: cum });
+    if (d.net >= 0) {
+      winsD++; curWinS++; curLossS = 0; maxWinS = Math.max(maxWinS, curWinS);
+    } else {
+      lossD++; curLossS++; curWinS = 0; maxLossS = Math.max(maxLossS, curLossS);
+    }
+    (d.trades || []).forEach(t => {
+      if (t.pnl > 0) allW.push(t.pnl);
+      else if (t.pnl < 0) allL.push(t.pnl);
+    });
+  });
+
+  const avgW = allW.length ? allW.reduce((a, b) => a + b, 0) / allW.length : 0;
+  const avgL = allL.length ? allL.reduce((a, b) => a + b, 0) / allL.length : 0;
+  const rr = avgL < 0 ? (avgW / Math.abs(avgL)).toFixed(2) : "-";
+  const wrD = ((winsD / days.length) * 100).toFixed(0);
+  const trWr = (allW.length + allL.length) ? ((allW.length / (allW.length + allL.length)) * 100).toFixed(0) : "-";
+
+  document.getElementById("kpis").innerHTML = `
+    <div class="kpi"><div class="lbl">Total Net P&amp;L</div><div class="val ${totNet >= 0 ? "pos" : "neg"}">${fmtRs(totNet)}</div><div class="subv">Gross ${fmtRs(totGross)}</div></div>
+    <div class="kpi"><div class="lbl">Est. Charges</div><div class="val neg">-${fmtRs(totChg, false)}</div><div class="subv">${totGross > 0 ? ((totChg / totGross) * 100).toFixed(1) : "0.0"}% of gross</div></div>
+    <div class="kpi"><div class="lbl">Day Streak</div><div class="val pos">${curWinS > 0 ? `${curWinS}W` : `${curLossS}L`}</div><div class="subv">Best ${maxWinS}W · Worst ${maxLossS}L</div></div>
+    <div class="kpi"><div class="lbl">Max Drawdown</div><div class="val ${maxDD < 0 ? "neg" : "pos"}">${fmtRs(maxDD)}</div><div class="subv">Day WR ${wrD}% (${winsD}W/${lossD}L)</div></div>
+    <div class="kpi"><div class="lbl">Trade Win Rate</div><div class="val">${trWr}%</div><div class="subv">${allW.length}W / ${allL.length}L trades</div></div>
+    <div class="kpi"><div class="lbl">Avg Win (Gross)</div><div class="val pos">${fmtRs(avgW)}</div><div class="subv">Avg Loss ${fmtRs(avgL)}</div></div>
+    <div class="kpi"><div class="lbl">Reward : Risk</div><div class="val">${rr} : 1</div><div class="subv">20–50 trade sample goal</div></div>
+    <div class="kpi"><div class="lbl">Tracked Days</div><div class="val">${days.length}</div><div class="subv">Auto-saved @ 15:35 IST</div></div>
+  `;
+
+  // SVG Equity Curve
+  const W = 600, H = 140, pad = 22;
+  const vals = curve.map(c => c.val);
+  const minV = Math.min(0, ...vals), maxV = Math.max(100, ...vals);
+  const span = Math.max(1, maxV - minV);
+  const xOf = i => pad + (i / Math.max(1, curve.length - 1)) * (W - pad * 2);
+  const yOf = v => H - pad - ((v - minV) / span) * (H - pad * 2);
+  const pts = curve.map((c, i) => `${xOf(i).toFixed(1)},${yOf(c.val).toFixed(1)}`).join(" ");
+  const stroke = totNet >= 0 ? "#22c55e" : "#ef4444";
+  const area = `${xOf(0).toFixed(1)},${yOf(0).toFixed(1)} ${pts} ${xOf(curve.length - 1).toFixed(1)},${yOf(0).toFixed(1)}`;
+  document.getElementById("chartWrap").innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+      <line x1="${pad}" y1="${yOf(0).toFixed(1)}" x2="${W - pad}" y2="${yOf(0).toFixed(1)}" stroke="#334155" stroke-dasharray="4 4" />
+      <polygon points="${area}" fill="${totNet >= 0 ? "rgba(34,197,94,0.14)" : "rgba(239,68,68,0.14)"}" />
+      <polyline points="${pts}" fill="none" stroke="${stroke}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      ${curve.map((c, i) => `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(c.val).toFixed(1)}" r="4" fill="${stroke}"><title>${c.date}: ${fmtRs(c.val)}</title></circle>`).join("")}
+    </svg>
+  `;
+
+  // Heatmap
+  const calEl = document.getElementById("cal");
+  const listEl = document.getElementById("list");
+  calEl.innerHTML = "";
+  listEl.innerHTML = "";
+
+  [...days].reverse().forEach((d, idx) => {
+    const dtShort = d.date.slice(5);
+    const tile = document.createElement("div");
+    tile.className = `tile ${d.net >= 0 ? "win" : "loss"}`;
+    tile.innerHTML = `<div class="d">${dtShort}</div><div class="p ${d.net >= 0 ? "pos" : "neg"}">${fmtShort(d.net)}</div>`;
+    calEl.appendChild(tile);
+
+    const card = document.createElement("div");
+    card.className = `day-card${idx === 0 ? " open" : ""}`;
+    card.id = `day-${d.date}`;
+    const tradesHtml = (d.trades || []).map(t => `
+      <div class="tr">
+        <div><strong>${t.sym}</strong><span class="badge">${t.type || ""}</span><span class="badge">${t.time || ""}</span></div>
+        <div class="${t.pnl >= 0 ? "pos" : "neg"}" style="font-weight:700;font-variant-numeric:tabular-nums;">${fmtRs(t.pnl)}</div>
+      </div>
+    `).join("");
+    card.innerHTML = `
+      <div class="day-head">
+        <div class="left">
+          <div class="dt">${d.date} <span class="badge">${d.regime || "LIVE"}</span></div>
+          <div class="meta">${d.wins}W / ${d.losses}L · ${d.orders} orders</div>
+        </div>
+        <div class="right">
+          <div class="net ${d.net >= 0 ? "pos" : "neg"}">${fmtRs(d.net)}</div>
+          <div class="gc">G ${fmtShort(d.gross)} · Chg -₹${(+d.charges).toFixed(0)}</div>
+        </div>
+      </div>
+      <div class="trades">
+        ${tradesHtml || `<div class="meta">No individual trade rows saved.</div>`}
+        ${d.note ? `<div class="note">📝 ${d.note}</div>` : ""}
+      </div>
+    `;
+    card.querySelector(".day-head").addEventListener("click", () => card.classList.toggle("open"));
+    tile.addEventListener("click", () => {
+      document.querySelectorAll(".tile").forEach(x => x.classList.remove("sel"));
+      tile.classList.add("sel");
+      card.classList.add("open");
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    listEl.appendChild(card);
+  });
+}
+
+fetch("journal_data.json?t=" + Date.now())
+  .then(r => r.json())
+  .then(render)
+  .catch(() => {
+    document.getElementById("updatedTxt").textContent = "Failed to load journal_data.json";
+  });
+</script>
+</body>
+</html>
