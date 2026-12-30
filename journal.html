@@ -106,6 +106,27 @@
     .tile .p { font-size: 13px; }
     .tile .wl { font-size: 10px; }
   }
+  @media (max-width: 540px) {
+    .wrap { padding: 12px 10px 24px; }
+    .pg-title { font-size: 17px; }
+    .actions { width: 100%; }
+    .actions .btn { flex: 1; text-align: center; padding: 9px 8px; }
+    .kpis { gap: 7px; }
+    .kpi { padding: 9px 10px; }
+    .kpi .val { font-size: 15px; }
+    .cal-dow, .cal { gap: 3px; }
+    .tile { min-height: 50px; padding: 4px 2px; border-radius: 7px; }
+    .tile .d { font-size: 10px; }
+    .tile .p { font-size: 9px; margin-top: 2px; }
+    .tile .wl { font-size: 8px; }
+    .cal-month-lbl { min-width: 108px; font-size: 12px; }
+    .filters { width: 100%; }
+    .filters input { flex: 1 1 100%; min-width: 0; }
+    .filters select { flex: 1 1 calc(50% - 4px); min-width: 0; }
+    .fgrid { grid-template-columns: 1fr; }
+    .tr { flex-direction: column; align-items: stretch; }
+    .tr-right { justify-content: flex-end; }
+  }
 
   .day-card {
     background: var(--card2); border: 1px solid var(--border);
