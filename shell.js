@@ -78,6 +78,9 @@
     </aside>
 
     <header class="tp-topbar">
+      <button type="button" class="tp-icon-btn tp-menu-btn" id="tpMenuBtn" aria-label="Open menu">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
       <div class="tp-crumb">
         <span class="root">TradePulse Pro</span>
         <span class="sep">/</span>
@@ -101,6 +104,35 @@
       `).join("")}
     </nav>
 
+    <div class="tp-drawer-bg" id="tpDrawerBg"></div>
+    <aside class="tp-drawer" id="tpDrawer" aria-label="Mobile drawer">
+      <div class="tp-brand" style="justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="tp-logo">TP</div>
+          <div class="tp-brand-text">
+            <div class="tp-brand-name">TradePulse Pro</div>
+            <div class="tp-brand-sub">SmartAPI Terminal</div>
+          </div>
+        </div>
+        <button type="button" class="tp-icon-btn" id="tpDrawerClose" aria-label="Close menu">✕</button>
+      </div>
+      <div class="tp-sec-lbl">Modules</div>
+      <nav class="tp-nav">
+        ${PAGES.map(p => `
+          <a href="${p.href}" class="${p.id === page ? "active" : ""}">
+            ${p.icon}<span>${p.label}</span>
+          </a>
+        `).join("")}
+        <button type="button" id="tpDrawerSettingsBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+          <span>Settings &amp; Info</span>
+        </button>
+      </nav>
+      <div class="tp-side-foot" style="padding:12px 16px;font-size:11px;color:#64748b;">
+        Profile: <strong style="color:#e2e8f0;">SP · Personal</strong>
+      </div>
+    </aside>
+
     <div class="tp-modal-bg" id="tpModalBg">
       <div class="tp-modal">
         <h3>⚙️ Workspace &amp; Data Sources</h3>
@@ -120,6 +152,15 @@
     document.body.classList.toggle("tp-collapsed");
     localStorage.setItem("tp_sidebar_collapsed", document.body.classList.contains("tp-collapsed") ? "1" : "0");
   });
+
+  const drawer = document.getElementById("tpDrawer");
+  const drawerBg = document.getElementById("tpDrawerBg");
+  const openDrawer = () => { drawer.classList.add("open"); drawerBg.classList.add("open"); };
+  const closeDrawer = () => { drawer.classList.remove("open"); drawerBg.classList.remove("open"); };
+  document.getElementById("tpMenuBtn").addEventListener("click", openDrawer);
+  document.getElementById("tpDrawerClose").addEventListener("click", closeDrawer);
+  drawerBg.addEventListener("click", closeDrawer);
+  document.getElementById("tpDrawerSettingsBtn").addEventListener("click", () => { closeDrawer(); openModal(); });
 
   const modal = document.getElementById("tpModalBg");
   const openModal = () => modal.classList.add("open");
