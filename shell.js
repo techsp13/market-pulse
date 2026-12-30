@@ -3,8 +3,7 @@
   if (document.getElementById("tp-shell-mounted")) return;
   const page = document.documentElement.getAttribute("data-tp-page")
     || (location.pathname.includes("orderblock") ? "orderflow"
-      : location.pathname.includes("journal") ? "journal"
-        : location.pathname.includes("movers") ? "movers" : "finder");
+      : location.pathname.includes("journal") ? "journal" : "finder");
 
   const PAGES = [
     {
@@ -13,13 +12,6 @@
       short: "Finder",
       href: "index.html",
       icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6M11 8v6"/></svg>`
-    },
-    {
-      id: "movers",
-      label: "Market Movers",
-      short: "Movers",
-      href: "movers.html",
-      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>`
     },
     {
       id: "orderflow",
