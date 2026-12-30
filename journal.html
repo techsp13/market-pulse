@@ -193,10 +193,37 @@
   }
   .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
   .err { font-size: 11px; color: var(--red); margin-top: 8px; display: none; }
+  .lock-screen {
+    position: fixed; inset: 0; z-index: 10200;
+    background: #070b14; display: grid; place-items: center; padding: 16px;
+  }
+  .lock-screen.unlocked { display: none; }
+  .lock-box {
+    width: 100%; max-width: 340px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 14px; padding: 22px 20px; text-align: center;
+  }
+  .lock-box h2 { font-size: 17px; margin-bottom: 6px; }
+  .lock-box p { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+  .lock-box input {
+    width: 100%; background: var(--bg); color: var(--text);
+    border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px;
+    font-size: 14px; outline: none; margin-bottom: 10px; text-align: center;
+  }
+  .lock-box input:focus { border-color: var(--blue); }
+  .lock-err { font-size: 11px; color: var(--red); min-height: 16px; margin-top: 6px; }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="lock-screen" id="lockScreen">
+  <form class="lock-box" id="lockForm">
+    <h2>🔒 Private Trading Journal</h2>
+    <p>Enter password to view your personal day-wise P&amp;L journal.</p>
+    <input type="password" id="lockPwd" placeholder="Password" autocomplete="current-password" required />
+    <button type="submit" class="btn primary" style="width:100%;padding:10px;">Unlock Journal</button>
+    <div class="lock-err" id="lockErr"></div>
+  </form>
+</div>
+<div class="wrap" id="journalWrap" style="visibility:hidden;">
   <div class="pg-head">
     <div>
       <div class="pg-title">Personal Trading Journal</div>
@@ -206,6 +233,7 @@
       <button class="btn primary" id="addTradeBtn">+ Add Trade</button>
       <button class="btn" id="exportBtn">Export JSON</button>
       <button class="btn danger" id="resetBtn">Reset Local</button>
+      <button class="btn" id="lockBtn">Lock</button>
     </div>
   </div>
 
@@ -776,14 +804,44 @@ document.getElementById("resetBtn").addEventListener("click", () => {
   renderAll();
 });
 
-loadManual();
-fetch("journal_data.json?t=" + Date.now())
-  .then(r => r.json())
-  .then(d => { baseData = d; renderAll(); })
-  .catch(() => {
-    document.getElementById("updatedTxt").textContent = "Could not load journal_data.json (showing local trades only).";
-    renderAll();
-  });
+const PASS_HASH = "db1e2c2b908abd634a0afe93265cdd9e047a33828f2b23272bf4cabfcd3af0f4";
+const UNLOCK_KEY = "tp_journal_unlocked_v1";
+async function sha256Hex(str) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function bootJournal() {
+  document.getElementById("lockScreen").classList.add("unlocked");
+  document.getElementById("journalWrap").style.visibility = "visible";
+  loadManual();
+  fetch("journal_data.json?t=" + Date.now())
+    .then(r => r.json())
+    .then(d => { baseData = d; renderAll(); })
+    .catch(() => {
+      document.getElementById("updatedTxt").textContent = "Could not load journal_data.json (showing local trades only).";
+      renderAll();
+    });
+}
+document.getElementById("lockForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const h = await sha256Hex(document.getElementById("lockPwd").value);
+  if (h === PASS_HASH) {
+    sessionStorage.setItem(UNLOCK_KEY, "1");
+    document.getElementById("lockErr").textContent = "";
+    bootJournal();
+  } else {
+    document.getElementById("lockErr").textContent = "Incorrect password. Try again.";
+  }
+});
+document.getElementById("lockBtn").addEventListener("click", () => {
+  sessionStorage.removeItem(UNLOCK_KEY);
+  document.getElementById("journalWrap").style.visibility = "hidden";
+  document.getElementById("lockPwd").value = "";
+  document.getElementById("lockScreen").classList.remove("unlocked");
+});
+if (sessionStorage.getItem(UNLOCK_KEY) === "1") {
+  bootJournal();
+}
 </script>
 <script src="shell.js" defer></script>
 </body>
