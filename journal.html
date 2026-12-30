@@ -79,17 +79,33 @@
   }
   .filters input:focus, .filters select:focus { border-color: var(--blue); }
 
-  .cal { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 7px; }
+  .cal-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .cal-month-lbl { font-size: 14px; font-weight: 800; min-width: 128px; text-align: center; color: #f8fafc; }
+  .cal-stat { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--card2); border: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+  .cal-dow { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 5px; }
+  .cal-dow div { text-align: center; font-size: 10px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: .05em; padding: 3px 0; }
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
   .tile {
-    border-radius: 10px; padding: 9px 6px; text-align: center; cursor: pointer;
-    border: 1px solid var(--border); transition: transform .1s;
+    border-radius: 9px; padding: 6px 4px; min-height: 58px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    text-align: left; cursor: pointer; border: 1px solid var(--border);
+    background: rgba(15,23,42,0.45); transition: transform .1s, border-color .15s;
   }
-  .tile:hover { transform: translateY(-1px); }
-  .tile.win { background: var(--green-bg); border-color: rgba(34,197,94,0.35); }
-  .tile.loss { background: var(--red-bg); border-color: rgba(239,68,68,0.35); }
+  .tile:hover { transform: translateY(-1px); border-color: #334155; }
+  .tile.blank { background: transparent; border-color: transparent; cursor: default; pointer-events: none; }
+  .tile.wknd { opacity: 0.42; background: rgba(15,23,42,0.22); }
+  .tile.today { border-color: rgba(56,189,248,0.65); }
+  .tile.win { background: var(--green-bg); border-color: rgba(34,197,94,0.42); }
+  .tile.loss { background: var(--red-bg); border-color: rgba(239,68,68,0.42); }
   .tile.sel { outline: 2px solid var(--blue); }
-  .tile .d { font-size: 11px; color: var(--muted); font-weight: 600; }
-  .tile .p { font-size: 12px; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .tile .d { font-size: 11px; color: var(--muted); font-weight: 700; line-height: 1; }
+  .tile .p { font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile .wl { font-size: 9px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+  @media (min-width: 640px) {
+    .tile { min-height: 70px; padding: 8px 8px; }
+    .tile .p { font-size: 13px; }
+    .tile .wl { font-size: 10px; }
+  }
 
   .day-card {
     background: var(--card2); border: 1px solid var(--border);
@@ -186,7 +202,18 @@
   </div>
 
   <div class="panel">
-    <div class="panel-hd"><h2>Day-Wise Heatmap (Tap a Day to Jump)</h2></div>
+    <div class="panel-hd">
+      <h2>P&amp;L Calendar (Tap Day to View / Add)</h2>
+      <div class="cal-nav">
+        <button class="btn sm" id="calPrevBtn" aria-label="Previous month">◀</button>
+        <div class="cal-month-lbl" id="calMonthLbl">Month YYYY</div>
+        <button class="btn sm" id="calNextBtn" aria-label="Next month">▶</button>
+        <span class="cal-stat" id="calMonthStat">₹0</span>
+      </div>
+    </div>
+    <div class="cal-dow">
+      <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+    </div>
     <div class="cal" id="cal"></div>
   </div>
 
@@ -302,6 +329,9 @@ function calcCharges(seg, side, qty, entry, exit) {
 let baseData = { updated_at: "", note: "", days: [] };
 let manualTrades = [];
 let pendingShot = "";
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+let calInited = false;
 
 function loadManual() {
   try { manualTrades = JSON.parse(localStorage.getItem(LS_KEY) || "[]") || []; }
@@ -436,18 +466,68 @@ function renderAll() {
     </svg>
   ` : `<div class="empty">No monthly data yet.</div>`;
 
-  // Heatmap & Daily List
+  // Monthly Calendar Grid (Mon-Sun)
+  if (!calInited && days.length) {
+    const latest = days[days.length - 1].date;
+    calYear = +latest.slice(0, 4);
+    calMonth = +latest.slice(5, 7) - 1;
+    calInited = true;
+  }
+  const byDate = new Map(days.map(d => [d.date, d]));
+  const moPrefix = `${calYear}-${String(calMonth + 1).padStart(2, "0")}`;
+  const moLabel = new Date(calYear, calMonth, 1).toLocaleString("en-US", { month: "long", year: "numeric" });
+  document.getElementById("calMonthLbl").textContent = moLabel;
+  let moNet = 0, moW = 0, moL = 0;
+  days.forEach(d => {
+    if (d.date.startsWith(moPrefix)) {
+      moNet += +d.net || 0;
+      if (d.net >= 0) moW++; else moL++;
+    }
+  });
+  const moStat = document.getElementById("calMonthStat");
+  moStat.textContent = `${fmtShort(moNet)} · ${moW}W/${moL}L`;
+  moStat.className = `cal-stat ${moNet > 0 ? "pos" : moNet < 0 ? "neg" : ""}`;
+
   const calEl = document.getElementById("cal");
   const listEl = document.getElementById("list");
   calEl.innerHTML = "";
   listEl.innerHTML = "";
 
-  [...days].reverse().forEach((d, idx) => {
+  const firstDow = (new Date(calYear, calMonth, 1).getDay() + 6) % 7; // Mon=0..Sun=6
+  const numDays = new Date(calYear, calMonth + 1, 0).getDate();
+  const todayStr = new Date().toISOString().slice(0, 10);
+  for (let b = 0; b < firstDow; b++) {
+    const bl = document.createElement("div");
+    bl.className = "tile blank";
+    calEl.appendChild(bl);
+  }
+  for (let dayNum = 1; dayNum <= numDays; dayNum++) {
+    const ds = `${moPrefix}-${String(dayNum).padStart(2, "0")}`;
+    const dow = (firstDow + dayNum - 1) % 7;
+    const rec = byDate.get(ds);
     const tile = document.createElement("div");
-    tile.className = `tile ${d.net >= 0 ? "win" : "loss"}`;
-    tile.innerHTML = `<div class="d">${d.date.slice(5)}</div><div class="p ${d.net >= 0 ? "pos" : "neg"}">${fmtShort(d.net)}</div>`;
+    const cls = ["tile"];
+    if (dow >= 5) cls.push("wknd");
+    if (ds === todayStr) cls.push("today");
+    if (rec) cls.push(rec.net >= 0 ? "win" : "loss");
+    tile.className = cls.join(" ");
+    tile.innerHTML = rec
+      ? `<div class="d">${dayNum}</div><div><div class="p ${rec.net >= 0 ? "pos" : "neg"}">${fmtShort(rec.net)}</div><div class="wl">${rec.wins}W/${rec.losses}L</div></div>`
+      : `<div class="d">${dayNum}</div>`;
+    tile.addEventListener("click", () => {
+      document.querySelectorAll(".tile").forEach(x => x.classList.remove("sel"));
+      tile.classList.add("sel");
+      if (rec) {
+        const card = document.getElementById(`day-${ds}`);
+        if (card) { card.classList.add("open"); card.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      } else if (dow < 5) {
+        openAdd(ds);
+      }
+    });
     calEl.appendChild(tile);
+  }
 
+  [...days].reverse().forEach((d, idx) => {
     const fTrades = (d.trades || []).filter(t => {
       if (segF !== "ALL" && (t.type || "").toUpperCase() !== segF) return false;
       if (resF === "WIN" && !(t.pnl > 0)) return false;
@@ -461,6 +541,7 @@ function renderAll() {
     if ((q || segF !== "ALL" || resF !== "ALL") && !fTrades.length) return;
 
     const card = document.createElement("div");
+    card.id = `day-${d.date}`;
     card.className = `day-card${idx === 0 || q || segF !== "ALL" || resF !== "ALL" ? " open" : ""}`;
     card.innerHTML = `
       <div class="day-head">
@@ -503,12 +584,6 @@ function renderAll() {
       </div>
     `;
     card.querySelector(".day-head").addEventListener("click", () => card.classList.toggle("open"));
-    tile.addEventListener("click", () => {
-      document.querySelectorAll(".tile").forEach(x => x.classList.remove("sel"));
-      tile.classList.add("sel");
-      card.classList.add("open");
-      card.scrollIntoView({ behavior: "smooth", block: "center" });
-    });
     card.querySelectorAll("[data-edit]").forEach(b => b.addEventListener("click", () => openEdit(b.dataset.edit)));
     card.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", () => deleteTrade(b.dataset.del)));
     card.querySelectorAll("[data-shot]").forEach(im => im.addEventListener("click", () => {
@@ -564,11 +639,13 @@ document.getElementById("fShot").addEventListener("change", (e) => {
   rd.readAsDataURL(f);
 });
 
-function openAdd() {
+function openAdd(prefillDate) {
   document.getElementById("modalTitle").textContent = "Add Manual Trade";
   document.getElementById("tradeForm").reset();
   document.getElementById("editId").value = "";
-  document.getElementById("fDate").value = new Date().toISOString().slice(0, 10);
+  document.getElementById("fDate").value = (typeof prefillDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(prefillDate))
+    ? prefillDate
+    : new Date().toISOString().slice(0, 10);
   document.getElementById("fTime").value = new Date().toTimeString().slice(0, 5);
   delete document.getElementById("fChg").dataset.manual;
   pendingShot = "";
@@ -649,7 +726,13 @@ document.getElementById("tradeForm").addEventListener("submit", (e) => {
   renderAll();
 });
 
-document.getElementById("addTradeBtn").addEventListener("click", openAdd);
+document.getElementById("addTradeBtn").addEventListener("click", () => openAdd());
+document.getElementById("calPrevBtn").addEventListener("click", () => {
+  calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderAll();
+});
+document.getElementById("calNextBtn").addEventListener("click", () => {
+  calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderAll();
+});
 document.getElementById("cancelModalBtn").addEventListener("click", () => modal.classList.remove("open"));
 modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
 document.getElementById("imgCloseBtn").addEventListener("click", () => document.getElementById("imgModal").classList.remove("open"));
