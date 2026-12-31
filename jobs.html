@@ -133,22 +133,22 @@
   <main class="wrap">
     <div class="hero">
       <div>
-        <h1>Remote Flutter &amp; Java Spring Boot Roles</h1>
-        <p>Target: Senior Flutter (~5.8 yrs) · Product-Based · Remote · Free from 8 Jan 2027 (Real public job APIs only, zero fake listings).</p>
+        <h1>Flutter Remote Jobs Only</h1>
+        <p>Senior Flutter (~5.8 yrs) · Product-Based · 100% Remote · Free from 8 Jan 2027 (Real public job APIs only, zero fake listings).</p>
       </div>
       <div class="meta" id="updatedAt">Loading live feed...</div>
     </div>
 
     <section class="kpis">
-      <div class="kpi"><div class="lbl">Live Roles</div><div class="val" id="kTotal">0</div></div>
-      <div class="kpi"><div class="lbl">Flutter / Dart</div><div class="val" id="kFlutter" style="color:#38bdf8">0</div></div>
-      <div class="kpi"><div class="lbl">Java / Spring</div><div class="val" id="kJava" style="color:#f59e0b">0</div></div>
+      <div class="kpi"><div class="lbl">Flutter Remote</div><div class="val" id="kTotal" style="color:#38bdf8">0</div></div>
+      <div class="kpi"><div class="lbl">Senior / Lead</div><div class="val" id="kFlutter" style="color:#a78bfa">0</div></div>
+      <div class="kpi"><div class="lbl">Worldwide / India</div><div class="val" id="kJava" style="color:#22c55e">0</div></div>
       <div class="kpi"><div class="lbl">Saved</div><div class="val" id="kSaved" style="color:#fcd34d">0</div></div>
       <div class="kpi"><div class="lbl">Applied</div><div class="val" id="kApplied" style="color:#22c55e">0</div></div>
     </section>
 
     <section class="controls">
-      <input type="search" id="q" placeholder="Search title, company, BLoC, Riverpod, India, Java...">
+      <input type="search" id="q" placeholder="Search title, company, BLoC, Riverpod, India...">
       <select id="srcSel">
         <option value="ALL">All Sources</option>
         <option value="Jobicy">Jobicy</option>
@@ -166,10 +166,9 @@
         <option value="hidden">Hidden</option>
       </select>
       <div class="pills">
-        <button class="pill on" data-cat="ALL">All Roles</button>
-        <button class="pill" data-cat="flutter">Flutter / Dart</button>
+        <button class="pill on" data-cat="ALL">All Flutter Remote</button>
         <button class="pill" data-cat="senior">Senior / Lead</button>
-        <button class="pill" data-cat="java">Java / Spring Boot</button>
+        <button class="pill" data-cat="global">India / Worldwide</button>
       </div>
     </section>
 
@@ -204,8 +203,8 @@
 
   function updateKPIs() {
     document.getElementById('kTotal').textContent = ALL.length;
-    document.getElementById('kFlutter').textContent = ALL.filter(j => j.category === 'flutter').length;
-    document.getElementById('kJava').textContent = ALL.filter(j => j.category === 'java').length;
+    document.getElementById('kFlutter').textContent = ALL.filter(j => /senior|sr\b|lead|staff|principal/i.test(j.title)).length;
+    document.getElementById('kJava').textContent = ALL.filter(j => /worldwide|anywhere|global|india|apac/i.test(j.location || '')).length;
     document.getElementById('kSaved').textContent = ALL.filter(j => stOf(j.id) === 'saved').length;
     document.getElementById('kApplied').textContent = ALL.filter(j => stOf(j.id) === 'applied' || stOf(j.id) === 'interview').length;
   }
@@ -219,9 +218,8 @@
       if (stF === 'ACTIVE' && st === 'hidden') return false;
       if (stF !== 'ACTIVE' && st !== stF) return false;
       if (src !== 'ALL' && j.source !== src) return false;
-      if (CAT === 'flutter' && j.category !== 'flutter') return false;
-      if (CAT === 'java' && j.category !== 'java') return false;
       if (CAT === 'senior' && !/senior|sr\b|lead|staff|principal/i.test(j.title)) return false;
+      if (CAT === 'global' && !/worldwide|anywhere|global|india|apac/i.test(j.location || '')) return false;
       if (q) {
         const hay = `${j.title} ${j.company} ${j.location} ${(j.tags||[]).join(' ')} ${j.snippet}`.toLowerCase();
         if (!hay.includes(q)) return false;
