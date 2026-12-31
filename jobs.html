@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flutter Remote Job Radar — Senior Mobile &amp; Spring Boot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080d16;
+    --card: #0f1726;
+    --card2: #141f33;
+    --border: rgba(148,163,184,.16);
+    --text: #e2e8f0;
+    --muted: #8fa3bf;
+    --accent: #38bdf8;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, sans-serif;
+    background: radial-gradient(circle at top left, rgba(56,189,248,.09), transparent 38%), var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 18px;
+    background: rgba(8,13,22,.88); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; letter-spacing: -.01em; }
+  .brand .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+  .nav { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nav a {
+    color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 600;
+    padding: 6px 10px; border-radius: 8px; border: 1px solid transparent;
+  }
+  .nav a:hover { color: var(--text); background: var(--card); }
+  .nav a.active { color: #fff; background: rgba(56,189,248,.16); border-color: rgba(56,189,248,.4); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 18px 16px 60px; }
+  .hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  .hero h1 { margin: 0 0 4px; font-size: 22px; font-weight: 800; }
+  .hero p { margin: 0; color: var(--muted); font-size: 13px; }
+  .meta { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--muted); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+  }
+  .kpi .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .kpi .val { font-size: 22px; font-weight: 800; margin-top: 4px; font-family: 'JetBrains Mono', monospace; }
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px;
+  }
+  .controls input, .controls select {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 11px; font-size: 13px; outline: none;
+  }
+  .controls input { flex: 1; min-width: 190px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+  .pill {
+    cursor: pointer; font-size: 12px; font-weight: 600; color: var(--muted);
+    background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px;
+  }
+  .pill.on { color: #fff; background: rgba(56,189,248,.18); border-color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
+  .card {
+    display: flex; flex-direction: column; gap: 9px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+    transition: border-color .15s, transform .15s;
+  }
+  .card:hover { border-color: rgba(56,189,248,.45); transform: translateY(-1px); }
+  .card.applied { border-color: rgba(34,197,94,.45); }
+  .card.interview { border-color: rgba(167,139,250,.55); }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .title { font-size: 15px; font-weight: 700; line-height: 1.3; margin: 0; }
+  .comp { font-size: 13px; color: var(--accent); font-weight: 600; margin-top: 2px; }
+  .score {
+    flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700;
+    padding: 4px 8px; border-radius: 8px; border: 1px solid rgba(34,197,94,.35);
+    background: rgba(34,197,94,.12); color: #86efac;
+  }
+  .score.mid { border-color: rgba(245,158,11,.35); background: rgba(245,158,11,.12); color: #fcd34d; }
+  .info { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--muted); }
+  .snip { font-size: 12.5px; color: #b6c3d6; line-height: 1.45; margin: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-size: 11px; color: var(--muted); background: var(--card2);
+    border: 1px solid var(--border); border-radius: 6px; padding: 2px 7px;
+  }
+  .tag.cat-flutter { color: #7dd3fc; border-color: rgba(56,189,248,.3); }
+  .tag.cat-java { color: #fcd34d; border-color: rgba(245,158,11,.3); }
+  .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; border-top: 1px solid var(--border); }
+  .btn {
+    cursor: pointer; text-decoration: none; font-size: 12px; font-weight: 600;
+    padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text);
+  }
+  .btn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .btn.on-saved { background: rgba(245,158,11,.18); border-color: var(--amber); color: #fde68a; }
+  .btn.on-applied { background: rgba(34,197,94,.18); border-color: var(--green); color: #86efac; }
+  .btn.on-interview { background: rgba(167,139,250,.2); border-color: var(--purple); color: #ddd6fe; }
+  .empty { text-align: center; color: var(--muted); padding: 48px 16px; background: var(--card); border: 1px dashed var(--border); border-radius: 14px; }
+  .boards { margin-top: 22px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+  .boards h3 { margin: 0 0 8px; font-size: 13.5px; }
+  .board-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .board-links a {
+    color: var(--text); text-decoration: none; font-size: 12px; font-weight: 600;
+    padding: 6px 11px; border-radius: 8px; background: var(--card2); border: 1px solid var(--border);
+  }
+  .board-links a:hover { border-color: var(--accent); color: #fff; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span><span>Flutter Remote Job Radar</span></div>
+    <nav class="nav">
+      <a href="./index.html">Traders Finder</a>
+      <a href="./orderblock.html">Order Block</a>
+      <a href="./journal.html">Journal</a>
+      <a href="./jobs.html" class="active">Job Radar</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Remote Flutter &amp; Java Spring Boot Roles</h1>
+        <p>Target: Senior Flutter (~5.8 yrs) · Product-Based · Remote · Free from 8 Jan 2027 (Real public job APIs only, zero fake listings).</p>
+      </div>
+      <div class="meta" id="updatedAt">Loading live feed...</div>
+    </div>
+
+    <section class="kpis">
+      <div class="kpi"><div class="lbl">Live Roles</div><div class="val" id="kTotal">0</div></div>
+      <div class="kpi"><div class="lbl">Flutter / Dart</div><div class="val" id="kFlutter" style="color:#38bdf8">0</div></div>
+      <div class="kpi"><div class="lbl">Java / Spring</div><div class="val" id="kJava" style="color:#f59e0b">0</div></div>
+      <div class="kpi"><div class="lbl">Saved</div><div class="val" id="kSaved" style="color:#fcd34d">0</div></div>
+      <div class="kpi"><div class="lbl">Applied</div><div class="val" id="kApplied" style="color:#22c55e">0</div></div>
+    </section>
+
+    <section class="controls">
+      <input type="search" id="q" placeholder="Search title, company, BLoC, Riverpod, India, Java...">
+      <select id="srcSel">
+        <option value="ALL">All Sources</option>
+        <option value="Jobicy">Jobicy</option>
+        <option value="HN Hiring">HN Who Is Hiring</option>
+        <option value="Arbeitnow">Arbeitnow</option>
+        <option value="Remotive">Remotive</option>
+        <option value="RemoteOK">RemoteOK</option>
+      </select>
+      <select id="stSel">
+        <option value="ACTIVE">All Active</option>
+        <option value="new">New Only</option>
+        <option value="saved">Saved</option>
+        <option value="applied">Applied</option>
+        <option value="interview">Interview</option>
+        <option value="hidden">Hidden</option>
+      </select>
+      <div class="pills">
+        <button class="pill on" data-cat="ALL">All Roles</button>
+        <button class="pill" data-cat="flutter">Flutter / Dart</button>
+        <button class="pill" data-cat="senior">Senior / Lead</button>
+        <button class="pill" data-cat="java">Java / Spring Boot</button>
+      </div>
+    </section>
+
+    <section id="list" class="grid"></section>
+
+    <section class="boards">
+      <h3>Direct Product &amp; Remote Boards (Login-Protected / Official Search Links)</h3>
+      <div class="board-links">
+        <a target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=Senior%20Flutter%20Developer&f_WT=2&f_TPR=r86400">LinkedIn (Remote · 24h)</a>
+        <a target="_blank" rel="noopener" href="https://wellfound.com/role/r/flutter-developer">Wellfound (Startups Remote)</a>
+        <a target="_blank" rel="noopener" href="https://www.instahyre.com/flutter-jobs/">Instahyre (Product Cos)</a>
+        <a target="_blank" rel="noopener" href="https://cutshort.io/jobs/flutter-jobs">Cutshort (Flutter)</a>
+        <a target="_blank" rel="noopener" href="https://www.naukri.com/senior-flutter-developer-jobs?wfhType=2">Naukri (WFH / Remote)</a>
+        <a target="_blank" rel="noopener" href="https://careers.zerodha.com/">Zerodha Careers</a>
+        <a target="_blank" rel="noopener" href="https://razorpay.com/jobs/">Razorpay Careers</a>
+        <a target="_blank" rel="noopener" href="https://groww.in/careers">Groww Careers</a>
+      </div>
+    </section>
+  </main>
+
+<script>
+(() => {
+  const LS_KEY = 'flutter_job_radar_status_v1';
+  let ALL = [];
+  let CAT = 'ALL';
+  let STATUS = {};
+  try { STATUS = JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch { STATUS = {}; }
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const saveSt = () => localStorage.setItem(LS_KEY, JSON.stringify(STATUS));
+  const stOf = id => STATUS[id] || 'new';
+
+  function updateKPIs() {
+    document.getElementById('kTotal').textContent = ALL.length;
+    document.getElementById('kFlutter').textContent = ALL.filter(j => j.category === 'flutter').length;
+    document.getElementById('kJava').textContent = ALL.filter(j => j.category === 'java').length;
+    document.getElementById('kSaved').textContent = ALL.filter(j => stOf(j.id) === 'saved').length;
+    document.getElementById('kApplied').textContent = ALL.filter(j => stOf(j.id) === 'applied' || stOf(j.id) === 'interview').length;
+  }
+
+  function render() {
+    const q = (document.getElementById('q').value || '').trim().toLowerCase();
+    const src = document.getElementById('srcSel').value;
+    const stF = document.getElementById('stSel').value;
+    const rows = ALL.filter(j => {
+      const st = stOf(j.id);
+      if (stF === 'ACTIVE' && st === 'hidden') return false;
+      if (stF !== 'ACTIVE' && st !== stF) return false;
+      if (src !== 'ALL' && j.source !== src) return false;
+      if (CAT === 'flutter' && j.category !== 'flutter') return false;
+      if (CAT === 'java' && j.category !== 'java') return false;
+      if (CAT === 'senior' && !/senior|sr\b|lead|staff|principal/i.test(j.title)) return false;
+      if (q) {
+        const hay = `${j.title} ${j.company} ${j.location} ${(j.tags||[]).join(' ')} ${j.snippet}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const el = document.getElementById('list');
+    if (!rows.length) {
+      el.innerHTML = `<div class="empty" style="grid-column:1/-1">No matching live roles right now for this filter. Try switching to <b>All Roles</b> or check the direct product-company boards below.</div>`;
+      updateKPIs();
+      return;
+    }
+    el.innerHTML = rows.map(j => {
+      const st = stOf(j.id);
+      const scCls = j.score >= 65 ? '' : 'mid';
+      return `<article class="card ${st}">
+        <div class="top">
+          <div>
+            <h2 class="title">${esc(j.title)}</h2>
+            <div class="comp">${esc(j.company)}</div>
+          </div>
+          <span class="score ${scCls}">${j.score}%</span>
+        </div>
+        <div class="info">
+          <span>📍 ${esc(j.location)}</span>
+          <span>🗓 ${esc(j.posted_at || 'Recent')}</span>
+          <span>🏷 ${esc(j.source)}</span>
+          ${j.salary && j.salary !== 'Not disclosed' ? `<span>💰 ${esc(j.salary)}</span>` : ''}
+        </div>
+        <p class="snip">${esc(j.snippet)}</p>
+        <div class="tags">
+          <span class="tag cat-${esc(j.category)}">${esc(j.category.toUpperCase())}</span>
+          ${(j.matched || []).slice(0,3).map(t => `<span class="tag">${esc(t)}</span>`).join('')}
+        </div>
+        <div class="actions">
+          <a class="btn primary" target="_blank" rel="noopener" href="${esc(j.url)}">Apply ↗</a>
+          <button class="btn ${st==='saved'?'on-saved':''}" data-act="saved" data-id="${esc(j.id)}">Save</button>
+          <button class="btn ${st==='applied'?'on-applied':''}" data-act="applied" data-id="${esc(j.id)}">Applied</button>
+          <button class="btn ${st==='interview'?'on-interview':''}" data-act="interview" data-id="${esc(j.id)}">Interview</button>
+          <button class="btn" data-act="${st==='hidden'?'new':'hidden'}" data-id="${esc(j.id)}">${st==='hidden'?'Unhide':'Hide'}</button>
+        </div>
+      </article>`;
+    }).join('');
+    updateKPIs();
+  }
+
+  document.getElementById('list').addEventListener('click', e => {
+    const b = e.target.closest('button[data-act]');
+    if (!b) return;
+    const id = b.dataset.id, act = b.dataset.act;
+    STATUS[id] = (stOf(id) === act && act !== 'new') ? 'new' : act;
+    saveSt();
+    render();
+  });
+  document.querySelectorAll('.pill').forEach(p => p.addEventListener('click', () => {
+    document.querySelectorAll('.pill').forEach(x => x.classList.remove('on'));
+    p.classList.add('on');
+    CAT = p.dataset.cat;
+    render();
+  }));
+  ['q','srcSel','stSel'].forEach(id => document.getElementById(id).addEventListener('input', render));
+
+  fetch('./jobs_live.json?t=' + Date.now())
+    .then(r => r.json())
+    .then(d => {
+      ALL = Array.isArray(d.jobs) ? d.jobs : [];
+      document.getElementById('updatedAt').textContent = `Updated: ${d.updated_at || '--'} · ${(d.sources||[]).join(' + ')}`;
+      render();
+    })
+    .catch(() => {
+      document.getElementById('updatedAt').textContent = 'Feed unavailable';
+      document.getElementById('list').innerHTML = `<div class="empty" style="grid-column:1/-1">Could not load live jobs_live.json feed.</div>`;
+    });
+})();
+</script>
+</body>
+</html>
