@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 18:38:36 IST",
+  "updated_at": "2026-12-31 18:39:57 IST",
   "sources": [
     "Jobicy API",
     "HN Who Is Hiring",
@@ -8,11 +8,11 @@
     "RemoteOK API"
   ],
   "counts": {
-    "total": 3,
+    "total": 9,
     "flutter": 2,
-    "java": 1,
+    "java": 7,
     "jobicy": 3,
-    "hn": 0,
+    "hn": 6,
     "remotive": 0,
     "remoteok": 0,
     "arbeitnow": 0
@@ -79,6 +79,132 @@
       "url": "https://jobicy.com/jobs/172899-senior-sdet-java-selenium",
       "posted_at": "2026-12-28",
       "snippet": "Join Our Team Oowlish, one of Latin America's rapidly expanding software development companies, is seeking experienced technology professionals to enhance our diverse and vibrant team. As a valued mem"
+    },
+    {
+      "id": "1c82dcafc07ed3",
+      "source": "HN Hiring",
+      "title": "Spring Boot Role",
+      "company": "Sphinx Defense builds software to solve complex na",
+      "location": "Sphinx Defense builds software to solve compl",
+      "salary": "See post",
+      "tags": [
+        "JAVA",
+        "Product Startup"
+      ],
+      "matched": [
+        "Java/Spring"
+      ],
+      "score": 10,
+      "category": "java",
+      "url": "https://news.ycombinator.com/item?id=50801849",
+      "posted_at": "2026-12-07",
+      "snippet": "Sphinx Defense builds software to solve complex national security problems for America and its allies. Founded by engineers and technologists with deep experience across commercial and defense technology, we're building "
+    },
+    {
+      "id": "223892c26927a9",
+      "source": "HN Hiring",
+      "title": "DevOps Engineer",
+      "company": "Braid Technologies",
+      "location": "REMOTE (US only)",
+      "salary": "See post",
+      "tags": [
+        "JAVA",
+        "Product Startup"
+      ],
+      "matched": [
+        "Java/Spring",
+        "Remote/India"
+      ],
+      "score": 20,
+      "category": "java",
+      "url": "https://news.ycombinator.com/item?id=50766939",
+      "posted_at": "2026-12-04",
+      "snippet": "Braid Technologies | DevOps Engineer | REMOTE (US only) | Full-time | $110k–$135k + equity | https://www.braidfi.com Braid makes banks \"developer friendly.\" Partner banks and fintechs use our platform to move money over "
+    },
+    {
+      "id": "d0a064b45ebf59",
+      "source": "HN Hiring",
+      "title": "Spring Boot Role",
+      "company": "Location: India (currently travelling within India",
+      "location": "Location: India (currently travelling within ",
+      "salary": "See post",
+      "tags": [
+        "JAVA",
+        "Product Startup"
+      ],
+      "matched": [
+        "Java/Spring",
+        "Remote/India"
+      ],
+      "score": 20,
+      "category": "java",
+      "url": "https://news.ycombinator.com/item?id=50479091",
+      "posted_at": "2026-11-13",
+      "snippet": "Location: India (currently travelling within India; IST, UTC+5:30) Remote: Yes – remote only. Happy to shift my hours for solid overlap with US or EU teams. Willing to relocate: No Technologies: React, TypeScript, Python"
+    },
+    {
+      "id": "5c5ec8a9696436",
+      "source": "HN Hiring",
+      "title": "Staff Backend Engineer",
+      "company": "Hatch",
+      "location": "REMOTE (US/Canada, Pacific Time hours)",
+      "salary": "See post",
+      "tags": [
+        "JAVA",
+        "Product Startup"
+      ],
+      "matched": [
+        "Senior/Lead",
+        "Java/Spring",
+        "Remote/India"
+      ],
+      "score": 35,
+      "category": "java",
+      "url": "https://news.ycombinator.com/item?id=50346184",
+      "posted_at": "2026-11-03",
+      "snippet": "Hatch | Staff Backend Engineer | REMOTE (US/Canada, Pacific Time hours) | Full-time | https://hatch.co Hatch makes smart sleep devices and science-backed content to help people build healthy sleep habits, from newborns t"
+    },
+    {
+      "id": "71244505914f53",
+      "source": "HN Hiring",
+      "title": "Software Engineering",
+      "company": "Sphinx Defense",
+      "location": "Remote (US Only)",
+      "salary": "See post",
+      "tags": [
+        "JAVA",
+        "Product Startup"
+      ],
+      "matched": [
+        "Java/Spring",
+        "Remote/India"
+      ],
+      "score": 20,
+      "category": "java",
+      "url": "https://news.ycombinator.com/item?id=50359595",
+      "posted_at": "2026-11-03",
+      "snippet": "Sphinx Defense | Software Engineering | Remote (US Only) | https://www.sphinxdefense.com Sphinx Defense builds software to solve complex national security problems for America and its allies. Founded by engineers and tec"
+    },
+    {
+      "id": "06156261c72935",
+      "source": "HN Hiring",
+      "title": "Lead Software Engineer",
+      "company": "JPMorganChase",
+      "location": "ONSITE (Jersey City, NJ)",
+      "salary": "See post",
+      "tags": [
+        "JAVA",
+        "Product Startup"
+      ],
+      "matched": [
+        "Senior/Lead",
+        "Java/Spring"
+      ],
+      "score": 25,
+      "category": "java",
+      "url": "https://news.ycombinator.com/item?id=50340287",
+      "posted_at": "2026-11-02",
+      "snippet": "JPMorganChase | Lead Software Engineer | ONSITE (Jersey City, NJ) | $156,750 - $215,000. At JPMorganChase, your work helps shape the future of global finance. Join a team that serves millions of customers, businesses and"
     }
   ]
 }
