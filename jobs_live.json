@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 18:41:08 IST",
+  "updated_at": "2027-01-01 08:38:36 IST",
   "sources": [
     "Jobicy API",
     "HN Who Is Hiring",
@@ -8,10 +8,10 @@
     "RemoteOK API"
   ],
   "counts": {
-    "total": 1,
-    "flutter": 1,
+    "total": 2,
+    "flutter": 2,
     "java": 0,
-    "jobicy": 1,
+    "jobicy": 2,
     "hn": 0,
     "remotive": 0,
     "remoteok": 0,
@@ -19,25 +19,44 @@
   },
   "jobs": [
     {
-      "id": "ddc6e26fc9fcb7",
+      "id": "491f6deb58ab5c",
       "source": "Jobicy",
-      "title": "C++/Rust Graphics and Windowing System Software Engineer - Mir",
-      "company": "Canonical",
-      "location": "APAC, EMEA",
+      "title": "Vice President, Solutions Engineering & Growth",
+      "company": "SEON",
+      "location": "USA",
       "salary": "Not disclosed",
       "tags": [
-        "Software Engineering",
-        "Any"
+        "Sales",
+        "Director"
       ],
       "matched": [
-        "State Mgmt/Arch",
-        "Remote/India"
+        "Flutter"
       ],
-      "score": 20,
+      "score": 25,
       "category": "flutter",
-      "url": "https://jobicy.com/jobs/171269-c-rust-graphics-and-windowing-system-software-engineer-mir-2",
-      "posted_at": "2026-12-24",
-      "snippet": "Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise init"
+      "url": "https://jobicy.com/jobs/174062-vice-president-solutions-engineering-growth",
+      "posted_at": "2027-01-01",
+      "snippet": "SEON is the fraud prevention platform that stops complex automated attacks without adding unnecessary friction. SEON is the fraud prevention platform that stops complex automated attacks without addin"
+    },
+    {
+      "id": "ab1716512b7799",
+      "source": "Jobicy",
+      "title": "Director, Deal Desk",
+      "company": "SEON",
+      "location": "USA",
+      "salary": "Not disclosed",
+      "tags": [
+        "Product & Operations",
+        "Director"
+      ],
+      "matched": [
+        "Flutter"
+      ],
+      "score": 25,
+      "category": "flutter",
+      "url": "https://jobicy.com/jobs/174057-director-deal-desk-2",
+      "posted_at": "2027-01-01",
+      "snippet": "SEON is the fraud prevention platform that stops complex automated attacks without adding unnecessary friction. SEON is the fraud prevention platform that stops complex automated attacks without addin"
     }
   ]
 }
