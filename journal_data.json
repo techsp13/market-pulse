@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 15:35:53 IST",
+  "updated_at": "2027-01-01 15:35:53 IST",
   "note": "Verified Zerodha EOD records only. Earlier dates not guessed \u2014 add from Console P&L export if desired.",
   "days": [
     {
@@ -157,6 +157,37 @@
           "sym": "NIFTY2710525350CE",
           "time": "14:29:48",
           "pnl": -1709.5,
+          "type": "NFO"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "gross": -3858.5,
+      "charges": 528.72,
+      "net": -4387.22,
+      "orders": 18,
+      "wins": 1,
+      "losses": 2,
+      "regime": "CHOPPY",
+      "note": "4 NSE (Rs.120.21) + 14 NFO (Rs.408.51) exact statutory charges.",
+      "trades": [
+        {
+          "sym": "PATANJALI",
+          "time": "09:48:20",
+          "pnl": -3735.0,
+          "type": "NSE"
+        },
+        {
+          "sym": "NIFTY2710525350CE",
+          "time": "13:39:48",
+          "pnl": -578.5,
+          "type": "NFO"
+        },
+        {
+          "sym": "NIFTY2710525250PE",
+          "time": "15:13:58",
+          "pnl": 455.0,
           "type": "NFO"
         }
       ]
